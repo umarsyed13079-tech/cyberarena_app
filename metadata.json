@@ -1,0 +1,6 @@
+{
+  "name": "CyberArena",
+  "description": "Learn. Practice. Defend. A hands-on cybersecurity education platform featuring beginner-friendly courses and interactive practice labs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
