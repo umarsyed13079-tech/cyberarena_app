@@ -74,8 +74,8 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
   {
     id: 'gh-config',
     group: 'github',
-    title: 'Confirm wrangler.toml, _redirects, _headers & .gitignore are committed',
-    description: 'Ensure Cloudflare Pages SPA fallback, security headers, and dist/node_modules exclusions are in Git.',
+    title: 'Confirm public/_redirects, public/_headers & .gitignore are committed',
+    description: 'Ensure Cloudflare Pages SPA fallback, security headers, and dist/node_modules exclusions are in Git (no wrangler.toml needed).',
   },
   {
     id: 'gh-push',
@@ -87,9 +87,8 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
   {
     id: 'cf-import',
     group: 'cloudflare',
-    title: 'Connect repo in Cloudflare Pages (Preset: Vite)',
-    description: 'Build: bun run build (or npm run build) · Output: dist · Deploy: wrangler pages deploy (never wrangler deploy).',
-    command: 'npx wrangler pages deploy dist --project-name=cyberarena-app',
+    title: 'Connect repo in Cloudflare Pages (NOT Workers)',
+    description: 'Workers & Pages → Create → Pages → Connect to Git · Preset: Vite · Build: bun run build · Output: dist (no deploy command needed).',
   },
   {
     id: 'cf-env',

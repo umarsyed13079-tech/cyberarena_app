@@ -13,7 +13,7 @@ This guide covers deploying **CyberArena** (Vite + React 19 + TypeScript + Tailw
 | **Fallback Behavior** | No silent local-auth fallback | If Supabase env vars are missing, cloud login/signup/reset are explicitly disabled with a clear config warning; **Demo Cadet** stays available as a clearly labeled local preview |
 | **Backend / API Routes** | Not required for core auth/progress | Supabase handles Auth & RLS-protected PostgreSQL directly; future `/functions/api/*` routes can handle Gemini AI Mentor or admin deletion |
 | **AI Mentor / Gemini API** | Not wired in `src/` yet | `GEMINI_API_KEY` must remain server-only when added |
-| **Legacy Vercel Config** | Removed | Replaced `vercel.json` with Cloudflare-native `public/_redirects`, `public/_headers`, and `wrangler.toml` |
+| **Legacy Vercel / Worker Config** | Removed | Uses Cloudflare Pages-native `public/_redirects` and `public/_headers` only (no `wrangler.toml` or Worker deploy scripts) |
 | **Performance** | Optimized | Route-level `React.lazy()` code splitting, vendor chunking (`vendor-react`, `vendor-three`, `vendor-icons`), `loading="lazy"` + `decoding="async"` on images |
 
 ---
@@ -24,8 +24,8 @@ These files are automatically copied into `dist/` by Vite (or read directly by C
 
 1. **`public/_redirects`** — Minimal SPA fallback routing (`/* /index.html 200`). Static files (`/assets/*`, `/src/assets/*`, `/robots.txt`, `/sitemap.xml`) and Pages Functions (`/api/*`) are served automatically before this rule runs (no self-referencing rules).
 2. **`public/_headers`** — Security headers (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`) plus immutable caching for hashed JS/CSS chunks and revalidation for `index.html`.
-3. **`wrangler.toml`** — Cloudflare Pages reference config pointing `pages_build_output_dir = "dist"`.
-4. **`vite.config.ts`** — Keeps the `copy-unbundled-src-assets` plugin intact so `/src/assets/images/...` artwork resolves reliably in production, and splits vendor bundles cleanly.
+3. **`vite.config.ts`** — Keeps the `copy-unbundled-src-assets` plugin intact so `/src/assets/images/...` artwork resolves reliably in production, and splits vendor bundles cleanly.
+4. **No `wrangler.toml` needed** — Keeping `wrangler.toml` out of the repo ensures Cloudflare treats this strictly as a Git-connected static **Pages** project (`*.pages.dev`) rather than a **Workers** project (`*.workers.dev`), and keeps all dashboard build and environment variable settings unlocked.
 
 ---
 
@@ -68,7 +68,7 @@ Before testing live login and cloud persistence:
 ## 5. Push CyberArena to GitHub
 
 1. Confirm `.env`, `node_modules`, and `dist` are ignored by `.gitignore`.
-2. Never commit real keys to `.env.example` or `wrangler.toml`.
+2. Never commit real keys to `.env.example` or source files.
 3. Commit and push:
    ```bash
    git add .
@@ -81,28 +81,25 @@ Before testing live login and cloud persistence:
 ## 6. Connect GitHub & Configure Cloudflare Pages
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Navigate to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Authorize GitHub and select your CyberArena repository.
-4. Use these **exact build settings**:
-   - **Project name:** `cyberarena-app`
+2. Navigate to **Workers & Pages → Create**.
+3. Select the **Pages** tab (**NOT** Workers!) → **Import an existing Git repository** (**Connect to Git**).
+4. Authorize GitHub and select **`umarsyed13079-tech/cyberarena_app`**.
+5. Use these **exact build settings**:
+   - **Project name:** `cyberarena-app` *(if Cloudflare says the name conflicts with your existing Worker, delete the old Worker or pick e.g. `cyberarena-pages`)*
    - **Production branch:** `main`
    - **Framework preset:** `Vite`
    - **Build command:** `bun run build` (or `npm run build`)
    - **Build output directory:** `dist`
    - **Root directory:** `/` (leave default)
-   - **Deploy command (if Cloudflare prompts for one):** `npx wrangler pages deploy dist --project-name=cyberarena-app`
+   - **Deploy command:** *(None — Git-connected Cloudflare Pages deploys `dist/` automatically; never run `npx wrangler deploy` or `bun run deploy:pages`.)*
    - **Node.js version:** Add build env var `NODE_VERSION` = `22` (or `20`) if Cloudflare defaults to an older runtime.
    - **Package manager / lockfile note:** This repository includes `bun.lock` (and no `package-lock.json`). Cloudflare Pages automatically detects `bun.lock` and runs `bun install`; if you override the install command, use `npm install` (not `npm ci`, which requires `package-lock.json`).
-5. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings → Variables and Secrets** for both **Production** and **Preview**.
-6. Click **Save and Deploy** (or **Retry deployment** after adding env vars).
+6. Expand **Environment variables (advanced)** (or go to **Settings → Environment variables** after creation) and add **`VITE_SUPABASE_URL`** and **`VITE_SUPABASE_PUBLISHABLE_KEY`** for **both Production and Preview**.
+   - Note: Variables saved on the old **Workers** project (`*.workers.dev`) do **not** transfer automatically to the new **Pages** project.
+7. Click **Save and Deploy**. Your site will deploy to `https://<project>.pages.dev` (not `*.workers.dev`).
 
-> **Troubleshooting: `Missing entry-point to Worker script or to assets directory`**
->
-> This error occurs when Cloudflare runs `npx wrangler deploy` (the **Workers** deploy command) instead of **Cloudflare Pages** deployment (`npx wrangler pages deploy dist --project-name=cyberarena-app`). CyberArena is a static Vite SPA deployed to **Cloudflare Pages** (`pages_build_output_dir = "dist"` in `wrangler.toml`) — do **not** run `npx wrangler deploy`.
->
-> Fix in Cloudflare Dashboard:
-> - **Option A (Recommended):** Open **Workers & Pages → `cyberarena-app` → Settings → Build** and change the **Deploy command** from `npx wrangler deploy` to `npx wrangler pages deploy dist --project-name=cyberarena-app`.
-> - **Option B:** If the project was created under **Workers** instead of **Pages**, create a **Pages** project via **Workers & Pages → Create → Pages → Connect to Git**, select `umarsyed13079-tech/cyberarena_app` (`main`), set Build command `bun run build` and Build output directory `dist`.
+> **Why the old deployment failed:**
+> A `*.workers.dev` URL plus the message *"Variables cannot be added to a Worker that only has static assets."* confirms the existing `cyberarena-app` resource was created as a **Cloudflare Workers** project instead of a **Cloudflare Pages** project. Creating a standard Git-connected **Pages** project fixes both issues without changing CyberArena's Vite SPA architecture.
 
 ---
 
