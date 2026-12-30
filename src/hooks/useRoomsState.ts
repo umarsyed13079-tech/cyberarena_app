@@ -7,6 +7,7 @@ import {
   fetchUserProgressRows,
   upsertProgressItem,
 } from '../utils/cloudProgress';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 export interface RoomsStorageState {
   completedTaskIds: Record<string, string[]>;
@@ -248,6 +249,14 @@ export function useRoomsState(user: UserProfile | null) {
           recentEvents: nextEvents,
         };
       });
+
+      if (roomCompletedNow) {
+        trackAnalyticsEvent('room_complete', {
+          actor: user?.username ?? 'guest',
+          isAuthenticated: Boolean(user && !user.isDemo),
+          meta: { room_id: roomId, path: room.pathId },
+        });
+      }
 
       if (user && !user.isDemo && isSupabaseConfigured) {
         if (roomCompletedNow) {

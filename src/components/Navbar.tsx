@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, LogOut, Settings, ChevronDown, LayoutDashboard, Sparkles } from 'lucide-react';
+import { Menu, X, LogOut, Settings, ChevronDown, LayoutDashboard, Sparkles, ShieldCheck } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { UserProfile } from '../types';
 import { AVATAR_ACCENT_STYLES, getInitials } from '../utils/localAuth';
@@ -22,6 +22,7 @@ const NAV_ITEMS = [
   { id: 'learn-paths', label: 'Learning Paths' },
   { id: 'rooms', label: 'Training Rooms' },
   { id: 'ctf', label: 'CTF Arena' },
+  { id: 'campus', label: 'Campus' },
   { id: 'community', label: 'Community' },
   { id: 'leaderboard', label: 'Leaderboard' },
 ];
@@ -55,11 +56,21 @@ export function Navbar({
         setAccountMenuOpen(false);
       }
     };
-    if (accountMenuOpen) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setAccountMenuOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    if (accountMenuOpen || mobileOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('keydown', handleKeyDown);
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [accountMenuOpen]);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [accountMenuOpen, mobileOpen]);
 
   const handleLinkClick = (id: string) => {
     setMobileOpen(false);
@@ -102,6 +113,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`group relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded ${
                   isActive ? 'text-cyan-300' : 'text-slate-300 hover:text-white'
                 }`}
@@ -129,6 +141,8 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={() => setAccountMenuOpen((prev) => !prev)}
+                    aria-haspopup="menu"
+                    aria-expanded={accountMenuOpen}
                     className="flex items-center gap-2.5 rounded-xl border border-[#1d3356] bg-[#0b1424]/95 pl-2 pr-3 py-1.5 text-sm font-medium text-slate-100 hover:border-cyan-400/55 hover:shadow-[0_0_18px_-8px_rgba(34,211,238,0.65)] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
                     <span
@@ -137,12 +151,16 @@ export function Navbar({
                       {getInitials(user.name)}
                     </span>
                     <span className="max-w-[130px] truncate">{user.name}</span>
-                    <ChevronDown className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <ChevronDown className="h-3.5 w-3.5 text-slate-400 shrink-0" aria-hidden="true" />
                   </button>
                 );
               })()}
               {accountMenuOpen && (
-                <div className="absolute right-0 mt-2.5 w-72 rounded-2xl border border-[#213a61] bg-[#0b1424] p-4 shadow-2xl shadow-black/70">
+                <div
+                  role="menu"
+                  aria-label="Account menu"
+                  className="absolute right-0 mt-2.5 w-72 rounded-2xl border border-[#213a61] bg-[#0b1424] p-4 shadow-2xl shadow-black/70"
+                >
                   <div className="border-b border-[#1c3255] pb-3">
                     <p className="text-sm font-semibold text-white truncate">{user.name}</p>
                     <p className="text-xs text-slate-400 truncate mt-0.5">
@@ -210,6 +228,17 @@ export function Navbar({
                       type="button"
                       onClick={() => {
                         setAccountMenuOpen(false);
+                        handleLinkClick('appsec-lab');
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-[#111f38] hover:text-white transition-colors cursor-pointer"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
+                      <span>AppSec Defense Lab</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
                         handleLinkClick('analytics');
                       }}
                       className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-[#111f38] hover:text-white transition-colors cursor-pointer"
@@ -260,28 +289,33 @@ export function Navbar({
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-[#1d3356] bg-[#0b1424] text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors cursor-pointer"
+          aria-controls="mobile-nav-drawer"
+          className="flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-[#1d3356] bg-[#0b1424] text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-cyan-500/20 bg-[#060b16] px-5 pb-6 pt-3 shadow-2xl shadow-black/70">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden border-b border-cyan-500/20 bg-[#060b16] px-5 pb-6 pt-3 shadow-2xl shadow-black/70 max-h-[calc(100dvh-4rem)] overflow-y-auto"
+        >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#1c3255]/60">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
+                aria-current={activeSection === item.id ? 'page' : undefined}
                 onClick={() => handleLinkClick(item.id)}
-                className={`flex min-h-[48px] items-center justify-between text-left text-base font-medium transition-colors cursor-pointer ${
+                className={`flex min-h-[48px] items-center justify-between text-left text-base font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded ${
                   activeSection === item.id ? 'text-cyan-300' : 'text-slate-200 hover:text-white'
                 }`}
               >
                 <span>{item.label}</span>
                 {activeSection === item.id && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" aria-hidden="true" />
                 )}
               </button>
             ))}
@@ -293,6 +327,15 @@ export function Navbar({
               }`}
             >
               <span>Student Dashboard</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLinkClick('appsec-lab')}
+              className={`flex min-h-[48px] items-center justify-between text-left text-base font-medium transition-colors cursor-pointer ${
+                activeSection === 'appsec-lab' ? 'text-cyan-300' : 'text-slate-200 hover:text-white'
+              }`}
+            >
+              <span>AppSec Defense Lab</span>
             </button>
           </nav>
           <div className="mt-5">

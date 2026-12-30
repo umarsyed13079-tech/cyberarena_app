@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import {
+  APPSEC_CHALLENGES,
   CTF_CHALLENGES,
   TERMINAL_MISSIONS,
   XP_REWARDS,
@@ -84,6 +85,7 @@ interface DashboardPageProps {
   onOpenSkills?: () => void;
   onOpenProfile?: () => void;
   onOpenPricing?: () => void;
+  onOpenAppSecLab?: () => void;
 }
 
 type ActivityFilter = 'all' | 'lesson' | 'challenge' | 'mission';
@@ -216,6 +218,7 @@ export function DashboardPage({
   onOpenSkills,
   onOpenProfile,
   onOpenPricing,
+  onOpenAppSecLab,
 }: DashboardPageProps) {
   const ctfStorageKey = useMemo(() => getCtfArenaStorageKey(user), [user]);
   const [ctfState, setCtfState] = useState<CtfArenaStorageState>(() =>
@@ -276,8 +279,15 @@ export function DashboardPage({
       0,
     );
     const terminalMinutes = progress.completedTerminalMissions.length * 15;
+    const completedAppSecIds = progress.completedAppSecChallenges ?? [];
+    const appsecMinutes = completedAppSecIds.length * 10;
     const totalLearningMinutes =
-      lessonMinutes + labMinutes + practiceCtfMinutes + arenaCtfMinutes + terminalMinutes;
+      lessonMinutes +
+      labMinutes +
+      practiceCtfMinutes +
+      arenaCtfMinutes +
+      terminalMinutes +
+      appsecMinutes;
 
     // Real XP breakdown (never double-counted)
     const lessonsXp = completedLessonsCount * XP_REWARDS.lesson;
@@ -287,6 +297,10 @@ export function DashboardPage({
     const terminalXp = progress.completedTerminalMissions.reduce((sum, id) => {
       const mission = TERMINAL_MISSIONS.find((m) => m.id === id);
       return sum + (mission?.xp ?? 0);
+    }, 0);
+    const appsecXp = completedAppSecIds.reduce((sum, id) => {
+      const challenge = APPSEC_CHALLENGES.find((c) => c.id === id);
+      return sum + (challenge?.xp ?? 0);
     }, 0);
 
     let missionsXp = 0;
@@ -302,7 +316,7 @@ export function DashboardPage({
     const totalXp =
       typeof combinedTotalXp === 'number'
         ? combinedTotalXp
-        : lessonsXp + labsXp + practiceCtfXp + arenaCtfXp + terminalXp + missionsXp;
+        : lessonsXp + labsXp + practiceCtfXp + arenaCtfXp + terminalXp + appsecXp + missionsXp;
     const levelInfo = getLevelForXp(totalXp);
     const levelProgressPercent = levelInfo.nextXp
       ? Math.min(
@@ -907,6 +921,16 @@ export function DashboardPage({
                     <span>
                       Web Academy labs: <strong className="text-cyan-300">{academyLabsCompleted}/{academyTotalLabs}</strong>
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenAppSecLab?.()}
+                      className="text-cyan-300 hover:text-cyan-200 transition-colors cursor-pointer underline-offset-2 hover:underline"
+                    >
+                      AppSec Defense Lab:{' '}
+                      <strong className="text-emerald-300">
+                        {(progress.completedAppSecChallenges ?? []).length}/{APPSEC_CHALLENGES.length}
+                      </strong>
+                    </button>
                   </div>
                 </div>
               </div>

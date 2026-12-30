@@ -1,20 +1,33 @@
-import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import {
   AlertCircle,
   AlertTriangle,
   Check,
   CheckCircle2,
   Copy,
+  Database,
+  Download,
   Eye,
   EyeOff,
   KeyRound,
+  RotateCcw,
   Shield,
   Trash2,
+  Upload,
   User,
   Wand2,
   X,
 } from 'lucide-react';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
+import { ResetProgressModal } from './ResetProgressModal';
 import type { AuthResult, AvatarAccent, CourseTopic, UserProfile } from '../types';
 import type { UpdateProfilePayload } from '../hooks/useCyberArenaState';
 import {
@@ -29,11 +42,15 @@ interface ProfileSettingsModalProps {
   open: boolean;
   user: UserProfile | null;
   isSupabaseMode?: boolean;
+  progressSummaryLabel?: string;
   onClose: () => void;
   onUpdateProfile: (payload: UpdateProfilePayload) => AuthResult;
   onChangePassword: (currentPassword: string, newPassword: string) => Promise<AuthResult>;
   onRegenerateRecoveryCode: () => Promise<AuthResult>;
   onDeleteAccount: (password: string) => Promise<AuthResult>;
+  onExportProgress?: () => { ok: boolean; message: string } | void;
+  onImportProgress?: (rawText: string) => { ok: boolean; message: string };
+  onResetAllProgress?: () => void;
 }
 
 const ACCENT_KEYS: AvatarAccent[] = ['cyan', 'blue', 'emerald', 'indigo', 'amber'];
@@ -42,13 +59,23 @@ export function ProfileSettingsModal({
   open,
   user,
   isSupabaseMode = false,
+  progressSummaryLabel,
   onClose,
   onUpdateProfile,
   onChangePassword,
   onRegenerateRecoveryCode,
   onDeleteAccount,
+  onExportProgress,
+  onImportProgress,
+  onResetAllProgress,
 }: ProfileSettingsModalProps) {
-  const [tab, setTab] = useState<'profile' | 'security'>('profile');
+  const [tab, setTab] = useState<'profile' | 'security' | 'data'>('profile');
+  const [resetModalOpen, setResetModalOpen] = useState(false);
+  const [dataStatus, setDataStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Profile fields
   const [name, setName] = useState('');
@@ -98,9 +125,14 @@ export function ProfileSettingsModal({
     setDeleteOpen(false);
     setDeletePassword('');
     setDeleteError(null);
+    setResetModalOpen(false);
+    setDataStatus(null);
+  }, [open, user]);
 
+  useEffect(() => {
+    if (!open || !user) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape' && !resetModalOpen) onClose();
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -109,7 +141,7 @@ export function ProfileSettingsModal({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, user, onClose]);
+  }, [open, user, onClose, resetModalOpen]);
 
   const strength = useMemo(
     () =>
@@ -229,6 +261,37 @@ export function ProfileSettingsModal({
     }
   };
 
+  const handleImportFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !onImportProgress) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+      setDataStatus({
+        type: 'error',
+        message: 'Selected file exceeds the 2 MB safety limit and was not imported.',
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = typeof reader.result === 'string' ? reader.result : '';
+      const result = onImportProgress(content);
+      setDataStatus({
+        type: result.ok ? 'success' : 'error',
+        message: result.message,
+      });
+    };
+    reader.onerror = () => {
+      setDataStatus({
+        type: 'error',
+        message: 'Could not read the selected file. Please try again with a valid JSON backup.',
+      });
+    };
+    reader.readAsText(file);
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto"
@@ -273,26 +336,42 @@ export function ProfileSettingsModal({
         </div>
 
         {/* Tabs */}
-        <div className="mt-6 grid grid-cols-2 gap-1 rounded-lg border border-[#1c2e4d] bg-[#040812] p-1">
+        <div role="tablist" aria-label="Settings sections" className="mt-6 grid grid-cols-3 gap-1 rounded-lg border border-[#1c2e4d] bg-[#040812] p-1">
           <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'profile'}
             onClick={() => setTab('profile')}
-            className={`inline-flex items-center justify-center gap-2 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               tab === 'profile' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <User className="h-4 w-4" />
+            <User className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Profile</span>
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'security'}
             onClick={() => setTab('security')}
-            className={`inline-flex items-center justify-center gap-2 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               tab === 'security' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Shield className="h-4 w-4" />
+            <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Security</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'data'}
+            onClick={() => setTab('data')}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              tab === 'data' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Data</span>
           </button>
         </div>
 
@@ -435,6 +514,88 @@ export function ProfileSettingsModal({
               Save Profile Changes
             </button>
           </form>
+        ) : tab === 'data' ? (
+          <div className="mt-5 space-y-4">
+            <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4">
+              <h3 className="text-sm font-semibold text-white">JSON Progress Backup</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                Export or restore your local XP, lessons, labs, streaks, and CTF flags as a validated JSON file. Imports are schema-checked before updating your browser state.
+              </p>
+              {progressSummaryLabel && (
+                <p className="mt-2.5 text-xs font-medium text-cyan-200 tabular-nums">
+                  Current: {progressSummaryLabel}
+                </p>
+              )}
+              <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const result = onExportProgress?.();
+                    if (result) {
+                      setDataStatus({
+                        type: result.ok ? 'success' : 'error',
+                        message: result.message,
+                      });
+                    }
+                  }}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#22d3ee] px-4 text-xs sm:text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Export JSON</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-4 text-xs sm:text-sm font-medium text-slate-100 hover:border-[#22d3ee]/60 transition-colors cursor-pointer"
+                >
+                  <Upload className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
+                  <span>Import JSON</span>
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleImportFileChange}
+                  className="hidden"
+                  aria-label="Import CyberArena JSON progress backup"
+                />
+              </div>
+              {dataStatus && (
+                <div
+                  role={dataStatus.type === 'error' ? 'alert' : 'status'}
+                  className={`mt-3 flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
+                    dataStatus.type === 'success'
+                      ? 'border-[#22d3ee]/40 bg-[#22d3ee]/10 text-cyan-100'
+                      : 'border-rose-400/50 bg-rose-950/30 text-rose-100'
+                  }`}
+                >
+                  {dataStatus.type === 'success' ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22d3ee]" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                  )}
+                  <span>{dataStatus.message}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-rose-500/35 bg-rose-950/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold text-rose-200">Reset Local Progress</h3>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  Clears your local XP, lessons, labs, streaks, daily missions, and CTF flags from this browser.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setResetModalOpen(true)}
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-400/45 bg-rose-500/10 px-3.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition-colors cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset Progress</span>
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="mt-5 space-y-5">
             {user.isDemo ? (
@@ -657,6 +818,20 @@ export function ProfileSettingsModal({
           </div>
         )}
       </div>
+
+      <ResetProgressModal
+        open={resetModalOpen}
+        title="Reset All Local Progress?"
+        description="This will wipe your local browser XP, streaks, completed lessons, labs, daily missions, and saved CTF flags."
+        statsLabel={progressSummaryLabel}
+        confirmLabel="Yes, Reset Everything"
+        onCancel={() => setResetModalOpen(false)}
+        onConfirm={() => {
+          onResetAllProgress?.();
+          setResetModalOpen(false);
+          setDataStatus({ type: 'success', message: 'Local progress and CTF flags have been reset.' });
+        }}
+      />
     </div>
   );
 }

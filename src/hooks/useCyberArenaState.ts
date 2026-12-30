@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { COURSES } from '../data/courses';
 import {
+  APPSEC_CHALLENGES,
   BADGES,
   CTF_CHALLENGES,
   TERMINAL_MISSIONS,
@@ -44,6 +45,7 @@ import {
   syncProfileStats,
   upsertProgressItem,
 } from '../utils/cloudProgress';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 const PROGRESS_STORAGE_KEY = 'cyberarena_progress_v1';
 const USER_STORAGE_KEY = 'cyberarena_user_v1';
@@ -56,6 +58,7 @@ const VALID_LESSON_IDS = new Map<string, Set<string>>(
 const VALID_COURSE_IDS = new Set<string>(COURSES.map((course) => course.id));
 const VALID_CHALLENGE_IDS = new Set<string>(CTF_CHALLENGES.map((c) => c.id));
 const VALID_TERMINAL_IDS = new Set<string>(TERMINAL_MISSIONS.map((m) => m.id));
+const VALID_APPSEC_IDS = new Set<string>(APPSEC_CHALLENGES.map((c) => c.id));
 const VALID_ACCENTS: AvatarAccent[] = ['cyan', 'blue', 'emerald', 'indigo', 'amber'];
 const VALID_TOPICS: CourseTopic[] = ['networking', 'linux', 'python', 'web-security'];
 
@@ -128,6 +131,7 @@ const DEFAULT_PROGRESS: ArenaProgress = {
   completedLabs: [],
   solvedChallenges: [],
   completedTerminalMissions: [],
+  completedAppSecChallenges: [],
   claimedDailyMissions: {},
   dailyStats: {},
   activeDates: [],
@@ -144,7 +148,8 @@ function hasAnyProgress(progress: ArenaProgress): boolean {
     lessonsCount > 0 ||
     progress.completedLabs.length > 0 ||
     progress.solvedChallenges.length > 0 ||
-    progress.completedTerminalMissions.length > 0
+    progress.completedTerminalMissions.length > 0 ||
+    (progress.completedAppSecChallenges?.length ?? 0) > 0
   );
 }
 
@@ -179,6 +184,15 @@ function readStoredProgressByKey(storageKey: string): ArenaProgress {
       completedTerminalMissions: Array.isArray(parsed.completedTerminalMissions)
         ? parsed.completedTerminalMissions.filter(
             (id): id is string => typeof id === 'string' && VALID_TERMINAL_IDS.has(id),
+          )
+        : [],
+      completedAppSecChallenges: Array.isArray(parsed.completedAppSecChallenges)
+        ? Array.from(
+            new Set(
+              parsed.completedAppSecChallenges.filter(
+                (id): id is string => typeof id === 'string' && VALID_APPSEC_IDS.has(id),
+              ),
+            ),
           )
         : [],
       claimedDailyMissions:
@@ -693,6 +707,48 @@ export function useCyberArenaState() {
     });
   }, []);
 
+  const markAppSecChallengeCompleted = useCallback(
+    (challengeId: 'appsec-xss-defense' | 'appsec-password-entropy'): boolean => {
+      const challenge = APPSEC_CHALLENGES.find((c) => c.id === challengeId);
+      if (!challenge) return false;
+      if ((progress.completedAppSecChallenges ?? []).includes(challengeId)) {
+        return false;
+      }
+      setProgress((prev) => {
+        const existing = prev.completedAppSecChallenges ?? [];
+        if (existing.includes(challengeId)) return prev;
+        const today = getTodayKey();
+        const currentDaily = prev.dailyStats[today] ?? {
+          lessons: 0,
+          challenges: 0,
+          terminalCommands: 0,
+        };
+        return {
+          ...prev,
+          completedAppSecChallenges: [...existing, challengeId],
+          activeDates: prev.activeDates.includes(today)
+            ? prev.activeDates
+            : [...prev.activeDates, today],
+          dailyStats: {
+            ...prev.dailyStats,
+            [today]: {
+              ...currentDaily,
+              challenges: currentDaily.challenges + 1,
+            },
+          },
+          activityLog: appendActivity(
+            prev.activityLog,
+            `AppSec Lab: ${challenge.title}`,
+            'lab',
+            challenge.xp,
+          ),
+        };
+      });
+      return true;
+    },
+    [progress.completedAppSecChallenges],
+  );
+
   const claimDailyMission = useCallback((missionId: string, label: string, xpReward: number) => {
     setProgress((prev) => {
       const today = getTodayKey();
@@ -734,6 +790,14 @@ export function useCyberArenaState() {
     },
     [user],
   );
+
+  const replaceProgress = useCallback((next: ArenaProgress) => {
+    setProgress(next);
+  }, []);
+
+  const resetAllProgress = useCallback(() => {
+    setProgress(DEFAULT_PROGRESS);
+  }, []);
 
   const registerAccount = useCallback(
     async (payload: RegisterPayload): Promise<AuthResult> => {
@@ -875,6 +939,11 @@ export function useCyberArenaState() {
         }
         clearFailedAttempts(rawIdentifier);
         await hydrateCloudSession(data.session);
+        trackAnalyticsEvent('login', {
+          actor: rawIdentifier.includes('@') ? 'learner' : rawIdentifier,
+          isAuthenticated: true,
+          meta: { method: 'supabase_password' },
+        });
         return { ok: true };
       } catch (err) {
         return { ok: false, error: formatSupabaseAuthError(err, 'Network error during sign in.') };
@@ -1149,7 +1218,12 @@ export function useCyberArenaState() {
       }
     }
 
-    const totalXp = lessonsXp + labsXp + challengesXp + terminalXp + claimedMissionXp;
+    const appsecXp = (progress.completedAppSecChallenges ?? []).reduce((sum, id) => {
+      const challenge = APPSEC_CHALLENGES.find((c) => c.id === id);
+      return sum + (challenge?.xp ?? 0);
+    }, 0);
+
+    const totalXp = lessonsXp + labsXp + challengesXp + terminalXp + appsecXp + claimedMissionXp;
     const levelInfo = getLevelForXp(totalXp);
     const levelProgressPercent = levelInfo.nextXp
       ? Math.min(
@@ -1286,8 +1360,11 @@ export function useCyberArenaState() {
     markChallengeSolved,
     recordTerminalCommand,
     markTerminalMissionCompleted,
+    markAppSecChallengeCompleted,
     claimDailyMission,
     resetCourseProgress,
+    replaceProgress,
+    resetAllProgress,
     registerAccount,
     loginWithPassword,
     requestPasswordReset,

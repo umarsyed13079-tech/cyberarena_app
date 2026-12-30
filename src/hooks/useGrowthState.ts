@@ -8,6 +8,7 @@ import {
   fetchUserProgressRows,
   upsertProgressItem,
 } from '../utils/cloudProgress';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 export const COMMUNITY_STORAGE_KEY = 'cyberarena_community_v1';
 export const GROWTH_EVENTS_KEY = 'cyberarena_growth_events_v1';
@@ -103,7 +104,7 @@ export interface ToastNotice {
   title: string;
   detail: string;
   xpBadge?: string;
-  tone?: 'cyan' | 'emerald' | 'amber';
+  tone?: 'cyan' | 'emerald' | 'amber' | 'rose';
 }
 
 const DEFAULT_COMMUNITY_STORE: CommunityStore = {
@@ -293,7 +294,13 @@ export function useGrowthState(user: UserProfile | null) {
 
   const logEvent = useCallback(
     (type: GrowthEvent['type'], actor?: string, meta?: string) => {
-      recordGrowthEvent(type, actor ?? user?.username ?? 'guest', meta);
+      const resolvedActor = actor ?? user?.username ?? 'guest';
+      recordGrowthEvent(type, resolvedActor, meta);
+      trackAnalyticsEvent(type, {
+        actor: resolvedActor,
+        isAuthenticated: Boolean(user && !user.isDemo),
+        meta: meta ? { detail: meta } : undefined,
+      });
       setGrowthEvents(readGrowthEvents());
     },
     [user],

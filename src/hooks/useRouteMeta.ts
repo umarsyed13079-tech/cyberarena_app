@@ -136,6 +136,38 @@ function getRouteMeta(route: RouteState): RouteMeta {
         title: 'Growth Analytics (Admin) | CyberArena',
         description: 'Local growth funnel analytics view for CyberArena administrators.',
       };
+    case 'appsec-lab':
+      return {
+        title: 'AppSec Defense Lab — XSS & Password Entropy | CyberArena',
+        description:
+          'Practice browser-only application security defenses: compare simulated vulnerable HTML vs escaped output for XSS payloads and calculate live password entropy and crack times.',
+      };
+    case 'campus-landing':
+      return {
+        title: 'CyberArena Campus — Institutional Cybersecurity Platform',
+        description:
+          'Multi-tenant cybersecurity education management for colleges, universities, schools, and training centers.',
+      };
+    case 'campus-register':
+      return {
+        title: 'Register Your Institution | CyberArena Campus',
+        description:
+          'Submit your college or training institution application for verification on CyberArena Campus.',
+      };
+    case 'campus-dashboard':
+    case 'campus-students':
+    case 'campus-teachers':
+    case 'campus-classes':
+    case 'campus-courses':
+    case 'campus-assignments':
+    case 'campus-analytics':
+    case 'campus-settings':
+    case 'campus-admin':
+      return {
+        title: 'Campus Management Console | CyberArena Campus',
+        description:
+          'Manage cohorts, classes, teachers, assignments, analytics, and institutional verification securely on CyberArena Campus.',
+      };
     case 'dashboard':
       return {
         title: 'Student Dashboard | CyberArena',
@@ -172,7 +204,10 @@ export function useRouteMeta(route: RouteState) {
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
 
     const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const ogImageUrl = `${window.location.origin}/og-image.jpg`;
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
 
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {

@@ -17,6 +17,8 @@ import {
   TerminalSquare,
   Trophy,
 } from 'lucide-react';
+import { ResetProgressModal } from './ResetProgressModal';
+import { trackAnalyticsEvent } from '../utils/analytics';
 import {
   CTF_ARENA_BADGES,
   CTF_ARENA_CATEGORIES,
@@ -208,6 +210,20 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
   const handleSubmitFlag = (challenge: CtfArenaChallenge, submittedFlag: string): boolean => {
     const normalized = submittedFlag.trim().toLowerCase();
     const isCorrect = challenge.acceptedFlags.some((flag) => flag.toLowerCase() === normalized);
+    const isFirstSolve = isCorrect && !arenaState.solvedIds.includes(challenge.id);
+
+    trackAnalyticsEvent('ctf_attempt', {
+      actor: user?.username ?? 'guest',
+      isAuthenticated: Boolean(user && !user.isDemo),
+      meta: { challenge_id: challenge.id, category: challenge.category, success: isCorrect },
+    });
+    if (isFirstSolve) {
+      trackAnalyticsEvent('ctf_flag', {
+        actor: user?.username ?? 'guest',
+        isAuthenticated: Boolean(user && !user.isDemo),
+        meta: { challenge_id: challenge.id, category: challenge.category, xp: challenge.xp },
+      });
+    }
 
     setArenaState((prev) => {
       const nextAttempts = {
@@ -301,38 +317,15 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
             </div>
           </div>
 
-          {/* Inline Reset Confirmation */}
-          {resetConfirmOpen && (
-            <div
-              role="region"
-              aria-label="Confirm progress reset"
-              className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-rose-500/45 bg-rose-950/25 px-5 py-3.5"
-            >
-              <p className="text-xs sm:text-sm text-rose-100">
-                Reset all solved CTF flags, attempts, hints, and badges saved for{' '}
-                <span className="font-semibold text-white">
-                  {user && !user.isDemo ? `@${user.username}` : 'this browser'}
-                </span>
-                ?
-              </p>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setResetConfirmOpen(false)}
-                  className="rounded-lg border border-[#1c2e4d] bg-[#101a2b] px-3.5 py-2 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResetProgress}
-                  className="rounded-lg bg-rose-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-400 transition-colors cursor-pointer"
-                >
-                  Confirm Reset
-                </button>
-              </div>
-            </div>
-          )}
+          <ResetProgressModal
+            open={resetConfirmOpen}
+            title="Reset CTF Arena Progress?"
+            description={`This will permanently clear all solved CTF flags, attempts, hints, and badges saved for ${user && !user.isDemo ? `@${user.username}` : 'this browser'}.`}
+            statsLabel={`${solvedChallenges.length}/${CTF_ARENA_CHALLENGES.length} flags captured · ${earnedXp} CTF XP`}
+            confirmLabel="Confirm Reset"
+            onCancel={() => setResetConfirmOpen(false)}
+            onConfirm={handleResetProgress}
+          />
 
           {/* KPI Progress Strip */}
           <dl className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">

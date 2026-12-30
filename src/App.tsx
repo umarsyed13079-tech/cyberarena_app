@@ -61,6 +61,12 @@ const GuidesPage = lazy(() =>
 const GrowthAnalyticsPage = lazy(() =>
   import('./components/growth/GrowthAnalyticsPage').then((m) => ({ default: m.GrowthAnalyticsPage })),
 );
+const AppSecDefenseLabPage = lazy(() =>
+  import('./components/AppSecDefenseLabPage').then((m) => ({ default: m.AppSecDefenseLabPage })),
+);
+const CampusModule = lazy(() =>
+  import('./campus/CampusModule').then((m) => ({ default: m.CampusModule })),
+);
 import { AchievementToast } from './components/growth/AchievementToast';
 import {
   WelcomeExperience,
@@ -81,6 +87,16 @@ import { useTrainingWorldState } from './hooks/useTrainingWorldState';
 import { useAcademyState } from './hooks/useAcademyState';
 import { useGrowthState } from './hooks/useGrowthState';
 import { useRouteMeta } from './hooks/useRouteMeta';
+import {
+  DEFAULT_CTF_ARENA_STATE,
+  getCtfArenaStorageKey,
+  readCtfArenaState,
+} from './data/ctfArenaData';
+import {
+  downloadProgressBackup,
+  validateAndParseProgressBackup,
+} from './utils/progressBackup';
+import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
 import type { Course, CourseLesson, RouteState } from './types';
 
 function parseRouteFromLocation(): RouteState {
@@ -117,6 +133,18 @@ function parseRouteFromLocation(): RouteState {
     return { view: 'profile', profileUsername: decodeURIComponent(profileMatch[1]) };
   }
   if (cleaned === '/admin/analytics' || cleaned === '/analytics') return { view: 'analytics' };
+  if (cleaned === '/appsec-lab') return { view: 'appsec-lab' };
+  if (cleaned === '/campus') return { view: 'campus-landing' };
+  if (cleaned === '/campus/register') return { view: 'campus-register' };
+  if (cleaned === '/campus/dashboard') return { view: 'campus-dashboard' };
+  if (cleaned === '/campus/students') return { view: 'campus-students' };
+  if (cleaned === '/campus/teachers') return { view: 'campus-teachers' };
+  if (cleaned === '/campus/classes') return { view: 'campus-classes' };
+  if (cleaned === '/campus/courses') return { view: 'campus-courses' };
+  if (cleaned === '/campus/assignments') return { view: 'campus-assignments' };
+  if (cleaned === '/campus/analytics') return { view: 'campus-analytics' };
+  if (cleaned === '/campus/settings') return { view: 'campus-settings' };
+  if (cleaned === '/campus/admin' || cleaned === '/admin/campus') return { view: 'campus-admin' };
   if (cleaned === '/practice') return { view: 'practice' };
   if (cleaned === '/dashboard') return { view: 'dashboard' };
   if (cleaned === '/courses') return { view: 'courses' };
@@ -161,6 +189,18 @@ function routeToPath(route: RouteState): string {
     return route.profileUsername ? `/u/${encodeURIComponent(route.profileUsername)}` : '/profile';
   }
   if (route.view === 'analytics') return '/admin/analytics';
+  if (route.view === 'appsec-lab') return '/appsec-lab';
+  if (route.view === 'campus-landing') return '/campus';
+  if (route.view === 'campus-register') return '/campus/register';
+  if (route.view === 'campus-dashboard') return '/campus/dashboard';
+  if (route.view === 'campus-students') return '/campus/students';
+  if (route.view === 'campus-teachers') return '/campus/teachers';
+  if (route.view === 'campus-classes') return '/campus/classes';
+  if (route.view === 'campus-courses') return '/campus/courses';
+  if (route.view === 'campus-assignments') return '/campus/assignments';
+  if (route.view === 'campus-analytics') return '/campus/analytics';
+  if (route.view === 'campus-settings') return '/campus/settings';
+  if (route.view === 'campus-admin') return '/campus/admin';
   if (route.view === 'practice') return '/practice';
   if (route.view === 'dashboard') return '/dashboard';
   if (route.view === 'courses') return '/courses';
@@ -186,6 +226,8 @@ function activeNavFromRoute(route: RouteState): string {
   if (route.view === 'pricing') return 'home';
   if (route.view === 'profile') return 'dashboard';
   if (route.view === 'analytics') return 'dashboard';
+  if (route.view === 'appsec-lab') return 'ctf';
+  if (route.view.startsWith('campus-')) return 'campus';
   if (route.view === 'practice') return 'ctf';
   if (route.view === 'dashboard') return 'dashboard';
   if (route.view === 'courses' || route.view === 'course-detail' || route.view === 'lesson') {
@@ -210,8 +252,11 @@ export default function App() {
     markChallengeSolved,
     recordTerminalCommand,
     markTerminalMissionCompleted,
+    markAppSecChallengeCompleted,
     claimDailyMission,
     resetCourseProgress,
+    replaceProgress,
+    resetAllProgress,
     registerAccount,
     loginWithPassword,
     requestPasswordReset,
@@ -239,6 +284,19 @@ export default function App() {
 
   const [route, setRoute] = useState<RouteState>(parseRouteFromLocation);
   useRouteMeta(route);
+  useEffect(() => {
+    trackPageView(routeToPath(route), {
+      actor: user?.username ?? 'anonymous',
+      isAuthenticated: Boolean(user && !user.isDemo),
+    });
+    if (route.view === 'lesson' && route.courseSlug && route.lessonSlug) {
+      trackAnalyticsEvent('lesson_start', {
+        actor: user?.username ?? 'anonymous',
+        isAuthenticated: Boolean(user && !user.isDemo),
+        meta: { course_id: route.courseSlug, lesson_id: route.lessonSlug },
+      });
+    }
+  }, [route, user]);
   const [activeSection, setActiveSection] = useState<string>(() =>
     activeNavFromRoute(parseRouteFromLocation()),
   );
@@ -297,6 +355,14 @@ export default function App() {
 
   const handleToggleLessonTracked = useCallback(
     (courseId: string, lessonId: string) => {
+      const alreadyCompleted = (progress.completedLessons[courseId] ?? []).includes(lessonId);
+      if (!alreadyCompleted) {
+        trackAnalyticsEvent('lesson_complete', {
+          actor: user?.username ?? 'anonymous',
+          isAuthenticated: Boolean(user && !user.isDemo),
+          meta: { course_id: courseId, lesson_id: lessonId },
+        });
+      }
       if (derived.completedLessonsCount === 0) {
         growth.logEvent('first_lesson', user?.username ?? 'guest', lessonId);
         growth.pushToast({
@@ -308,11 +374,18 @@ export default function App() {
       }
       toggleLesson(courseId, lessonId);
     },
-    [derived.completedLessonsCount, growth, toggleLesson, user],
+    [derived.completedLessonsCount, growth, progress.completedLessons, toggleLesson, user],
   );
 
   const handleMarkLabTracked = useCallback(
     (courseId: string) => {
+      if (!progress.completedLabs.includes(courseId)) {
+        trackAnalyticsEvent('course_lab_complete', {
+          actor: user?.username ?? 'anonymous',
+          isAuthenticated: Boolean(user && !user.isDemo),
+          meta: { course_id: courseId },
+        });
+      }
       if (progress.completedLabs.length === 0) {
         growth.logEvent('first_lab', user?.username ?? 'guest', courseId);
         growth.pushToast({
@@ -324,7 +397,7 @@ export default function App() {
       }
       markLabCompleted(courseId);
     },
-    [growth, markLabCompleted, progress.completedLabs.length, user],
+    [growth, markLabCompleted, progress.completedLabs, user],
   );
 
   const skillSnapshot = useMemo(() => {
@@ -509,6 +582,16 @@ export default function App() {
         navigate({ view: 'analytics' });
         return;
       }
+      if (sectionId === 'appsec-lab') {
+        setPendingScrollTarget(null);
+        navigate({ view: 'appsec-lab' });
+        return;
+      }
+      if (sectionId === 'campus') {
+        setPendingScrollTarget(null);
+        navigate({ view: 'campus-landing' });
+        return;
+      }
       if (sectionId === 'practice') {
         setPendingScrollTarget(null);
         navigate({ view: 'practice' });
@@ -585,6 +668,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#060b16] text-slate-100 flex flex-col">
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
       <Navbar
         activeSection={activeSection}
         user={user}
@@ -597,7 +683,7 @@ export default function App() {
         onSignOut={signOut}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Suspense
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center bg-[#060b16] text-slate-300">
@@ -770,6 +856,7 @@ export default function App() {
             onOpenSkills={() => navigate({ view: 'skills' })}
             onOpenProfile={() => navigate({ view: 'profile', profileUsername: user?.username })}
             onOpenPricing={() => navigate({ view: 'pricing' })}
+            onOpenAppSecLab={() => navigate({ view: 'appsec-lab' })}
           />
         ) : route.view === 'ctf' ? (
           <CtfArenaPage user={user} />
@@ -852,13 +939,44 @@ export default function App() {
           />
         ) : route.view === 'analytics' ? (
           <GrowthAnalyticsPage
+            user={user}
+            isSupabaseMode={isSupabaseMode}
             localAccountsCount={localAccountsCount}
-            events={growth.growthEvents}
             postsCount={growth.store.posts.length}
             teamsCount={growth.store.teams.length}
             reportsOpenCount={growth.store.reports.filter((r) => r.status === 'open').length}
             referralsCount={growth.store.referrals.length}
             proWaitlistSaved={growth.proWaitlistSaved}
+            focusTrack={user?.focusTrack}
+            totalXp={combinedTotalXp}
+            streakDays={derived.streak}
+            onOpenLogin={() => setLoginOpen(true)}
+          />
+        ) : route.view === 'appsec-lab' ? (
+          <AppSecDefenseLabPage
+            completedChallengeIds={progress.completedAppSecChallenges ?? []}
+            onCompleteChallenge={(challengeId) => {
+              const awarded = markAppSecChallengeCompleted(challengeId);
+              if (awarded) {
+                growth.pushToast({
+                  title: 'AppSec Challenge Complete!',
+                  detail: '+80 XP added to your dashboard progress.',
+                  tone: 'emerald',
+                });
+              }
+              return awarded;
+            }}
+            onBackDashboard={() => navigate({ view: 'dashboard' })}
+          />
+        ) : route.view.startsWith('campus-') ? (
+          <CampusModule
+            activeView={route.view as import('./campus/types').CampusRouteView}
+            user={user}
+            userTotalXp={combinedTotalXp}
+            userStreak={derived.streak}
+            onNavigate={(campusView) => navigate({ view: campusView })}
+            onOpenLogin={() => setLoginOpen(true)}
+            onOpenCourse={(courseSlug) => navigate({ view: 'course-detail', courseSlug })}
           />
         ) : route.view === 'practice' ? (
           <PracticePage
@@ -995,11 +1113,71 @@ export default function App() {
         open={settingsOpen}
         user={user}
         isSupabaseMode={isSupabaseMode}
+        progressSummaryLabel={`${combinedTotalXp} XP · ${derived.streak}d streak · ${derived.completedLessonsCount} lessons`}
         onClose={() => setSettingsOpen(false)}
         onUpdateProfile={updateProfile}
         onChangePassword={changePassword}
         onRegenerateRecoveryCode={regenerateRecoveryCode}
         onDeleteAccount={deleteAccount}
+        onExportProgress={() => {
+          const ctfKey = getCtfArenaStorageKey(user);
+          const ctfState = readCtfArenaState(ctfKey);
+          const result = downloadProgressBackup(progress, ctfState);
+          if (result.ok) {
+            const message = `Saved ${result.filename} to your device.`;
+            growth.pushToast({
+              title: 'Backup Exported',
+              detail: message,
+              tone: 'emerald',
+            });
+            return { ok: true, message };
+          }
+          growth.pushToast({
+            title: 'Export Failed',
+            detail: result.error,
+            tone: 'rose',
+          });
+          return { ok: false, message: result.error };
+        }}
+        onImportProgress={(rawText) => {
+          const parsed = validateAndParseProgressBackup(rawText);
+          if (!parsed.ok) {
+            growth.pushToast({
+              title: 'Import Rejected',
+              detail: parsed.error,
+              tone: 'rose',
+            });
+            return { ok: false, message: parsed.error };
+          }
+          replaceProgress(parsed.data.progress);
+          try {
+            const ctfKey = getCtfArenaStorageKey(user);
+            window.localStorage.setItem(ctfKey, JSON.stringify(parsed.data.ctfArena));
+          } catch {
+            // Ignore quota issues while keeping React state updated
+          }
+          const summaryMsg = `Restored ${parsed.summary.lessonsCount} lessons, ${parsed.summary.labsCount} labs, ${parsed.summary.appsecChallengesCount} AppSec checks, and ${parsed.summary.ctfFlagsCount} CTF flags.`;
+          growth.pushToast({
+            title: 'Backup Imported',
+            detail: summaryMsg,
+            tone: 'emerald',
+          });
+          return { ok: true, message: summaryMsg };
+        }}
+        onResetAllProgress={() => {
+          resetAllProgress();
+          try {
+            const ctfKey = getCtfArenaStorageKey(user);
+            window.localStorage.setItem(ctfKey, JSON.stringify(DEFAULT_CTF_ARENA_STATE));
+          } catch {
+            // Ignore storage errors
+          }
+          growth.pushToast({
+            title: 'Progress Reset',
+            detail: 'Local XP, streaks, lessons, labs, and CTF flags were cleared.',
+            tone: 'amber',
+          });
+        }}
       />
 
       {showFirstVisitWelcome && route.view === 'home' && (

@@ -27,6 +27,29 @@
     font-family: var(--font-display);
   }
 
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  .skip-to-content {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    border-radius: 0.65rem;
+    background-color: #22d3ee;
+    color: #040812;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: top 120ms ease;
+  }
+
+  .skip-to-content:focus {
+    top: 0.75rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

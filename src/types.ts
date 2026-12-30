@@ -27,6 +27,18 @@ export type AppView =
   | 'profile'
   | 'guides'
   | 'analytics'
+  | 'appsec-lab'
+  | 'campus-landing'
+  | 'campus-register'
+  | 'campus-dashboard'
+  | 'campus-students'
+  | 'campus-teachers'
+  | 'campus-classes'
+  | 'campus-courses'
+  | 'campus-assignments'
+  | 'campus-analytics'
+  | 'campus-settings'
+  | 'campus-admin'
   | 'dashboard'
   | 'login';
 
@@ -209,6 +221,7 @@ export interface ArenaProgress {
   completedLabs: string[];
   solvedChallenges: string[];
   completedTerminalMissions: string[];
+  completedAppSecChallenges: string[];
   claimedDailyMissions: Record<string, string[]>;
   dailyStats: Record<
     string,

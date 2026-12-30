@@ -7,6 +7,7 @@ export const XP_REWARDS = {
   dailyChallengeMission: 100,
   dailyXpMission: 50,
   dailyTerminalMission: 50,
+  appsecChallenge: 80,
 } as const;
 
 export const LEVELS: LevelInfo[] = [
@@ -236,3 +237,31 @@ Dec 27 08:15:01 arena-lab sshd[1059]: Accepted publickey for analyst from 10.10.
   '/etc/os-release':
     'NAME="CyberArena Linux Lab"\nVERSION="2026.1 LTS (Simulated)"\nID=cyberarena',
 };
+
+export interface AppSecChallengeDefinition {
+  id: 'appsec-xss-defense' | 'appsec-password-entropy';
+  title: string;
+  tab: 'xss' | 'password';
+  xp: number;
+  summary: string;
+}
+
+export const APPSEC_CHALLENGES: AppSecChallengeDefinition[] = [
+  {
+    id: 'appsec-xss-defense',
+    title: 'XSS Output Encoding Challenge',
+    tab: 'xss',
+    xp: XP_REWARDS.appsecChallenge,
+    summary:
+      'Test a real HTML/JS injection vector in the sandbox and identify the safest output encoding rule.',
+  },
+  {
+    id: 'appsec-password-entropy',
+    title: 'Strong Passphrase Entropy Challenge',
+    tab: 'password',
+    xp: XP_REWARDS.appsecChallenge,
+    summary:
+      'Craft a password that reaches at least 65 bits of entropy with 3+ character classes and zero common weak patterns.',
+  },
+];
+
