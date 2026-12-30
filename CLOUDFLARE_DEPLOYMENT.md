@@ -87,13 +87,22 @@ Before testing live login and cloud persistence:
    - **Project name:** `cyberarena-app`
    - **Production branch:** `main`
    - **Framework preset:** `Vite`
-   - **Build command:** `npm run build`
+   - **Build command:** `bun run build` (or `npm run build`)
    - **Build output directory:** `dist`
    - **Root directory:** `/` (leave default)
+   - **Deploy command (if Cloudflare prompts for one):** `npx wrangler pages deploy dist --project-name=cyberarena-app`
    - **Node.js version:** Add build env var `NODE_VERSION` = `22` (or `20`) if Cloudflare defaults to an older runtime.
    - **Package manager / lockfile note:** This repository includes `bun.lock` (and no `package-lock.json`). Cloudflare Pages automatically detects `bun.lock` and runs `bun install`; if you override the install command, use `npm install` (not `npm ci`, which requires `package-lock.json`).
 5. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings → Variables and Secrets** for both **Production** and **Preview**.
 6. Click **Save and Deploy** (or **Retry deployment** after adding env vars).
+
+> **Troubleshooting: `Missing entry-point to Worker script or to assets directory`**
+>
+> This error occurs when Cloudflare runs `npx wrangler deploy` (the **Workers** deploy command) instead of **Cloudflare Pages** deployment (`npx wrangler pages deploy dist --project-name=cyberarena-app`). CyberArena is a static Vite SPA deployed to **Cloudflare Pages** (`pages_build_output_dir = "dist"` in `wrangler.toml`) — do **not** run `npx wrangler deploy`.
+>
+> Fix in Cloudflare Dashboard:
+> - **Option A (Recommended):** Open **Workers & Pages → `cyberarena-app` → Settings → Build** and change the **Deploy command** from `npx wrangler deploy` to `npx wrangler pages deploy dist --project-name=cyberarena-app`.
+> - **Option B:** If the project was created under **Workers** instead of **Pages**, create a **Pages** project via **Workers & Pages → Create → Pages → Connect to Git**, select `umarsyed13079-tech/cyberarena_app` (`main`), set Build command `bun run build` and Build output directory `dist`.
 
 ---
 

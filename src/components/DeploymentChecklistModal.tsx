@@ -88,7 +88,8 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
     id: 'cf-import',
     group: 'cloudflare',
     title: 'Connect repo in Cloudflare Pages (Preset: Vite)',
-    description: 'Build command: npm run build · Build output directory: dist · Node.js: 20 or 22.',
+    description: 'Build: bun run build (or npm run build) · Output: dist · Deploy: wrangler pages deploy (never wrangler deploy).',
+    command: 'npx wrangler pages deploy dist --project-name=cyberarena-app',
   },
   {
     id: 'cf-env',

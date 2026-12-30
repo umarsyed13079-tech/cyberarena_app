@@ -1,5 +1,9 @@
 # Cloudflare Pages Configuration (Single Source of Truth)
-# Used by Wrangler CLI and matches the Cloudflare Pages project name.
+# IMPORTANT: CyberArena is a Cloudflare Pages static SPA project — NOT a Worker.
+# Deploy via Cloudflare Pages Git integration (recommended) or:
+#   npx wrangler pages deploy dist --project-name=cyberarena-app
+# Do NOT run `npx wrangler deploy` (that expects a Worker entry-point or [assets]
+# block and fails with: "Missing entry-point to Worker script or to assets directory.").
 name = "cyberarena-app"
 compatibility_date = "2025-12-01"
 pages_build_output_dir = "dist"
@@ -11,7 +15,7 @@ pages_build_output_dir = "dist"
 #     VITE_SUPABASE_URL
 #     VITE_SUPABASE_PUBLISHABLE_KEY
 # - SERVER-ONLY variables & secrets (NEVER prefix with VITE_; configure ONLY for
-#   Cloudflare Pages Functions / Workers runtime under context.env):
+#   Cloudflare Pages Functions runtime under context.env):
 #     GEMINI_API_KEY
 #     APP_URL
 #     SUPABASE_SERVICE_ROLE_KEY
