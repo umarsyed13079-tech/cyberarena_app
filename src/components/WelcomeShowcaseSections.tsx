@@ -338,6 +338,8 @@ export function WelcomeShowcaseSections({
                     <img
                       src={TRACK_IMAGES[path.id]}
                       alt={`${path.title} 3D cyber training illustration`}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setBrokenImages((prev) => ({ ...prev, [path.id]: true }))

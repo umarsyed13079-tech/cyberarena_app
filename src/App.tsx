@@ -1,29 +1,66 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CoursesSection } from './components/CoursesSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { AboutSection } from './components/AboutSection';
 import { HomeShowcaseSections } from './components/HomeShowcaseSections';
-import { CoursesPage } from './components/CoursesPage';
-import { CourseDetailPage } from './components/CourseDetailPage';
-import { LessonPage } from './components/LessonPage';
-import { PracticePage } from './components/PracticePage';
-import { CtfArenaPage } from './components/CtfArenaPage';
-import { DashboardPage } from './components/DashboardPage';
-import { LoginPage } from './components/LoginPage';
-import { LearnEntrancePage } from './components/LearnEntrancePage';
-import { LearningPathsPage } from './components/LearningPathsPage';
-import { RoomsCatalogPage } from './components/RoomsCatalogPage';
-import { RoomWorkspacePage } from './components/RoomWorkspacePage';
-import { WebSecurityAcademyPage } from './components/WebSecurityAcademyPage';
-import { CommunityHubPage } from './components/growth/CommunityHubPage';
-import { SkillTreePage } from './components/growth/SkillTreePage';
-import { PricingPage } from './components/growth/PricingPage';
-import { PublicProfilePage } from './components/growth/PublicProfilePage';
-import { GuidesPage } from './components/growth/GuidesPage';
-import { GrowthAnalyticsPage } from './components/growth/GrowthAnalyticsPage';
 import { DailyChallengeCard } from './components/growth/DailyChallengeCard';
+
+const CoursesPage = lazy(() =>
+  import('./components/CoursesPage').then((m) => ({ default: m.CoursesPage })),
+);
+const CourseDetailPage = lazy(() =>
+  import('./components/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage })),
+);
+const LessonPage = lazy(() =>
+  import('./components/LessonPage').then((m) => ({ default: m.LessonPage })),
+);
+const PracticePage = lazy(() =>
+  import('./components/PracticePage').then((m) => ({ default: m.PracticePage })),
+);
+const CtfArenaPage = lazy(() =>
+  import('./components/CtfArenaPage').then((m) => ({ default: m.CtfArenaPage })),
+);
+const DashboardPage = lazy(() =>
+  import('./components/DashboardPage').then((m) => ({ default: m.DashboardPage })),
+);
+const LoginPage = lazy(() =>
+  import('./components/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
+const LearnEntrancePage = lazy(() =>
+  import('./components/LearnEntrancePage').then((m) => ({ default: m.LearnEntrancePage })),
+);
+const LearningPathsPage = lazy(() =>
+  import('./components/LearningPathsPage').then((m) => ({ default: m.LearningPathsPage })),
+);
+const RoomsCatalogPage = lazy(() =>
+  import('./components/RoomsCatalogPage').then((m) => ({ default: m.RoomsCatalogPage })),
+);
+const RoomWorkspacePage = lazy(() =>
+  import('./components/RoomWorkspacePage').then((m) => ({ default: m.RoomWorkspacePage })),
+);
+const WebSecurityAcademyPage = lazy(() =>
+  import('./components/WebSecurityAcademyPage').then((m) => ({ default: m.WebSecurityAcademyPage })),
+);
+const CommunityHubPage = lazy(() =>
+  import('./components/growth/CommunityHubPage').then((m) => ({ default: m.CommunityHubPage })),
+);
+const SkillTreePage = lazy(() =>
+  import('./components/growth/SkillTreePage').then((m) => ({ default: m.SkillTreePage })),
+);
+const PricingPage = lazy(() =>
+  import('./components/growth/PricingPage').then((m) => ({ default: m.PricingPage })),
+);
+const PublicProfilePage = lazy(() =>
+  import('./components/growth/PublicProfilePage').then((m) => ({ default: m.PublicProfilePage })),
+);
+const GuidesPage = lazy(() =>
+  import('./components/growth/GuidesPage').then((m) => ({ default: m.GuidesPage })),
+);
+const GrowthAnalyticsPage = lazy(() =>
+  import('./components/growth/GrowthAnalyticsPage').then((m) => ({ default: m.GrowthAnalyticsPage })),
+);
 import { AchievementToast } from './components/growth/AchievementToast';
 import {
   WelcomeExperience,
@@ -163,6 +200,10 @@ export default function App() {
     user,
     hasGuestProgress,
     localAccountsCount,
+    isSupabaseMode,
+    supabaseConfigError,
+    isPasswordRecovery,
+    clearPasswordRecovery,
     derived,
     toggleLesson,
     markLabCompleted,
@@ -173,6 +214,8 @@ export default function App() {
     resetCourseProgress,
     registerAccount,
     loginWithPassword,
+    requestPasswordReset,
+    updateRecoveredPassword,
     resetPasswordWithRecoveryCode,
     signInAsDemo,
     updateProfile,
@@ -236,14 +279,20 @@ export default function App() {
         growth.logEvent('registration', payload.username);
         growth.attributeReferralOnSignup(payload.username);
         growth.pushToast({
-          title: 'Welcome to CyberArena!',
-          detail: 'Profile saved locally. Let’s build your learning roadmap.',
+          title: result.requiresEmailConfirmation
+            ? 'Confirm Your Email'
+            : 'Welcome to CyberArena!',
+          detail: result.requiresEmailConfirmation
+            ? 'Open the confirmation link in your inbox to activate your cloud account.'
+            : isSupabaseMode
+              ? 'Cloud account ready. Your progress now syncs with Supabase.'
+              : 'Profile saved locally. Let’s build your learning roadmap.',
           tone: 'cyan',
         });
       }
       return result;
     },
-    [registerAccount, growth],
+    [registerAccount, growth, isSupabaseMode],
   );
 
   const handleToggleLessonTracked = useCallback(
@@ -347,6 +396,13 @@ export default function App() {
       window.removeEventListener('hashchange', handlePopState);
     };
   }, []);
+
+  // Automatically direct user to the new-password view after clicking a Supabase reset link
+  useEffect(() => {
+    if (isSupabaseMode && isPasswordRecovery && route.view !== 'login' && !loginOpen) {
+      navigate({ view: 'login' });
+    }
+  }, [isSupabaseMode, isPasswordRecovery, route.view, loginOpen, navigate]);
 
   // Scroll to target section after returning from sub-pages to Home
   useEffect(() => {
@@ -542,6 +598,18 @@ export default function App() {
       />
 
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="flex min-h-[60vh] items-center justify-center bg-[#060b16] text-slate-300">
+              <div className="flex flex-col items-center gap-3">
+                <span className="h-8 w-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" />
+                <span className="text-xs font-medium tracking-wider uppercase text-cyan-300/80">
+                  Loading CyberArena...
+                </span>
+              </div>
+            </div>
+          }
+        >
         {route.view === 'welcome' ? (
           <WelcomeExperience
             mode="page"
@@ -570,6 +638,9 @@ export default function App() {
           <LoginPage
             hasGuestProgress={hasGuestProgress}
             localAccountsCount={localAccountsCount}
+            isSupabaseMode={isSupabaseMode}
+            supabaseConfigError={supabaseConfigError}
+            isPasswordRecovery={isPasswordRecovery}
             onBackHome={() => navigate({ view: 'home' })}
             onAuthenticated={() => {
               if (!hasSeenWelcome()) {
@@ -581,6 +652,9 @@ export default function App() {
             onLogin={loginWithPassword}
             onRegister={handleRegisterWithGrowth}
             onResetPassword={resetPasswordWithRecoveryCode}
+            onRequestPasswordReset={requestPasswordReset}
+            onUpdateRecoveredPassword={updateRecoveredPassword}
+            onClearPasswordRecovery={clearPasswordRecovery}
             onDemoLogin={signInAsDemo}
           />
         ) : route.view === 'learn' ? (
@@ -869,6 +943,7 @@ export default function App() {
             />
           </>
         )}
+        </Suspense>
       </main>
 
       <Footer
@@ -903,16 +978,23 @@ export default function App() {
         open={loginOpen}
         hasGuestProgress={hasGuestProgress}
         localAccountsCount={localAccountsCount}
+        isSupabaseMode={isSupabaseMode}
+        supabaseConfigError={supabaseConfigError}
+        isPasswordRecovery={isPasswordRecovery}
         onClose={() => setLoginOpen(false)}
         onLogin={loginWithPassword}
         onRegister={handleRegisterWithGrowth}
         onResetPassword={resetPasswordWithRecoveryCode}
+        onRequestPasswordReset={requestPasswordReset}
+        onUpdateRecoveredPassword={updateRecoveredPassword}
+        onClearPasswordRecovery={clearPasswordRecovery}
         onDemoLogin={signInAsDemo}
       />
 
       <ProfileSettingsModal
         open={settingsOpen}
         user={user}
+        isSupabaseMode={isSupabaseMode}
         onClose={() => setSettingsOpen(false)}
         onUpdateProfile={updateProfile}
         onChangePassword={changePassword}

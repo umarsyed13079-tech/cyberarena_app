@@ -6,6 +6,9 @@ import type { LoginPayload, RegisterPayload } from '../hooks/useCyberArenaState'
 interface LoginPageProps {
   hasGuestProgress: boolean;
   localAccountsCount: number;
+  isSupabaseMode?: boolean;
+  supabaseConfigError?: string | null;
+  isPasswordRecovery?: boolean;
   onBackHome: () => void;
   onAuthenticated: () => void;
   onLogin: (payload: LoginPayload) => Promise<AuthResult>;
@@ -15,17 +18,26 @@ interface LoginPageProps {
     recoveryCode: string;
     newPassword: string;
   }) => Promise<AuthResult>;
+  onRequestPasswordReset?: (email: string) => Promise<AuthResult>;
+  onUpdateRecoveredPassword?: (newPassword: string) => Promise<AuthResult>;
+  onClearPasswordRecovery?: () => void;
   onDemoLogin: () => void;
 }
 
 export function LoginPage({
   hasGuestProgress,
   localAccountsCount,
+  isSupabaseMode = false,
+  supabaseConfigError = null,
+  isPasswordRecovery = false,
   onBackHome,
   onAuthenticated,
   onLogin,
   onRegister,
   onResetPassword,
+  onRequestPasswordReset,
+  onUpdateRecoveredPassword,
+  onClearPasswordRecovery,
   onDemoLogin,
 }: LoginPageProps) {
   return (
@@ -48,10 +60,16 @@ export function LoginPage({
         <AuthPanel
           hasGuestProgress={hasGuestProgress}
           localAccountsCount={localAccountsCount}
+          isSupabaseMode={isSupabaseMode}
+          supabaseConfigError={supabaseConfigError}
+          isPasswordRecovery={isPasswordRecovery}
           onSuccess={onAuthenticated}
           onLogin={onLogin}
           onRegister={onRegister}
           onResetPassword={onResetPassword}
+          onRequestPasswordReset={onRequestPasswordReset}
+          onUpdateRecoveredPassword={onUpdateRecoveredPassword}
+          onClearPasswordRecovery={onClearPasswordRecovery}
           onDemoLogin={onDemoLogin}
         />
       </div>

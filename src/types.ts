@@ -181,6 +181,8 @@ export interface LocalAccountRecord {
 export interface AuthResult {
   ok: boolean;
   error?: string;
+  message?: string;
+  requiresEmailConfirmation?: boolean;
   recoveryCode?: string;
   lockedSeconds?: number;
 }
@@ -197,6 +199,9 @@ export interface UserProfile {
   joinedAt: string;
   lastLoginAt: string;
   isDemo?: boolean;
+  referralCode?: string;
+  totalXp?: number;
+  streakDays?: number;
 }
 
 export interface ArenaProgress {

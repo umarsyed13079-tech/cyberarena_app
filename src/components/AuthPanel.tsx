@@ -41,6 +41,9 @@ interface AuthPanelProps {
   initialMode?: 'login' | 'signup';
   hasGuestProgress: boolean;
   localAccountsCount: number;
+  isSupabaseMode?: boolean;
+  supabaseConfigError?: string | null;
+  isPasswordRecovery?: boolean;
   showCloseButton?: boolean;
   onClose?: () => void;
   onSuccess: () => void;
@@ -51,6 +54,9 @@ interface AuthPanelProps {
     recoveryCode: string;
     newPassword: string;
   }) => Promise<AuthResult>;
+  onRequestPasswordReset?: (email: string) => Promise<AuthResult>;
+  onUpdateRecoveredPassword?: (newPassword: string) => Promise<AuthResult>;
+  onClearPasswordRecovery?: () => void;
   onDemoLogin: () => void;
   onRecoveryVisibilityChange?: (visible: boolean) => void;
 }
@@ -58,13 +64,19 @@ interface AuthPanelProps {
 export function AuthPanel({
   initialMode = 'login',
   hasGuestProgress,
-  localAccountsCount,
+  localAccountsCount: _localAccountsCount,
+  isSupabaseMode = false,
+  supabaseConfigError = null,
+  isPasswordRecovery = false,
   showCloseButton = false,
   onClose,
   onSuccess,
   onLogin,
   onRegister,
   onResetPassword,
+  onRequestPasswordReset,
+  onUpdateRecoveredPassword,
+  onClearPasswordRecovery,
   onDemoLogin,
   onRecoveryVisibilityChange,
 }: AuthPanelProps) {
@@ -133,19 +145,28 @@ export function AuthPanel({
     setFailedCount(getFailedAttemptCount(identifier));
   }, [identifier, mode]);
 
-  // Real-time field validations
+  // Automatically switch into password update mode when coming from a Supabase reset email link
+  useEffect(() => {
+    if (isSupabaseMode && isPasswordRecovery) {
+      setMode('reset');
+      setError(null);
+      setNotice('Reset link verified. Choose a new strong password for your account.');
+    }
+  }, [isSupabaseMode, isPasswordRecovery]);
+
+  // Real-time field validations (always cloud Supabase mode; never check localStorage accounts)
   const identifierValidation = useMemo(
-    () => validateIdentifierField(identifier),
+    () => validateEmailField(identifier, { checkDuplicate: false }),
     [identifier],
   );
   const nameValidation = useMemo(() => validateNameField(fullName), [fullName]);
   const usernameValidation = useMemo(
-    () => validateUsernameField(username, { checkAvailability: true }),
-    [username, localAccountsCount],
+    () => validateUsernameField(username, { checkAvailability: false }),
+    [username],
   );
   const emailValidation = useMemo(
-    () => validateEmailField(email, { checkDuplicate: true }),
-    [email, localAccountsCount],
+    () => validateEmailField(email, { checkDuplicate: false }),
+    [email],
   );
 
   const signupStrength = useMemo(
@@ -296,6 +317,14 @@ export function AuthPanel({
         setCopiedCode(false);
         setAcknowledgedCode(false);
         setMode('recovery');
+      } else if (result.requiresEmailConfirmation) {
+        setEmail('');
+        setMode('login');
+        setIdentifier(email.trim().toLowerCase());
+        setNotice(
+          result.message ??
+            'Account created! Check your email inbox and click the confirmation link before signing in.',
+        );
       } else {
         onSuccess();
       }
@@ -310,8 +339,51 @@ export function AuthPanel({
     setError(null);
     setNotice(null);
 
+    if (isSupabaseMode && !isPasswordRecovery) {
+      if (!onRequestPasswordReset) {
+        setError('Password reset service is unavailable.');
+        return;
+      }
+      setBusy(true);
+      try {
+        const result = await onRequestPasswordReset(resetIdentifier);
+        if (!result.ok) {
+          setError(result.error ?? 'Could not send reset email.');
+          return;
+        }
+        setNotice(
+          result.message ??
+            'Password reset email sent. Open the link in your inbox to set a new password.',
+        );
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     if (!resetStrength.checks.length || resetStrength.score < 2) {
       setError('Choose a stronger new password (at least Fair with 8+ characters).');
+      return;
+    }
+
+    if (isSupabaseMode && isPasswordRecovery) {
+      if (!onUpdateRecoveredPassword) {
+        setError('Password update service is unavailable.');
+        return;
+      }
+      setBusy(true);
+      try {
+        const result = await onUpdateRecoveredPassword(newPassword);
+        if (!result.ok) {
+          setError(result.error ?? 'Could not update password.');
+          return;
+        }
+        setNewPassword('');
+        setNotice(result.message ?? 'Password updated! You are now signed in.');
+        onSuccess();
+      } finally {
+        setBusy(false);
+      }
       return;
     }
 
@@ -398,10 +470,10 @@ export function AuthPanel({
             className="mt-3 text-2xl xl:text-3xl font-bold tracking-tight text-white leading-snug"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            Your private training profile, secured in-browser.
+            Your cloud training profile, synced everywhere.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            Track XP, streaks, CTF flags, and terminal missions separately for each learner profile on this device.
+            Sign in with Supabase Auth to keep your XP, streaks, completed lessons, labs, and CTF flags saved across sessions and devices.
           </p>
 
           <ul className="mt-8 space-y-4">
@@ -410,9 +482,9 @@ export function AuthPanel({
                 <Lock className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">Salted PBKDF2-SHA256 vault</p>
+                <p className="text-sm font-medium text-white">Supabase Auth &amp; Row Level Security</p>
                 <p className="text-xs leading-relaxed text-slate-400">
-                  Passwords are never saved in plaintext; each account gets a unique random salt.
+                  Sessions persist securely with automatic token refresh and strict per-user RLS policies.
                 </p>
               </div>
             </li>
@@ -432,9 +504,9 @@ export function AuthPanel({
                 <KeyRound className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">One-time recovery codes</p>
+                <p className="text-sm font-medium text-white">Email-based password reset</p>
                 <p className="text-xs leading-relaxed text-slate-400">
-                  Reset forgotten passwords locally without relying on external email servers.
+                  Reset forgotten passwords safely anytime using a verified email link.
                 </p>
               </div>
             </li>
@@ -445,7 +517,7 @@ export function AuthPanel({
               <div>
                 <p className="text-sm font-medium text-white">Isolated learner progress</p>
                 <p className="text-xs leading-relaxed text-slate-400">
-                  Each registered profile keeps its own completed lessons, badges, and activity log.
+                  Each registered profile keeps its own completed lessons, labs, rooms, CTFs, and daily challenges.
                 </p>
               </div>
             </li>
@@ -454,14 +526,19 @@ export function AuthPanel({
 
         <div className="relative mt-10 rounded-xl border border-[#1c2e4d] bg-[#040812]/80 px-4 py-3 text-xs text-slate-300 tabular-nums">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Vault algorithm</span>
-            <span className="text-[#22d3ee]" style={{ fontFamily: 'var(--font-mono)' }}>
-              PBKDF2 · 100k
+            <span className="text-slate-400">Auth backend</span>
+            <span
+              className={isSupabaseMode ? 'text-[#22d3ee]' : 'text-amber-300'}
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              {isSupabaseMode ? 'Supabase Auth' : 'Not configured'}
             </span>
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="text-slate-400">Profiles on this browser</span>
-            <span className="font-medium text-white">{localAccountsCount}</span>
+            <span className="text-slate-400">Progress storage</span>
+            <span className="font-medium text-white">
+              {isSupabaseMode ? 'Cloud PostgreSQL' : 'Demo preview only'}
+            </span>
           </div>
         </div>
       </aside>
@@ -483,12 +560,14 @@ export function AuthPanel({
             <ShieldCheck className="h-4 w-4 text-[#22d3ee]" />
             <span>
               {mode === 'login'
-                ? 'Authorized local sign-in'
+                ? 'Supabase cloud sign-in'
                 : mode === 'signup'
                   ? 'New learner onboarding'
                   : mode === 'reset'
-                    ? 'Account recovery'
-                    : 'Save your recovery code'}
+                    ? isPasswordRecovery
+                      ? 'Set new password'
+                      : 'Account recovery'
+                    : 'Supabase Auth'}
             </span>
           </div>
           {showCloseButton && onClose && mode !== 'recovery' && (
@@ -576,14 +655,18 @@ export function AuthPanel({
                 ? 'Welcome back'
                 : mode === 'signup'
                   ? 'Create your profile'
-                  : 'Reset your password'}
+                  : isPasswordRecovery
+                    ? 'Choose a new password'
+                    : 'Reset your password'}
             </h1>
             <p className="mt-1.5 text-sm text-slate-400">
               {mode === 'login'
-                ? 'Sign in with your email or username to resume your tracks and labs.'
+                ? 'Sign in with your email and password to sync your CyberArena progress.'
                 : mode === 'signup'
-                  ? 'Set up a password-protected local profile with live strength verification.'
-                  : 'Enter your email or username along with your saved recovery code.'}
+                  ? 'Create a cloud CyberArena account synced with Supabase Auth.'
+                  : isPasswordRecovery
+                    ? 'Enter a new strong password for your CyberArena account.'
+                    : 'Enter your account email and we will send you a password reset link.'}
             </p>
 
             {/* Mode Tabs */}
@@ -622,6 +705,28 @@ export function AuthPanel({
               </div>
             )}
 
+            {!isSupabaseMode && (
+              <div
+                role="alert"
+                className="mt-5 flex items-start gap-2.5 rounded-lg border border-amber-400/45 bg-amber-950/30 px-3.5 py-3 text-xs leading-relaxed text-amber-100"
+              >
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <div>
+                  <p className="font-semibold text-amber-200">
+                    Supabase cloud auth is not configured
+                  </p>
+                  <p className="mt-0.5 text-amber-100/90">
+                    {supabaseConfigError ??
+                      'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable cloud sign-in, signup, and progress sync.'}
+                  </p>
+                  <p className="mt-1 text-amber-200/80">
+                    Local-only password accounts are disabled so credentials are never confused with cloud auth. Use{' '}
+                    <span className="font-semibold">Demo Cadet</span> below for local preview only.
+                  </p>
+                </div>
+              </div>
+            )}
+
             {notice && (
               <div
                 role="status"
@@ -637,13 +742,13 @@ export function AuthPanel({
               <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4" noValidate>
                 <div>
                   <label htmlFor="auth-identifier" className="block text-xs font-medium text-slate-300">
-                    Email or username
+                    Email address
                   </label>
                   <div className="relative mt-1.5">
                     <input
                       id="auth-identifier"
-                      type="text"
-                      autoComplete="username"
+                      type={isSupabaseMode ? 'email' : 'text'}
+                      autoComplete={isSupabaseMode ? 'email' : 'username'}
                       aria-invalid={identifierTouched && identifier.length > 0 && !identifierValidation.valid}
                       aria-describedby="auth-identifier-feedback"
                       value={identifier}
@@ -652,7 +757,7 @@ export function AuthPanel({
                         if (error) setError(null);
                       }}
                       onBlur={() => setIdentifierTouched(true)}
-                      placeholder="alex@example.com or @alex"
+                      placeholder={isSupabaseMode ? 'alex@example.com' : 'alex@example.com or @alex'}
                       className={`min-h-[44px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
                         identifier.length > 0 && !identifierValidation.valid
                           ? 'border-amber-400/60 focus:border-amber-400 focus:ring-amber-400/25'
@@ -798,14 +903,16 @@ export function AuthPanel({
 
                 <button
                   type="submit"
-                  disabled={busy || lockoutSeconds > 0}
+                  disabled={busy || lockoutSeconds > 0 || !isSupabaseMode}
                   className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer tabular-nums"
                 >
-                  {lockoutSeconds > 0
-                    ? `Cooldown active (${lockoutSeconds}s)`
-                    : busy
-                      ? 'Verifying...'
-                      : 'Sign In'}
+                  {!isSupabaseMode
+                    ? 'Cloud Sign In Unavailable (Missing Env Vars)'
+                    : lockoutSeconds > 0
+                      ? `Cooldown active (${lockoutSeconds}s)`
+                      : busy
+                        ? 'Verifying...'
+                        : 'Sign In'}
                 </button>
 
                 <div className="relative py-1">
@@ -813,7 +920,7 @@ export function AuthPanel({
                     <div className="w-full border-t border-[#1c2e4d]" />
                   </div>
                   <div className="relative flex justify-center text-xs">
-                    <span className="bg-[#070e1b] px-3 text-slate-500">or explore instantly</span>
+                    <span className="bg-[#070e1b] px-3 text-slate-500">or preview locally</span>
                   </div>
                 </div>
 
@@ -826,7 +933,7 @@ export function AuthPanel({
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-4 text-sm font-medium text-slate-100 hover:border-[#22d3ee]/55 hover:text-white transition-colors cursor-pointer"
                 >
                   <Sparkles className="h-4 w-4 text-[#22d3ee]" />
-                  <span>Continue as Demo Cadet</span>
+                  <span>Continue as Demo Cadet (Local Preview Only)</span>
                 </button>
               </form>
             )}
@@ -1148,10 +1255,14 @@ export function AuthPanel({
 
                 <button
                   type="submit"
-                  disabled={busy}
-                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 transition-colors cursor-pointer"
+                  disabled={busy || !isSupabaseMode}
+                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  {busy ? 'Encrypting vault...' : 'Create Account'}
+                  {!isSupabaseMode
+                    ? 'Cloud Registration Unavailable (Missing Env Vars)'
+                    : busy
+                      ? 'Creating account...'
+                      : 'Create Account'}
                 </button>
               </form>
             )}
@@ -1159,107 +1270,114 @@ export function AuthPanel({
             {/* Reset Password Form */}
             {mode === 'reset' && (
               <form onSubmit={handleResetSubmit} className="mt-6 space-y-4" noValidate>
-                <div>
-                  <label htmlFor="reset-identifier" className="block text-xs font-medium text-slate-300">
-                    Email or username
-                  </label>
-                  <input
-                    id="reset-identifier"
-                    type="text"
-                    value={resetIdentifier}
-                    onChange={(event) => {
-                      setResetIdentifier(event.target.value);
-                      if (error) setError(null);
-                    }}
-                    placeholder="alex@example.com or alex_cyber"
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between text-xs">
-                    <label htmlFor="reset-code" className="font-medium text-slate-300">
-                      One-time recovery code
+                {!isPasswordRecovery && (
+                  <div>
+                    <label htmlFor="reset-identifier" className="block text-xs font-medium text-slate-300">
+                      Email address
                     </label>
-                    <span className="text-[11px] text-slate-400 tabular-nums">
-                      {Math.min(12, recoveryCleanLength)} / 12 characters
-                    </span>
-                  </div>
-                  <input
-                    id="reset-code"
-                    type="text"
-                    value={recoveryInput}
-                    onChange={(event) => {
-                      setRecoveryInput(formatRecoveryCodeInput(event.target.value));
-                      if (error) setError(null);
-                    }}
-                    placeholder="CA-XXXX-XXXX-XXXX"
-                    autoComplete="off"
-                    spellCheck={false}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm tracking-wider text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
-                    style={{ fontFamily: 'var(--font-mono)' }}
-                  />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="reset-new-password" className="block text-xs font-medium text-slate-300">
-                      New password
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => handleGeneratePassword('reset')}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
-                    >
-                      {copiedGenerated ? (
-                        <>
-                          <Check className="h-3 w-3" />
-                          <span>Generated & copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Wand2 className="h-3 w-3" />
-                          <span>Generate strong</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <div className="relative mt-1.5">
                     <input
-                      id="reset-new-password"
-                      type={showNewPassword ? 'text' : 'password'}
-                      autoComplete="new-password"
-                      value={newPassword}
+                      id="reset-identifier"
+                      type="email"
+                      autoComplete="email"
+                      value={resetIdentifier}
                       onChange={(event) => {
-                        setNewPassword(event.target.value);
+                        setResetIdentifier(event.target.value);
                         if (error) setError(null);
                       }}
-                      onKeyUp={handleCapsLockCheck}
-                      onKeyDown={handleCapsLockCheck}
-                      placeholder="Choose a new strong password"
-                      className="min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      placeholder="alex@example.com"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setShowNewPassword((prev) => !prev)}
-                      aria-label={showNewPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-white transition-colors cursor-pointer"
-                    >
-                      {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
                   </div>
-                  {capsLockOn && (
-                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-300">
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                      <span>Caps Lock is turned on.</span>
-                    </p>
-                  )}
+                )}
 
-                  <PasswordStrengthMeter
-                    strength={resetStrength}
-                    passwordLength={newPassword.length}
-                  />
-                </div>
+                {false && (
+                  <div>
+                    <div className="flex items-center justify-between text-xs">
+                      <label htmlFor="reset-code" className="font-medium text-slate-300">
+                        One-time recovery code
+                      </label>
+                      <span className="text-[11px] text-slate-400 tabular-nums">
+                        {Math.min(12, recoveryCleanLength)} / 12 characters
+                      </span>
+                    </div>
+                    <input
+                      id="reset-code"
+                      type="text"
+                      value={recoveryInput}
+                      onChange={(event) => {
+                        setRecoveryInput(formatRecoveryCodeInput(event.target.value));
+                        if (error) setError(null);
+                      }}
+                      placeholder="CA-XXXX-XXXX-XXXX"
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm tracking-wider text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      style={{ fontFamily: 'var(--font-mono)' }}
+                    />
+                  </div>
+                )}
+
+                {(!isSupabaseMode || isPasswordRecovery) && (
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label htmlFor="reset-new-password" className="block text-xs font-medium text-slate-300">
+                        New password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => handleGeneratePassword('reset')}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
+                      >
+                        {copiedGenerated ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>Generated & copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Wand2 className="h-3 w-3" />
+                            <span>Generate strong</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <div className="relative mt-1.5">
+                      <input
+                        id="reset-new-password"
+                        type={showNewPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        value={newPassword}
+                        onChange={(event) => {
+                          setNewPassword(event.target.value);
+                          if (error) setError(null);
+                        }}
+                        onKeyUp={handleCapsLockCheck}
+                        onKeyDown={handleCapsLockCheck}
+                        placeholder="Choose a new strong password"
+                        className="min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword((prev) => !prev)}
+                        aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-white transition-colors cursor-pointer"
+                      >
+                        {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                    {capsLockOn && (
+                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-300">
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                        <span>Caps Lock is turned on.</span>
+                      </p>
+                    )}
+
+                    <PasswordStrengthMeter
+                      strength={resetStrength}
+                      passwordLength={newPassword.length}
+                    />
+                  </div>
+                )}
 
                 {error && (
                   <div
@@ -1273,15 +1391,26 @@ export function AuthPanel({
 
                 <button
                   type="submit"
-                  disabled={busy}
-                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 transition-colors cursor-pointer"
+                  disabled={busy || !isSupabaseMode}
+                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  {busy ? 'Resetting password...' : 'Reset Password'}
+                  {!isSupabaseMode
+                    ? 'Password Reset Unavailable (Missing Env Vars)'
+                    : !isPasswordRecovery
+                      ? busy
+                        ? 'Sending reset link...'
+                        : 'Send Password Reset Email'
+                      : busy
+                        ? 'Updating password...'
+                        : 'Update Password'}
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => switchMode('login')}
+                  onClick={() => {
+                    if (isPasswordRecovery) onClearPasswordRecovery?.();
+                    switchMode('login');
+                  }}
                   className="inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -1291,7 +1420,9 @@ export function AuthPanel({
             )}
 
             <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-500">
-              Browser-local vault: credentials are salted and hashed with PBKDF2-SHA256. Never reuse sensitive real-world passwords in a frontend demo.
+              {isSupabaseMode
+                ? 'Authenticated via Supabase Auth. Your progress is synced to your cloud profile with Row Level Security.'
+                : 'Cloud authentication requires VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Demo Cadet is strictly a local browser preview.'}
             </p>
           </>
         )}

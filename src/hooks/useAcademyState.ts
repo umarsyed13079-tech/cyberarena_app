@@ -12,6 +12,8 @@ import {
   type SimulatedHttpRecord,
 } from '../data/academyContentData';
 import type { UserProfile } from '../types';
+import { isSupabaseConfigured } from '../utils/supabase';
+import { fetchUserProgressRows, upsertProgressItem } from '../utils/cloudProgress';
 
 export interface ExamAttemptRecord {
   id: string;
@@ -121,7 +123,62 @@ export function useAcademyState(user: UserProfile | null) {
 
   useEffect(() => {
     setState(readState(storageKey));
-  }, [storageKey]);
+
+    if (!user || user.isDemo || !isSupabaseConfigured) return;
+
+    let cancelled = false;
+    void fetchUserProgressRows(user.id).then((rows) => {
+      if (cancelled) return;
+      const labRows = rows.filter((row) => row.item_type === 'academy_lab');
+      if (labRows.length === 0) return;
+
+      setState((prev) => {
+        const nextCompleted = new Set(prev.completedLabIds);
+        const nextDates = new Set(prev.activeDates);
+        const newActivity: AcademyStorageState['recentActivity'] = [];
+
+        for (const row of labRows) {
+          const date = new Date(row.completed_at);
+          if (!Number.isNaN(date.getTime())) {
+            nextDates.add(
+              `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`,
+            );
+          }
+
+          if (!nextCompleted.has(row.item_id)) {
+            nextCompleted.add(row.item_id);
+            const lab = ACADEMY_LABS.find((l) => l.id === row.item_id);
+            newActivity.push({
+              id: row.id ?? `cloud-academy-${row.item_id}`,
+              label: `Solved lab: ${lab?.title ?? row.item_id}`,
+              xp: row.xp_awarded || lab?.xp || 100,
+              timestamp: row.completed_at,
+              type: 'lab',
+            });
+          }
+        }
+
+        const existingIds = new Set(prev.recentActivity.map((a) => a.id));
+        const mergedActivity = [
+          ...prev.recentActivity,
+          ...newActivity.filter((a) => !existingIds.has(a.id)),
+        ]
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+          .slice(0, 25);
+
+        return {
+          ...prev,
+          completedLabIds: Array.from(nextCompleted),
+          activeDates: Array.from(nextDates),
+          recentActivity: mergedActivity,
+        };
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storageKey, user?.id, user?.isDemo]);
 
   useEffect(() => {
     try {
@@ -258,9 +315,13 @@ export function useAcademyState(user: UserProfile | null) {
         };
       });
 
+      if (user && !user.isDemo && isSupabaseConfigured && !alreadyDone) {
+        void upsertProgressItem(user.id, 'academy_lab', labId, awardedXp > 0 ? awardedXp : lab.xp);
+      }
+
       return { awardedXp, bonusAwarded };
     },
-    [state.completedLabIds, state.hintsRevealed, state.solvedMysteryIds],
+    [state.completedLabIds, state.hintsRevealed, state.solvedMysteryIds, user],
   );
 
   const recordExamAttempt = useCallback(

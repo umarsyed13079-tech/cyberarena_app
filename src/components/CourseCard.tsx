@@ -37,6 +37,8 @@ export function CourseCard({
           <img
             src={course.image}
             alt={course.imageAlt}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
             className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"

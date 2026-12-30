@@ -16,6 +16,7 @@ import { COURSES } from '../data/courses';
 import { TRAINING_ROOMS } from '../data/roomsData';
 import { ACADEMY_LABS } from '../data/academyData';
 import { CTF_ARENA_CHALLENGES } from '../data/ctfArenaData';
+import { isSupabaseConfigured, supabaseConfigError } from '../utils/supabase';
 
 interface DeploymentChecklistModalProps {
   open: boolean;
@@ -33,7 +34,7 @@ interface AutoCheckResult {
 
 interface ManualCheckItem {
   id: string;
-  group: 'build' | 'github' | 'vercel' | 'post';
+  group: 'build' | 'github' | 'cloudflare' | 'post';
   title: string;
   description: string;
   command?: string;
@@ -73,8 +74,8 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
   {
     id: 'gh-config',
     group: 'github',
-    title: 'Confirm vercel.json & .gitignore are committed',
-    description: 'Ensure SPA rewrites, security headers, and node_modules/dist exclusions are in Git.',
+    title: 'Confirm wrangler.toml, _redirects, _headers & .gitignore are committed',
+    description: 'Ensure Cloudflare Pages SPA fallback, security headers, and dist/node_modules exclusions are in Git.',
   },
   {
     id: 'gh-push',
@@ -84,16 +85,16 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
     command: 'git push -u origin main',
   },
   {
-    id: 'vc-import',
-    group: 'vercel',
-    title: 'Import repo in Vercel (Framework: Vite)',
-    description: 'Build command: npm run build · Output directory: dist · Node.js: 20.x.',
+    id: 'cf-import',
+    group: 'cloudflare',
+    title: 'Connect repo in Cloudflare Pages (Preset: Vite)',
+    description: 'Build command: npm run build · Build output directory: dist · Node.js: 20 or 22.',
   },
   {
-    id: 'vc-env',
-    group: 'vercel',
-    title: 'Confirm no unnecessary secrets are exposed',
-    description: 'No API keys are required for the static browser-only CyberArena build.',
+    id: 'cf-env',
+    group: 'cloudflare',
+    title: 'Set VITE_SUPABASE_URL & VITE_SUPABASE_PUBLISHABLE_KEY in Cloudflare Pages',
+    description: 'Add both public build-time vars in Production & Preview, and keep GEMINI_API_KEY, APP_URL, and SUPABASE_SERVICE_ROLE_KEY server-only.',
   },
   {
     id: 'post-routes',
@@ -112,7 +113,7 @@ const MANUAL_ITEMS: ManualCheckItem[] = [
 const GROUP_LABELS: Record<ManualCheckItem['group'], string> = {
   build: 'Build & TypeScript Verification (Run Locally)',
   github: 'GitHub Repository Readiness',
-  vercel: 'Vercel Project Configuration',
+  cloudflare: 'Cloudflare Pages Configuration',
   post: 'Post-Deploy Live Smoke Tests',
 };
 
@@ -156,6 +157,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
     setIsScanning(true);
     setAutoChecks([
       { id: 'meta', label: 'HTML Title & Meta Description', detail: 'Scanning...', status: 'running' },
+      { id: 'supabase-env', label: 'Supabase Public Env Variables', detail: 'Scanning...', status: 'running' },
       { id: 'catalog', label: 'Curriculum & Lab Integrity', detail: 'Scanning...', status: 'running' },
       { id: 'storage', label: 'Browser localStorage Persistence', detail: 'Scanning...', status: 'running' },
       { id: 'webgl', label: '3D Graphics / Fallback Support', detail: 'Scanning...', status: 'running' },
@@ -178,6 +180,16 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             ? `"${title}" with SEO description present.`
             : 'Missing document title or meta description in index.html.',
         status: title && metaDesc ? 'pass' : 'warn',
+      });
+
+      // 1b. Supabase public env configuration
+      results.push({
+        id: 'supabase-env',
+        label: 'Supabase Public Env Variables',
+        detail: isSupabaseConfigured
+          ? 'VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are set for this build.'
+          : (supabaseConfigError ?? 'Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY.'),
+        status: isSupabaseConfigured ? 'pass' : 'warn',
       });
 
       // 2. Curriculum & Lab Counts
@@ -242,8 +254,8 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
         id: 'origin',
         label: 'Secure Transport (HTTPS)',
         detail: isSecure
-          ? `Protocol OK (${window.location.protocol}//${window.location.host}). Vercel enforces HTTPS automatically.`
-          : 'Non-HTTPS origin detected. Deploy on Vercel for automatic SSL/TLS.',
+          ? `Protocol OK (${window.location.protocol}//${window.location.host}). Cloudflare enforces HTTPS automatically.`
+          : 'Non-HTTPS origin detected. Deploy on Cloudflare Pages for automatic SSL/TLS.',
         status: isSecure ? 'pass' : 'warn',
       });
 
@@ -255,7 +267,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
         id: 'images',
         label: 'Static Asset URL Format',
         detail: validPaths
-          ? 'All course artwork paths match vite.config.ts asset copy & vercel.json rules.'
+          ? 'All course artwork paths match vite.config.ts asset copy & Cloudflare _redirects rules.'
           : 'One or more course image paths may need review before production deploy.',
         status: validPaths ? 'pass' : 'warn',
       });
@@ -279,7 +291,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
     () => autoChecks.filter((c) => c.status === 'pass').length,
     [autoChecks],
   );
-  const totalCount = MANUAL_ITEMS.length + Math.max(autoChecks.length, 6);
+  const totalCount = MANUAL_ITEMS.length + Math.max(autoChecks.length, 7);
   const overallPercent = Math.round(((manualDoneCount + autoPassCount) / totalCount) * 100);
 
   const toggleManual = (id: string) => {
@@ -310,7 +322,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
         (c) => `- [${c.status === 'pass' ? 'x' : ' '}] ${c.label} (${c.status.toUpperCase()}): ${c.detail}`,
       ),
       '',
-      '## Build, TypeScript & Vercel Checklist',
+      '## Build, TypeScript & Cloudflare Pages Checklist',
       ...MANUAL_ITEMS.map(
         (item) =>
           `- [${checkedMap[item.id] ? 'x' : ' '}] ${item.title}${item.command ? ` (\`${item.command}\`)` : ''}`,
@@ -340,7 +352,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               <Rocket className="h-3.5 w-3.5" />
-              Vercel Free Tier · Pre-Flight
+              Cloudflare Pages · Pre-Flight
             </p>
             <h2
               id="deploy-checklist-title"
@@ -440,13 +452,13 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             <TerminalSquare className="h-4 w-4 text-cyan-300 shrink-0 mt-0.5" />
             <span>
               Browser apps cannot execute shell commands directly. Run the copyable CLI commands below
-              in your terminal (or confirm they passed in AI Studio / Vercel build logs) and check each
+              in your terminal (or confirm they passed in AI Studio / Cloudflare build logs) and check each
               item as you verify it.
             </span>
           </div>
 
           {/* Grouped Interactive Manual Verification */}
-          {(['build', 'github', 'vercel', 'post'] as const).map((group) => {
+          {(['build', 'github', 'cloudflare', 'post'] as const).map((group) => {
             const items = MANUAL_ITEMS.filter((i) => i.group === group);
             return (
               <section key={group}>

@@ -8,6 +8,9 @@ interface LoginModalProps {
   initialMode?: 'login' | 'signup';
   hasGuestProgress: boolean;
   localAccountsCount: number;
+  isSupabaseMode?: boolean;
+  supabaseConfigError?: string | null;
+  isPasswordRecovery?: boolean;
   onClose: () => void;
   onLogin: (payload: LoginPayload) => Promise<AuthResult>;
   onRegister: (payload: RegisterPayload) => Promise<AuthResult>;
@@ -16,6 +19,9 @@ interface LoginModalProps {
     recoveryCode: string;
     newPassword: string;
   }) => Promise<AuthResult>;
+  onRequestPasswordReset?: (email: string) => Promise<AuthResult>;
+  onUpdateRecoveredPassword?: (newPassword: string) => Promise<AuthResult>;
+  onClearPasswordRecovery?: () => void;
   onDemoLogin: () => void;
 }
 
@@ -24,10 +30,16 @@ export function LoginModal({
   initialMode = 'login',
   hasGuestProgress,
   localAccountsCount,
+  isSupabaseMode = false,
+  supabaseConfigError = null,
+  isPasswordRecovery = false,
   onClose,
   onLogin,
   onRegister,
   onResetPassword,
+  onRequestPasswordReset,
+  onUpdateRecoveredPassword,
+  onClearPasswordRecovery,
   onDemoLogin,
 }: LoginModalProps) {
   const [showingRecovery, setShowingRecovery] = useState(false);
@@ -69,12 +81,18 @@ export function LoginModal({
           initialMode={initialMode}
           hasGuestProgress={hasGuestProgress}
           localAccountsCount={localAccountsCount}
+          isSupabaseMode={isSupabaseMode}
+          supabaseConfigError={supabaseConfigError}
+          isPasswordRecovery={isPasswordRecovery}
           showCloseButton
           onClose={onClose}
           onSuccess={onClose}
           onLogin={onLogin}
           onRegister={onRegister}
           onResetPassword={onResetPassword}
+          onRequestPasswordReset={onRequestPasswordReset}
+          onUpdateRecoveredPassword={onUpdateRecoveredPassword}
+          onClearPasswordRecovery={onClearPasswordRecovery}
           onDemoLogin={onDemoLogin}
           onRecoveryVisibilityChange={setShowingRecovery}
         />

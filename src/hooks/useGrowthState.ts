@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getDailyChallengeForDate } from '../data/growthData';
 import type { UserProfile } from '../types';
+import { isSupabaseConfigured } from '../utils/supabase';
+import {
+  decodeDailyChallengeItemId,
+  encodeDailyChallengeItemId,
+  fetchUserProgressRows,
+  upsertProgressItem,
+} from '../utils/cloudProgress';
 
 export const COMMUNITY_STORAGE_KEY = 'cyberarena_community_v1';
 export const GROWTH_EVENTS_KEY = 'cyberarena_growth_events_v1';
@@ -150,6 +157,7 @@ export function getDateKey(date = new Date()): string {
 
 export function getReferralCodeForUser(user: UserProfile | null): string {
   if (!user) return '';
+  if (user.referralCode) return user.referralCode.toUpperCase();
   return user.username.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
 }
 
@@ -211,6 +219,55 @@ export function useGrowthState(user: UserProfile | null) {
   useEffect(() => {
     writeJson(COMMUNITY_STORAGE_KEY, store);
   }, [store]);
+
+  // Hydrate solved daily challenges from Supabase user_progress for authenticated cloud accounts
+  useEffect(() => {
+    if (!user || user.isDemo || !isSupabaseConfigured) return;
+
+    let cancelled = false;
+    const keyForUser = user.username;
+    void fetchUserProgressRows(user.id).then((rows) => {
+      if (cancelled) return;
+      const dailyRows = rows.filter((row) => row.item_type === 'daily_challenge');
+      if (dailyRows.length === 0) return;
+
+      setStore((prev) => {
+        const existingList = prev.dailyCompletionsByUser[keyForUser] ?? [];
+        const existingKeys = new Set(existingList.map((r) => `${r.dateKey}::${r.challengeId}`));
+        const additions: DailyChallengeRecord[] = [];
+
+        for (const row of dailyRows) {
+          const decoded = decodeDailyChallengeItemId(row.item_id);
+          if (!decoded) continue;
+          const uniqueKey = `${decoded.dateKey}::${decoded.challengeId}`;
+          if (!existingKeys.has(uniqueKey)) {
+            existingKeys.add(uniqueKey);
+            additions.push({
+              dateKey: decoded.dateKey,
+              challengeId: decoded.challengeId,
+              solvedAt: row.completed_at,
+              xpAwarded: row.xp_awarded || 50,
+            });
+          }
+        }
+
+        if (additions.length === 0) return prev;
+        return {
+          ...prev,
+          dailyCompletionsByUser: {
+            ...prev.dailyCompletionsByUser,
+            [keyForUser]: [...additions, ...existingList].sort(
+              (a, b) => new Date(b.solvedAt).getTime() - new Date(a.solvedAt).getTime(),
+            ),
+          },
+        };
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, user?.isDemo, user?.username]);
 
   // Log real visit once per browser session
   useEffect(() => {
@@ -288,6 +345,14 @@ export function useGrowthState(user: UserProfile | null) {
           },
         };
       });
+      if (user && !user.isDemo && isSupabaseConfigured) {
+        void upsertProgressItem(
+          user.id,
+          'daily_challenge',
+          encodeDailyChallengeItemId(todayKey, challengeId),
+          xpReward,
+        );
+      }
       logEvent('daily_challenge', actorKey, challengeId);
       pushToast({
         title: 'Daily Challenge Complete!',
@@ -297,7 +362,7 @@ export function useGrowthState(user: UserProfile | null) {
       });
       return true;
     },
-    [actorKey, isTodayChallengeSolved, logEvent, pushToast, todayKey],
+    [actorKey, isTodayChallengeSolved, logEvent, pushToast, todayKey, user],
   );
 
   const attributeReferralOnSignup = useCallback(

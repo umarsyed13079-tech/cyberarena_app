@@ -28,6 +28,7 @@ import {
 interface ProfileSettingsModalProps {
   open: boolean;
   user: UserProfile | null;
+  isSupabaseMode?: boolean;
   onClose: () => void;
   onUpdateProfile: (payload: UpdateProfilePayload) => AuthResult;
   onChangePassword: (currentPassword: string, newPassword: string) => Promise<AuthResult>;
@@ -40,6 +41,7 @@ const ACCENT_KEYS: AvatarAccent[] = ['cyan', 'blue', 'emerald', 'indigo', 'amber
 export function ProfileSettingsModal({
   open,
   user,
+  isSupabaseMode = false,
   onClose,
   onUpdateProfile,
   onChangePassword,
@@ -171,7 +173,14 @@ export function ProfileSettingsModal({
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      setPasswordStatus({ type: 'success', message: 'Password updated and re-salted locally.' });
+      setPasswordStatus({
+        type: 'success',
+        message:
+          res.message ??
+          (isSupabaseMode
+            ? 'Password updated securely in Supabase Auth.'
+            : 'Password updated and re-salted locally.'),
+      });
     } finally {
       setBusy(false);
     }
@@ -430,7 +439,7 @@ export function ProfileSettingsModal({
           <div className="mt-5 space-y-5">
             {user.isDemo ? (
               <div className="rounded-xl border border-[#1c2e4d] bg-[#0d1628] p-4 text-xs leading-relaxed text-slate-300">
-                You are currently exploring as <span className="font-semibold text-white">Demo Cadet</span>. Create a full local account from the Login screen to protect your progress with a password and recovery code.
+                You are currently exploring as <span className="font-semibold text-white">Demo Cadet</span> (local preview only — progress is not synced to Supabase cloud). Sign in or create a Supabase account from the Login screen to sync your progress across devices.
               </div>
             ) : (
               <>
@@ -528,45 +537,59 @@ export function ProfileSettingsModal({
                   </button>
                 </form>
 
-                <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
-                        <KeyRound className="h-4 w-4 text-[#22d3ee]" />
-                        <span>Recovery Code</span>
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-400">
-                        Rotating your recovery code invalidates the previous code immediately.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={handleRegenerateCode}
-                      className="shrink-0 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-3 py-1.5 text-xs font-medium text-slate-100 hover:border-[#22d3ee]/60 disabled:opacity-50 transition-colors cursor-pointer"
-                    >
-                      Generate New
-                    </button>
+                {isSupabaseMode ? (
+                  <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4">
+                    <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
+                      <KeyRound className="h-4 w-4 text-[#22d3ee]" />
+                      <span>Email Password Recovery</span>
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                      This account uses Supabase Auth. If you ever forget your password, use the{' '}
+                      <span className="text-slate-200 font-medium">Forgot password?</span> link on the sign-in screen to receive a verified reset link at{' '}
+                      <span className="text-[#22d3ee]">{user.email}</span>.
+                    </p>
                   </div>
-                  {newRecoveryCode && (
-                    <div className="flex items-center justify-between gap-3 rounded-lg border border-[#22d3ee]/40 bg-[#080e1b] px-3.5 py-2.5">
-                      <code
-                        className="text-xs sm:text-sm font-semibold tracking-wider text-[#22d3ee]"
-                        style={{ fontFamily: 'var(--font-mono)' }}
-                      >
-                        {newRecoveryCode}
-                      </code>
+                ) : (
+                  <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
+                          <KeyRound className="h-4 w-4 text-[#22d3ee]" />
+                          <span>Recovery Code</span>
+                        </h3>
+                        <p className="mt-1 text-xs text-slate-400">
+                          Rotating your recovery code invalidates the previous code immediately.
+                        </p>
+                      </div>
                       <button
                         type="button"
-                        onClick={handleCopyCode}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-[#22d3ee] cursor-pointer"
+                        disabled={busy}
+                        onClick={handleRegenerateCode}
+                        className="shrink-0 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-3 py-1.5 text-xs font-medium text-slate-100 hover:border-[#22d3ee]/60 disabled:opacity-50 transition-colors cursor-pointer"
                       >
-                        {copiedCode ? <Check className="h-3.5 w-3.5 text-[#22d3ee]" /> : <Copy className="h-3.5 w-3.5" />}
-                        <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                        Generate New
                       </button>
                     </div>
-                  )}
-                </div>
+                    {newRecoveryCode && (
+                      <div className="flex items-center justify-between gap-3 rounded-lg border border-[#22d3ee]/40 bg-[#080e1b] px-3.5 py-2.5">
+                        <code
+                          className="text-xs sm:text-sm font-semibold tracking-wider text-[#22d3ee]"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          {newRecoveryCode}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={handleCopyCode}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-[#22d3ee] cursor-pointer"
+                        >
+                          {copiedCode ? <Check className="h-3.5 w-3.5 text-[#22d3ee]" /> : <Copy className="h-3.5 w-3.5" />}
+                          <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {passwordStatus && (
                   <div
@@ -589,12 +612,16 @@ export function ProfileSettingsModal({
                 <div className="rounded-xl border border-rose-500/30 bg-rose-950/15 p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-rose-200">Delete Local Account</h3>
+                      <h3 className="text-sm font-semibold text-rose-200">
+                        {isSupabaseMode ? 'Cloud Account Deletion' : 'Delete Local Account'}
+                      </h3>
                       <p className="mt-0.5 text-xs text-slate-400">
-                        Removes this profile and its saved XP/lessons from this browser.
+                        {isSupabaseMode
+                          ? 'Cloud account deletion requires a server-side admin endpoint (never exposed in browser code). Sign out safely anytime.'
+                          : 'Removes this profile and its saved XP/lessons from this browser.'}
                       </p>
                     </div>
-                    {!deleteOpen && (
+                    {!isSupabaseMode && !deleteOpen && (
                       <button
                         type="button"
                         onClick={() => setDeleteOpen(true)}
@@ -605,7 +632,7 @@ export function ProfileSettingsModal({
                       </button>
                     )}
                   </div>
-                  {deleteOpen && (
+                  {!isSupabaseMode && deleteOpen && (
                     <form onSubmit={handleDeleteSubmit} className="mt-3 flex flex-col sm:flex-row gap-2">
                       <input
                         type="password"

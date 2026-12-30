@@ -1,0 +1,19 @@
+# Cloudflare Pages Configuration (Single Source of Truth)
+# Used by Wrangler CLI and matches the Cloudflare Pages project name.
+name = "cyberarena-app"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "dist"
+
+# Environment Variable Notes (Do NOT commit real credentials or secrets here):
+# - Required PUBLIC frontend build variables (configure in Cloudflare Dashboard ->
+#   Workers & Pages -> cyberarena-app -> Settings -> Variables and Secrets for both
+#   Production and Preview, then redeploy so Vite embeds them at build time):
+#     VITE_SUPABASE_URL
+#     VITE_SUPABASE_PUBLISHABLE_KEY
+# - SERVER-ONLY variables & secrets (NEVER prefix with VITE_; configure ONLY for
+#   Cloudflare Pages Functions / Workers runtime under context.env):
+#     GEMINI_API_KEY
+#     APP_URL
+#     SUPABASE_SERVICE_ROLE_KEY
+# - Future backend API routes can be added under ./functions/api/*.ts without
+#   changing pages_build_output_dir.

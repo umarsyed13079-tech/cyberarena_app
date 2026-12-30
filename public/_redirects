@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback routing.
+# Existing static assets (/assets/*, /src/assets/*, /robots.txt, /sitemap.xml)
+# and Pages Functions (/api/*) are served automatically before this rule runs.
+/* /index.html 200

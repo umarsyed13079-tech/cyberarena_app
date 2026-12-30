@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ROOM_BADGES, TRAINING_ROOMS, type RoomPathId } from '../data/roomsData';
 import type { UserProfile } from '../types';
+import { isSupabaseConfigured } from '../utils/supabase';
+import {
+  deleteProgressItem,
+  fetchUserProgressRows,
+  upsertProgressItem,
+} from '../utils/cloudProgress';
 
 export interface RoomsStorageState {
   completedTaskIds: Record<string, string[]>;
@@ -79,10 +85,80 @@ export function useRoomsState(user: UserProfile | null) {
     typeof window !== 'undefined' ? readState(storageKey) : DEFAULT_ROOMS_STATE,
   );
 
-  // Sync when switching accounts
+  // Sync when switching accounts and hydrate cloud-saved completed rooms
   useEffect(() => {
-    setState(readState(storageKey));
-  }, [storageKey]);
+    const localSnapshot = readState(storageKey);
+    setState(localSnapshot);
+
+    if (!user || user.isDemo || !isSupabaseConfigured) return;
+
+    let cancelled = false;
+    void fetchUserProgressRows(user.id).then((rows) => {
+      if (cancelled) return;
+      const roomRows = rows.filter((row) => row.item_type === 'room');
+      if (roomRows.length === 0) return;
+
+      setState((prev) => {
+        const nextCompletedRooms = new Set(prev.completedRoomIds);
+        const nextDates = new Set(prev.activeDates);
+        const nextTasks = { ...prev.completedTaskIds };
+        const nextQuestions = { ...prev.answeredQuestionIds };
+        const newEvents: RoomsStorageState['recentEvents'] = [];
+
+        for (const row of roomRows) {
+          const room = TRAINING_ROOMS.find((r) => r.id === row.item_id);
+          const date = new Date(row.completed_at);
+          if (!Number.isNaN(date.getTime())) {
+            nextDates.add(
+              `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`,
+            );
+          }
+
+          const wasAlreadyLocal = nextCompletedRooms.has(row.item_id);
+          nextCompletedRooms.add(row.item_id);
+
+          if (room) {
+            if (!nextTasks[room.id] || nextTasks[room.id].length === 0) {
+              nextTasks[room.id] = room.tasks.map((t) => t.id);
+            }
+            if (!nextQuestions[room.id] || nextQuestions[room.id].length === 0) {
+              nextQuestions[room.id] = room.tasks.flatMap((t) => t.questions.map((q) => q.id));
+            }
+            if (!wasAlreadyLocal) {
+              newEvents.push({
+                id: row.id ?? `cloud-room-${room.id}`,
+                label: `Room cleared: ${room.title}`,
+                xp: row.xp_awarded || room.completionBonusXp,
+                timestamp: row.completed_at,
+                roomSlug: room.slug,
+              });
+            }
+          }
+        }
+
+        const existingIds = new Set(prev.recentEvents.map((e) => e.id));
+        const mergedEvents = [
+          ...prev.recentEvents,
+          ...newEvents.filter((e) => !existingIds.has(e.id)),
+        ]
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+          .slice(0, 20);
+
+        return {
+          ...prev,
+          completedRoomIds: Array.from(nextCompletedRooms),
+          completedTaskIds: nextTasks,
+          answeredQuestionIds: nextQuestions,
+          activeDates: Array.from(nextDates),
+          recentEvents: mergedEvents,
+        };
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storageKey, user?.id, user?.isDemo]);
 
   // Persist to localStorage
   useEffect(() => {
@@ -105,67 +181,92 @@ export function useRoomsState(user: UserProfile | null) {
     ...prev.recentEvents,
   ].slice(0, 20);
 
-  const toggleTaskCompleted = useCallback((roomId: string, taskId: string) => {
-    const room = TRAINING_ROOMS.find((r) => r.id === roomId);
-    const task = room?.tasks.find((t) => t.id === taskId);
-    if (!room || !task) return { xpAwarded: 0, roomCompletedNow: false };
+  const toggleTaskCompleted = useCallback(
+    (roomId: string, taskId: string) => {
+      const room = TRAINING_ROOMS.find((r) => r.id === roomId);
+      const task = room?.tasks.find((t) => t.id === taskId);
+      if (!room || !task) return { xpAwarded: 0, roomCompletedNow: false };
 
-    let xpAwarded = 0;
-    let roomCompletedNow = false;
-
-    setState((prev) => {
-      const existingTasks = prev.completedTaskIds[roomId] ?? [];
+      const existingTasks = state.completedTaskIds[roomId] ?? [];
       const alreadyDone = existingTasks.includes(taskId);
       const nextTasks = alreadyDone
         ? existingTasks.filter((id) => id !== taskId)
         : [...existingTasks, taskId];
-
       const allTasksDone = room.tasks.every((t) => nextTasks.includes(t.id));
-      const alreadyRoomDone = prev.completedRoomIds.includes(roomId);
-      let nextCompletedRooms = prev.completedRoomIds;
-      let nextEvents = prev.recentEvents;
+      const alreadyRoomDone = state.completedRoomIds.includes(roomId);
 
-      const today = getTodayKey();
-      const nextDates = prev.activeDates.includes(today)
-        ? prev.activeDates
-        : [...prev.activeDates, today];
+      const xpAwarded = !alreadyDone
+        ? task.xp + (allTasksDone && !alreadyRoomDone ? room.completionBonusXp : 0)
+        : 0;
+      const roomCompletedNow = !alreadyDone && allTasksDone && !alreadyRoomDone;
+      const roomUncompletedNow = alreadyDone && !allTasksDone && alreadyRoomDone;
 
-      if (!alreadyDone) {
-        xpAwarded = task.xp;
-        nextEvents = appendEvent(prev, `Completed task: ${task.title}`, task.xp, room.slug);
-        if (allTasksDone && !alreadyRoomDone) {
-          roomCompletedNow = true;
-          xpAwarded += room.completionBonusXp;
-          nextCompletedRooms = [...prev.completedRoomIds, roomId];
-          nextEvents = [
-            {
-              id: `${Date.now()}-bonus-${Math.random().toString(36).slice(2, 5)}`,
-              label: `Room cleared: ${room.title}`,
-              xp: room.completionBonusXp,
-              timestamp: new Date().toISOString(),
-              roomSlug: room.slug,
-            },
-            ...nextEvents,
-          ].slice(0, 20);
+      setState((prev) => {
+        const prevTasks = prev.completedTaskIds[roomId] ?? [];
+        const prevDone = prevTasks.includes(taskId);
+        const computedTasks = prevDone
+          ? prevTasks.filter((id) => id !== taskId)
+          : [...prevTasks, taskId];
+
+        const prevAllDone = room.tasks.every((t) => computedTasks.includes(t.id));
+        const prevRoomDone = prev.completedRoomIds.includes(roomId);
+        let nextCompletedRooms = prev.completedRoomIds;
+        let nextEvents = prev.recentEvents;
+
+        const today = getTodayKey();
+        const nextDates = prev.activeDates.includes(today)
+          ? prev.activeDates
+          : [...prev.activeDates, today];
+
+        if (!prevDone) {
+          nextEvents = appendEvent(prev, `Completed task: ${task.title}`, task.xp, room.slug);
+          if (prevAllDone && !prevRoomDone) {
+            nextCompletedRooms = [...prev.completedRoomIds, roomId];
+            nextEvents = [
+              {
+                id: `${Date.now()}-bonus-${Math.random().toString(36).slice(2, 5)}`,
+                label: `Room cleared: ${room.title}`,
+                xp: room.completionBonusXp,
+                timestamp: new Date().toISOString(),
+                roomSlug: room.slug,
+              },
+              ...nextEvents,
+            ].slice(0, 20);
+          }
+        } else if (!prevAllDone && prevRoomDone) {
+          nextCompletedRooms = prev.completedRoomIds.filter((id) => id !== roomId);
         }
-      } else if (!allTasksDone && alreadyRoomDone) {
-        nextCompletedRooms = prev.completedRoomIds.filter((id) => id !== roomId);
+
+        return {
+          ...prev,
+          completedTaskIds: {
+            ...prev.completedTaskIds,
+            [roomId]: computedTasks,
+          },
+          completedRoomIds: nextCompletedRooms,
+          activeDates: !prevDone ? nextDates : prev.activeDates,
+          recentEvents: nextEvents,
+        };
+      });
+
+      if (user && !user.isDemo && isSupabaseConfigured) {
+        if (roomCompletedNow) {
+          const roomTotalXp =
+            room.completionBonusXp +
+            room.tasks.reduce(
+              (sum, t) => sum + t.xp + t.questions.reduce((qSum, q) => qSum + q.xp, 0),
+              0,
+            );
+          void upsertProgressItem(user.id, 'room', roomId, roomTotalXp);
+        } else if (roomUncompletedNow) {
+          void deleteProgressItem(user.id, 'room', roomId);
+        }
       }
 
-      return {
-        ...prev,
-        completedTaskIds: {
-          ...prev.completedTaskIds,
-          [roomId]: nextTasks,
-        },
-        completedRoomIds: nextCompletedRooms,
-        activeDates: !alreadyDone ? nextDates : prev.activeDates,
-        recentEvents: nextEvents,
-      };
-    });
-
-    return { xpAwarded, roomCompletedNow };
-  }, []);
+      return { xpAwarded, roomCompletedNow };
+    },
+    [state.completedRoomIds, state.completedTaskIds, user],
+  );
 
   const markQuestionSolved = useCallback(
     (roomId: string, taskId: string, questionId: string) => {
@@ -174,16 +275,27 @@ export function useRoomsState(user: UserProfile | null) {
       const question = task?.questions.find((q) => q.id === questionId);
       if (!room || !task || !question) return { xpAwarded: 0, roomCompletedNow: false };
 
-      let xpAwarded = 0;
-      let roomCompletedNow = false;
+      const curQ = state.answeredQuestionIds[roomId] ?? [];
+      if (curQ.includes(questionId)) return { xpAwarded: 0, roomCompletedNow: false };
+
+      const nextQEstimate = [...curQ, questionId];
+      const curTasks = state.completedTaskIds[roomId] ?? [];
+      const completesTask =
+        task.questions.every((q) => nextQEstimate.includes(q.id)) && !curTasks.includes(taskId);
+      const nextTasksEstimate = completesTask ? [...curTasks, taskId] : curTasks;
+      const roomCompletedNow =
+        room.tasks.every((t) => nextTasksEstimate.includes(t.id)) &&
+        !state.completedRoomIds.includes(roomId);
+      const xpAwarded =
+        question.xp +
+        (completesTask ? task.xp : 0) +
+        (roomCompletedNow ? room.completionBonusXp : 0);
 
       setState((prev) => {
         const existingQ = prev.answeredQuestionIds[roomId] ?? [];
         if (existingQ.includes(questionId)) return prev;
 
         const nextQ = [...existingQ, questionId];
-        xpAwarded = question.xp;
-
         const existingTasks = prev.completedTaskIds[roomId] ?? [];
         const allTaskQuestionsSolved = task.questions.every((q) => nextQ.includes(q.id));
         let nextTasks = existingTasks;
@@ -191,7 +303,6 @@ export function useRoomsState(user: UserProfile | null) {
 
         if (allTaskQuestionsSolved && !existingTasks.includes(taskId)) {
           nextTasks = [...existingTasks, taskId];
-          xpAwarded += task.xp;
           nextEvents = [
             {
               id: `${Date.now()}-task-${Math.random().toString(36).slice(2, 5)}`,
@@ -207,8 +318,6 @@ export function useRoomsState(user: UserProfile | null) {
         const allTasksDone = room.tasks.every((t) => nextTasks.includes(t.id));
         let nextCompletedRooms = prev.completedRoomIds;
         if (allTasksDone && !prev.completedRoomIds.includes(roomId)) {
-          roomCompletedNow = true;
-          xpAwarded += room.completionBonusXp;
           nextCompletedRooms = [...prev.completedRoomIds, roomId];
           nextEvents = [
             {
@@ -241,9 +350,19 @@ export function useRoomsState(user: UserProfile | null) {
         };
       });
 
+      if (roomCompletedNow && user && !user.isDemo && isSupabaseConfigured) {
+        const roomTotalXp =
+          room.completionBonusXp +
+          room.tasks.reduce(
+            (sum, t) => sum + t.xp + t.questions.reduce((qSum, q) => qSum + q.xp, 0),
+            0,
+          );
+        void upsertProgressItem(user.id, 'room', roomId, roomTotalXp);
+      }
+
       return { xpAwarded, roomCompletedNow };
     },
-    [],
+    [state.answeredQuestionIds, state.completedRoomIds, state.completedTaskIds, user],
   );
 
   const revealHint = useCallback((roomId: string, questionId: string) => {
@@ -260,23 +379,29 @@ export function useRoomsState(user: UserProfile | null) {
     });
   }, []);
 
-  const resetRoomProgress = useCallback((roomId: string) => {
-    setState((prev) => {
-      const nextTasks = { ...prev.completedTaskIds };
-      const nextQ = { ...prev.answeredQuestionIds };
-      const nextHints = { ...prev.hintsRevealed };
-      delete nextTasks[roomId];
-      delete nextQ[roomId];
-      delete nextHints[roomId];
-      return {
-        ...prev,
-        completedTaskIds: nextTasks,
-        answeredQuestionIds: nextQ,
-        hintsRevealed: nextHints,
-        completedRoomIds: prev.completedRoomIds.filter((id) => id !== roomId),
-      };
-    });
-  }, []);
+  const resetRoomProgress = useCallback(
+    (roomId: string) => {
+      setState((prev) => {
+        const nextTasks = { ...prev.completedTaskIds };
+        const nextQ = { ...prev.answeredQuestionIds };
+        const nextHints = { ...prev.hintsRevealed };
+        delete nextTasks[roomId];
+        delete nextQ[roomId];
+        delete nextHints[roomId];
+        return {
+          ...prev,
+          completedTaskIds: nextTasks,
+          answeredQuestionIds: nextQ,
+          hintsRevealed: nextHints,
+          completedRoomIds: prev.completedRoomIds.filter((id) => id !== roomId),
+        };
+      });
+      if (user && !user.isDemo && isSupabaseConfigured) {
+        void deleteProgressItem(user.id, 'room', roomId);
+      }
+    },
+    [user],
+  );
 
   const derived = useMemo(() => {
     let totalRoomsXp = 0;

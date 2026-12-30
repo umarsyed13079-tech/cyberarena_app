@@ -147,6 +147,7 @@ export function CoursesSection({
                       src={course.image}
                       alt={course.imageAlt}
                       loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [course.id]: true }))
                       }

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Session, User } from '@supabase/supabase-js';
 import { COURSES } from '../data/courses';
 import {
   BADGES,
@@ -13,7 +14,6 @@ import type {
   AuthResult,
   AvatarAccent,
   CourseTopic,
-  LocalAccountRecord,
   UserProfile,
 } from '../types';
 import {
@@ -21,23 +21,34 @@ import {
   USERNAME_PATTERN,
   clearFailedAttempts,
   deriveDefaultUsername,
-  deriveSecretHash,
   evaluatePasswordStrength,
-  generateAccountId,
-  generateRecoveryCode,
-  generateSaltHex,
-  getLockoutRemainingSeconds,
   normalizeEmail,
   normalizeUsername,
-  readStoredAccounts,
-  recordFailedAttempt,
-  verifySecretHash,
-  writeStoredAccounts,
 } from '../utils/localAuth';
+import {
+  formatSupabaseAuthError,
+  isSupabaseConfigured,
+  mapProfileRowToUser,
+  missingSupabaseEnvVars,
+  normalizeFocusTrack,
+  supabase,
+  supabaseConfigError,
+  type SupabaseProfileRow,
+} from '../utils/supabase';
+import {
+  deleteProgressItem,
+  encodeLessonItemId,
+  fetchUserProgressRows,
+  importGuestProgressToSupabase,
+  mergeCloudProgressIntoArena,
+  syncProfileStats,
+  upsertProgressItem,
+} from '../utils/cloudProgress';
 
 const PROGRESS_STORAGE_KEY = 'cyberarena_progress_v1';
 const USER_STORAGE_KEY = 'cyberarena_user_v1';
 const SESSION_USER_KEY = 'cyberarena_session_user_v1';
+const USER_PREFS_KEY = 'cyberarena_profile_prefs_v1';
 
 const VALID_LESSON_IDS = new Map<string, Set<string>>(
   COURSES.map((course) => [course.id, new Set(course.lessons.map((lesson) => lesson.id))]),
@@ -109,7 +120,7 @@ function appendActivity(
     xpDelta,
     timestamp: new Date().toISOString(),
   };
-  return [entry, ...existing].slice(0, 20);
+  return [entry, ...existing].slice(0, 30);
 }
 
 const DEFAULT_PROGRESS: ArenaProgress = {
@@ -179,7 +190,7 @@ function readStoredProgressByKey(storageKey: string): ArenaProgress {
       activeDates: Array.isArray(parsed.activeDates)
         ? parsed.activeDates.filter((d): d is string => typeof d === 'string')
         : [],
-      activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog.slice(0, 20) : [],
+      activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog.slice(0, 30) : [],
       activeCourseId:
         typeof parsed.activeCourseId === 'string' && VALID_COURSE_IDS.has(parsed.activeCourseId)
           ? parsed.activeCourseId
@@ -195,6 +206,31 @@ function writeStoredProgressByKey(storageKey: string, progress: ArenaProgress): 
     window.localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
     // Ignore storage quota errors in restricted browser environments.
+  }
+}
+
+function readUserPrefs(userId: string): { bio?: string; avatarAccent?: AvatarAccent } {
+  try {
+    const raw = window.localStorage.getItem(`${USER_PREFS_KEY}:${userId}`);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as { bio?: string; avatarAccent?: AvatarAccent };
+    return {
+      bio: typeof parsed.bio === 'string' ? parsed.bio : undefined,
+      avatarAccent:
+        parsed.avatarAccent && VALID_ACCENTS.includes(parsed.avatarAccent)
+          ? parsed.avatarAccent
+          : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
+function writeUserPrefs(userId: string, prefs: { bio?: string; avatarAccent?: AvatarAccent }) {
+  try {
+    window.localStorage.setItem(`${USER_PREFS_KEY}:${userId}`, JSON.stringify(prefs));
+  } catch {
+    // Ignore storage errors.
   }
 }
 
@@ -231,6 +267,9 @@ function parseUserProfile(raw: string | null): UserProfile | null {
       joinedAt: typeof parsed.joinedAt === 'string' ? parsed.joinedAt : nowIso,
       lastLoginAt: typeof parsed.lastLoginAt === 'string' ? parsed.lastLoginAt : nowIso,
       isDemo: Boolean(parsed.isDemo),
+      referralCode: typeof parsed.referralCode === 'string' ? parsed.referralCode : undefined,
+      totalXp: typeof parsed.totalXp === 'number' ? parsed.totalXp : undefined,
+      streakDays: typeof parsed.streakDays === 'number' ? parsed.streakDays : undefined,
     };
   } catch {
     return null;
@@ -242,12 +281,12 @@ function readStoredUser(): { user: UserProfile | null; remembered: boolean } {
     const sessionRaw = window.sessionStorage.getItem(SESSION_USER_KEY);
     if (sessionRaw) {
       const parsed = parseUserProfile(sessionRaw);
-      if (parsed) return { user: parsed, remembered: false };
+      if (parsed?.isDemo) return { user: parsed, remembered: false };
     }
     const localRaw = window.localStorage.getItem(USER_STORAGE_KEY);
     if (localRaw) {
       const parsed = parseUserProfile(localRaw);
-      if (parsed) return { user: parsed, remembered: true };
+      if (parsed?.isDemo) return { user: parsed, remembered: true };
     }
   } catch {
     // Ignore storage access errors.
@@ -255,18 +294,49 @@ function readStoredUser(): { user: UserProfile | null; remembered: boolean } {
   return { user: null, remembered: true };
 }
 
-function accountToProfile(account: LocalAccountRecord): UserProfile {
+async function fetchOrBuildProfile(authUser: User): Promise<UserProfile> {
+  const email = authUser.email ?? '';
+  const meta = (authUser.user_metadata ?? {}) as Record<string, unknown>;
+  const prefs = readUserPrefs(authUser.id);
+
+  if (supabase) {
+    // Brief retry in case the auth.users -> public.profiles trigger is still committing
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, username, display_name, role, focus_track, referral_code, referred_by, total_xp, streak_days, created_at')
+        .eq('id', authUser.id)
+        .maybeSingle();
+
+      if (data && !error) {
+        return mapProfileRowToUser(data as SupabaseProfileRow, email, prefs);
+      }
+      if (attempt < 2) {
+        await new Promise((resolve) => window.setTimeout(resolve, 250));
+      }
+    }
+  }
+
+  // Fallback mapping from Auth metadata if profile row is temporarily delayed
+  const fallbackName =
+    (typeof meta.display_name === 'string' && meta.display_name.trim()) ||
+    email.split('@')[0] ||
+    'Cyber Learner';
+  const fallbackUsername =
+    (typeof meta.username === 'string' && meta.username.trim()) ||
+    deriveDefaultUsername(fallbackName, email);
+
   return {
-    id: account.id,
-    name: account.name,
-    username: account.username,
-    email: account.email,
-    role: account.role,
-    bio: account.bio,
-    focusTrack: account.focusTrack,
-    avatarAccent: account.avatarAccent,
-    joinedAt: account.joinedAt,
-    lastLoginAt: account.lastLoginAt,
+    id: authUser.id,
+    name: fallbackName,
+    username: fallbackUsername,
+    email,
+    role: 'Cybersecurity Learner',
+    bio: prefs.bio ?? '',
+    focusTrack: normalizeFocusTrack(typeof meta.focus_track === 'string' ? meta.focus_track : null),
+    avatarAccent: prefs.avatarAccent ?? 'cyan',
+    joinedAt: authUser.created_at ?? new Date().toISOString(),
+    lastLoginAt: new Date().toISOString(),
     isDemo: false,
   };
 }
@@ -297,43 +367,125 @@ export interface UpdateProfilePayload {
 }
 
 export function useCyberArenaState() {
-  const initialSession = useMemo(
-    () => (typeof window !== 'undefined' ? readStoredUser() : { user: null, remembered: true }),
-    [],
-  );
+  const initialSession = useMemo(() => {
+    if (typeof window === 'undefined') return { user: null, remembered: true };
+    // Only restore Demo Cadet from local storage; real authenticated accounts ALWAYS come from Supabase Auth.
+    return readStoredUser();
+  }, []);
 
   const [user, setUser] = useState<UserProfile | null>(initialSession.user);
   const [rememberSession, setRememberSession] = useState<boolean>(initialSession.remembered);
+  const [authLoading, setAuthLoading] = useState<boolean>(isSupabaseConfigured);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(false);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [progress, setProgress] = useState<ArenaProgress>(() =>
     typeof window !== 'undefined'
       ? readStoredProgressByKey(progressKeyForUser(initialSession.user))
       : DEFAULT_PROGRESS,
   );
-  const [localAccountsCount, setLocalAccountsCount] = useState<number>(() =>
-    typeof window !== 'undefined' ? readStoredAccounts().length : 0,
-  );
+  const localAccountsCount = 0;
 
-  // Persist active progress under the active user's storage key
+  const pendingImportRef = useRef<boolean>(false);
+  const activeSupabaseUserIdRef = useRef<string | null>(null);
+
+  const hydrateCloudSession = useCallback(async (session: Session | null) => {
+    if (!session?.user) {
+      activeSupabaseUserIdRef.current = null;
+      setUser((prev) => (prev?.isDemo ? prev : null));
+      setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
+      setCloudSyncStatus('idle');
+      return;
+    }
+
+    activeSupabaseUserIdRef.current = session.user.id;
+    setCloudSyncStatus('syncing');
+
+    const profile = await fetchOrBuildProfile(session.user);
+    setUser(profile);
+
+    // Optional safe guest progress import right after a fresh registration
+    if (pendingImportRef.current) {
+      pendingImportRef.current = false;
+      const guestProgress = readStoredProgressByKey(PROGRESS_STORAGE_KEY);
+      if (hasAnyProgress(guestProgress)) {
+        await importGuestProgressToSupabase(session.user.id, guestProgress);
+      }
+    }
+
+    const baseLocal = readStoredProgressByKey(progressKeyForUser(profile));
+    const cloudRows = await fetchUserProgressRows(session.user.id);
+    const merged = mergeCloudProgressIntoArena(baseLocal, cloudRows);
+    setProgress(merged);
+    writeStoredProgressByKey(progressKeyForUser(profile), merged);
+    setCloudSyncStatus('synced');
+  }, []);
+
+  // Initialize Supabase Auth session restoration + listener
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setAuthLoading(false);
+      return;
+    }
+
+    let active = true;
+
+    supabase.auth
+      .getSession()
+      .then(async ({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          console.warn('[CyberArena] getSession error:', error.message);
+          setAuthLoading(false);
+          return;
+        }
+        await hydrateCloudSession(data.session);
+        if (active) setAuthLoading(false);
+      })
+      .catch(() => {
+        if (active) setAuthLoading(false);
+      });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+      }
+      if (event === 'SIGNED_OUT') {
+        activeSupabaseUserIdRef.current = null;
+        setUser((prev) => (prev?.isDemo ? prev : null));
+        setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
+        setCloudSyncStatus('idle');
+        return;
+      }
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        if (session?.user) {
+          void hydrateCloudSession(session);
+        }
+      }
+    });
+
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [hydrateCloudSession]);
+
+  // Persist active progress locally as instant cache + to keep non-user_progress fields safe
   useEffect(() => {
     writeStoredProgressByKey(progressKeyForUser(user), progress);
   }, [progress, user]);
 
-  // Persist non-secret user display profile according to Remember Me choice
+  // Persist non-secret display profile for Demo Cadet preview ONLY
   useEffect(() => {
     try {
-      if (!user) {
+      if (!user || !user.isDemo) {
         window.localStorage.removeItem(USER_STORAGE_KEY);
         window.sessionStorage.removeItem(SESSION_USER_KEY);
         return;
       }
       const serialized = JSON.stringify(user);
-      if (rememberSession) {
-        window.localStorage.setItem(USER_STORAGE_KEY, serialized);
-        window.sessionStorage.removeItem(SESSION_USER_KEY);
-      } else {
-        window.sessionStorage.setItem(SESSION_USER_KEY, serialized);
-        window.localStorage.removeItem(USER_STORAGE_KEY);
-      }
+      window.sessionStorage.setItem(SESSION_USER_KEY, serialized);
+      window.localStorage.removeItem(USER_STORAGE_KEY);
     } catch {
       // Ignore storage quota errors in restricted browser environments.
     }
@@ -344,126 +496,159 @@ export function useCyberArenaState() {
     return hasAnyProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
   }, [progress, user]);
 
-  const toggleLesson = useCallback((courseId: string, lessonId: string) => {
-    setProgress((prev) => {
-      const existing = prev.completedLessons[courseId] ?? [];
-      const isDone = existing.includes(lessonId);
-      const updated = isDone ? existing.filter((id) => id !== lessonId) : [...existing, lessonId];
-      const today = getTodayKey();
-      const course = COURSES.find((c) => c.id === courseId);
-      const lesson = course?.lessons.find((l) => l.id === lessonId);
+  const toggleLesson = useCallback(
+    (courseId: string, lessonId: string) => {
+      let willBeDone = false;
+      setProgress((prev) => {
+        const existing = prev.completedLessons[courseId] ?? [];
+        const isDone = existing.includes(lessonId);
+        willBeDone = !isDone;
+        const updated = isDone ? existing.filter((id) => id !== lessonId) : [...existing, lessonId];
+        const today = getTodayKey();
+        const course = COURSES.find((c) => c.id === courseId);
+        const lesson = course?.lessons.find((l) => l.id === lessonId);
 
-      const nextActiveDates =
-        !isDone && !prev.activeDates.includes(today)
-          ? [...prev.activeDates, today]
-          : prev.activeDates;
+        const nextActiveDates =
+          !isDone && !prev.activeDates.includes(today)
+            ? [...prev.activeDates, today]
+            : prev.activeDates;
 
-      const currentDaily = prev.dailyStats[today] ?? {
-        lessons: 0,
-        challenges: 0,
-        terminalCommands: 0,
-      };
-      const nextDailyStats = !isDone
-        ? {
+        const currentDaily = prev.dailyStats[today] ?? {
+          lessons: 0,
+          challenges: 0,
+          terminalCommands: 0,
+        };
+        const nextDailyStats = !isDone
+          ? {
+              ...prev.dailyStats,
+              [today]: {
+                ...currentDaily,
+                lessons: currentDaily.lessons + 1,
+              },
+            }
+          : prev.dailyStats;
+
+        const nextLog =
+          !isDone && lesson
+            ? appendActivity(
+                prev.activityLog,
+                `Completed lesson: ${lesson.title}`,
+                'lesson',
+                XP_REWARDS.lesson,
+              )
+            : prev.activityLog;
+
+        return {
+          ...prev,
+          activeCourseId: courseId,
+          completedLessons: {
+            ...prev.completedLessons,
+            [courseId]: updated,
+          },
+          activeDates: nextActiveDates,
+          dailyStats: nextDailyStats,
+          activityLog: nextLog,
+        };
+      });
+
+      const cloudUserId = user && !user.isDemo ? user.id : null;
+      if (isSupabaseConfigured && cloudUserId) {
+        const itemId = encodeLessonItemId(courseId, lessonId);
+        if (willBeDone) {
+          void upsertProgressItem(cloudUserId, 'lesson', itemId, XP_REWARDS.lesson);
+        } else {
+          void deleteProgressItem(cloudUserId, 'lesson', itemId);
+        }
+      }
+    },
+    [user],
+  );
+
+  const markLabCompleted = useCallback(
+    (courseId: string) => {
+      let inserted = false;
+      setProgress((prev) => {
+        if (prev.completedLabs.includes(courseId)) return prev;
+        inserted = true;
+        const today = getTodayKey();
+        const course = COURSES.find((c) => c.id === courseId);
+        const currentDaily = prev.dailyStats[today] ?? {
+          lessons: 0,
+          challenges: 0,
+          terminalCommands: 0,
+        };
+        return {
+          ...prev,
+          activeCourseId: courseId,
+          completedLabs: [...prev.completedLabs, courseId],
+          activeDates: prev.activeDates.includes(today)
+            ? prev.activeDates
+            : [...prev.activeDates, today],
+          dailyStats: {
             ...prev.dailyStats,
             [today]: {
               ...currentDaily,
-              lessons: currentDaily.lessons + 1,
+              challenges: currentDaily.challenges + 1,
             },
-          }
-        : prev.dailyStats;
-
-      const nextLog =
-        !isDone && lesson
-          ? appendActivity(
-              prev.activityLog,
-              `Completed lesson: ${lesson.title}`,
-              'lesson',
-              XP_REWARDS.lesson,
-            )
-          : prev.activityLog;
-
-      return {
-        ...prev,
-        activeCourseId: courseId,
-        completedLessons: {
-          ...prev.completedLessons,
-          [courseId]: updated,
-        },
-        activeDates: nextActiveDates,
-        dailyStats: nextDailyStats,
-        activityLog: nextLog,
-      };
-    });
-  }, []);
-
-  const markLabCompleted = useCallback((courseId: string) => {
-    setProgress((prev) => {
-      if (prev.completedLabs.includes(courseId)) return prev;
-      const today = getTodayKey();
-      const course = COURSES.find((c) => c.id === courseId);
-      const currentDaily = prev.dailyStats[today] ?? {
-        lessons: 0,
-        challenges: 0,
-        terminalCommands: 0,
-      };
-      return {
-        ...prev,
-        activeCourseId: courseId,
-        completedLabs: [...prev.completedLabs, courseId],
-        activeDates: prev.activeDates.includes(today)
-          ? prev.activeDates
-          : [...prev.activeDates, today],
-        dailyStats: {
-          ...prev.dailyStats,
-          [today]: {
-            ...currentDaily,
-            challenges: currentDaily.challenges + 1,
           },
-        },
-        activityLog: appendActivity(
-          prev.activityLog,
-          `Solved practice lab: ${course?.lab.title ?? courseId}`,
-          'lab',
-          XP_REWARDS.courseLab,
-        ),
-      };
-    });
-  }, []);
+          activityLog: appendActivity(
+            prev.activityLog,
+            `Solved practice lab: ${course?.lab.title ?? courseId}`,
+            'lab',
+            XP_REWARDS.courseLab,
+          ),
+        };
+      });
 
-  const markChallengeSolved = useCallback((challengeId: string) => {
-    setProgress((prev) => {
-      if (prev.solvedChallenges.includes(challengeId)) return prev;
+      if (inserted && isSupabaseConfigured && user && !user.isDemo) {
+        void upsertProgressItem(user.id, 'course_lab', courseId, XP_REWARDS.courseLab);
+      }
+    },
+    [user],
+  );
+
+  const markChallengeSolved = useCallback(
+    (challengeId: string) => {
       const challenge = CTF_CHALLENGES.find((c) => c.id === challengeId);
-      if (!challenge) return prev;
-      const today = getTodayKey();
-      const currentDaily = prev.dailyStats[today] ?? {
-        lessons: 0,
-        challenges: 0,
-        terminalCommands: 0,
-      };
-      return {
-        ...prev,
-        solvedChallenges: [...prev.solvedChallenges, challengeId],
-        activeDates: prev.activeDates.includes(today)
-          ? prev.activeDates
-          : [...prev.activeDates, today],
-        dailyStats: {
-          ...prev.dailyStats,
-          [today]: {
-            ...currentDaily,
-            challenges: currentDaily.challenges + 1,
+      if (!challenge) return;
+      let inserted = false;
+      setProgress((prev) => {
+        if (prev.solvedChallenges.includes(challengeId)) return prev;
+        inserted = true;
+        const today = getTodayKey();
+        const currentDaily = prev.dailyStats[today] ?? {
+          lessons: 0,
+          challenges: 0,
+          terminalCommands: 0,
+        };
+        return {
+          ...prev,
+          solvedChallenges: [...prev.solvedChallenges, challengeId],
+          activeDates: prev.activeDates.includes(today)
+            ? prev.activeDates
+            : [...prev.activeDates, today],
+          dailyStats: {
+            ...prev.dailyStats,
+            [today]: {
+              ...currentDaily,
+              challenges: currentDaily.challenges + 1,
+            },
           },
-        },
-        activityLog: appendActivity(
-          prev.activityLog,
-          `Captured flag: ${challenge.title}`,
-          'challenge',
-          challenge.xp,
-        ),
-      };
-    });
-  }, []);
+          activityLog: appendActivity(
+            prev.activityLog,
+            `Captured flag: ${challenge.title}`,
+            'challenge',
+            challenge.xp,
+          ),
+        };
+      });
+
+      if (inserted && isSupabaseConfigured && user && !user.isDemo) {
+        void upsertProgressItem(user.id, 'ctf', challengeId, challenge.xp);
+      }
+    },
+    [user],
+  );
 
   const recordTerminalCommand = useCallback(() => {
     setProgress((prev) => {
@@ -527,183 +712,231 @@ export function useCyberArenaState() {
     });
   }, []);
 
-  const resetCourseProgress = useCallback((courseId: string) => {
-    setProgress((prev) => {
-      const nextLessons = { ...prev.completedLessons };
-      delete nextLessons[courseId];
-      return {
-        ...prev,
-        completedLessons: nextLessons,
-        completedLabs: prev.completedLabs.filter((id) => id !== courseId),
-      };
-    });
-  }, []);
+  const resetCourseProgress = useCallback(
+    (courseId: string) => {
+      const course = COURSES.find((c) => c.id === courseId);
+      setProgress((prev) => {
+        const nextLessons = { ...prev.completedLessons };
+        delete nextLessons[courseId];
+        return {
+          ...prev,
+          completedLessons: nextLessons,
+          completedLabs: prev.completedLabs.filter((id) => id !== courseId),
+        };
+      });
 
-  const registerAccount = useCallback(async (payload: RegisterPayload): Promise<AuthResult> => {
-    const cleanName = payload.name.trim();
-    const cleanEmail = normalizeEmail(payload.email);
-    const cleanUsername = normalizeUsername(payload.username);
+      if (isSupabaseConfigured && user && !user.isDemo && course) {
+        void deleteProgressItem(user.id, 'course_lab', courseId);
+        for (const lesson of course.lessons) {
+          void deleteProgressItem(user.id, 'lesson', encodeLessonItemId(courseId, lesson.id));
+        }
+      }
+    },
+    [user],
+  );
 
-    if (cleanName.length < 2) {
-      return { ok: false, error: 'Please enter your full name (at least 2 characters).' };
-    }
-    if (!USERNAME_PATTERN.test(cleanUsername)) {
+  const registerAccount = useCallback(
+    async (payload: RegisterPayload): Promise<AuthResult> => {
+      if (!isSupabaseConfigured || !supabase) {
+        return {
+          ok: false,
+          error:
+            supabaseConfigError ??
+            'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable account registration.',
+        };
+      }
+
+      const cleanName = payload.name.trim();
+      const cleanEmail = normalizeEmail(payload.email);
+      const cleanUsername = normalizeUsername(payload.username);
+
+      if (cleanName.length < 2) {
+        return { ok: false, error: 'Please enter your full name (at least 2 characters).' };
+      }
+      if (!USERNAME_PATTERN.test(cleanUsername)) {
+        return {
+          ok: false,
+          error:
+            'Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.',
+        };
+      }
+      if (!EMAIL_PATTERN.test(cleanEmail)) {
+        return { ok: false, error: 'Please enter a valid email address.' };
+      }
+
+      const strength = evaluatePasswordStrength(payload.password);
+      if (!strength.checks.length || strength.score < 2) {
+        return {
+          ok: false,
+          error: 'Choose a stronger password (at least 8 characters with mixed case or numbers).',
+        };
+      }
+
+      try {
+        // Check duplicate username cleanly before signup
+        const { data: existingProfile } = await supabase
+          .from('profiles')
+          .select('id')
+          .eq('username', cleanUsername)
+          .maybeSingle();
+
+        if (existingProfile) {
+          return {
+            ok: false,
+            error: `The username @${cleanUsername} is already taken. Choose another handle.`,
+          };
+        }
+
+        pendingImportRef.current = payload.importGuestProgress;
+        const redirectTo = `${window.location.origin}/login`;
+        const { data, error } = await supabase.auth.signUp({
+          email: cleanEmail,
+          password: payload.password,
+          options: {
+            emailRedirectTo: redirectTo,
+            data: {
+              display_name: cleanName,
+              username: cleanUsername,
+              focus_track: payload.focusTrack,
+            },
+          },
+        });
+
+        if (error) {
+          pendingImportRef.current = false;
+          return { ok: false, error: formatSupabaseAuthError(error, 'Could not create account.') };
+        }
+
+        // Supabase returns user with empty identities if email is already registered under confirmation mode
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          pendingImportRef.current = false;
+          return {
+            ok: false,
+            error: 'An account with this email already exists. Try signing in instead.',
+          };
+        }
+
+        if (data.session?.user) {
+          await hydrateCloudSession(data.session);
+          return {
+            ok: true,
+            message: payload.importGuestProgress
+              ? 'Account created and guest progress synced to your cloud profile.'
+              : 'Account created! Welcome to CyberArena.',
+          };
+        }
+
+        // Email confirmation is enabled in Supabase
+        return {
+          ok: true,
+          requiresEmailConfirmation: true,
+          message: `Check your inbox (${cleanEmail}) and click the confirmation link to activate your CyberArena account.`,
+        };
+      } catch (err) {
+        pendingImportRef.current = false;
+        return { ok: false, error: formatSupabaseAuthError(err, 'Network error during signup.') };
+      }
+    },
+    [hydrateCloudSession],
+  );
+
+  const loginWithPassword = useCallback(
+    async (payload: LoginPayload): Promise<AuthResult> => {
+      if (!isSupabaseConfigured || !supabase) {
+        return {
+          ok: false,
+          error:
+            supabaseConfigError ??
+            'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to sign in.',
+        };
+      }
+
+      const rawIdentifier = payload.identifier.trim().toLowerCase().replace(/^@+/, '');
+      if (!rawIdentifier) {
+        return { ok: false, error: 'Enter your email address.' };
+      }
+      if (!payload.password) {
+        return { ok: false, error: 'Enter your password.' };
+      }
+      if (!EMAIL_PATTERN.test(rawIdentifier)) {
+        return {
+          ok: false,
+          error: 'Please enter the email address associated with your CyberArena account.',
+        };
+      }
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: rawIdentifier,
+          password: payload.password,
+        });
+        if (error) {
+          return { ok: false, error: formatSupabaseAuthError(error, 'Sign in failed.') };
+        }
+        clearFailedAttempts(rawIdentifier);
+        await hydrateCloudSession(data.session);
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: formatSupabaseAuthError(err, 'Network error during sign in.') };
+      }
+    },
+    [hydrateCloudSession],
+  );
+
+  const requestPasswordReset = useCallback(async (emailInput: string): Promise<AuthResult> => {
+    if (!isSupabaseConfigured || !supabase) {
       return {
         ok: false,
-        error: 'Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.',
+        error:
+          supabaseConfigError ??
+          'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to reset your password.',
       };
     }
+    const cleanEmail = normalizeEmail(emailInput);
     if (!EMAIL_PATTERN.test(cleanEmail)) {
-      return { ok: false, error: 'Please enter a valid email address.' };
+      return { ok: false, error: 'Enter a valid email address to receive a reset link.' };
     }
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+        redirectTo: `${window.location.origin}/login`,
+      });
+      if (error) {
+        return { ok: false, error: formatSupabaseAuthError(error, 'Could not send reset email.') };
+      }
+      return {
+        ok: true,
+        message: `Password reset email sent to ${cleanEmail}. Open the link in your inbox to set a new password.`,
+      };
+    } catch (err) {
+      return { ok: false, error: formatSupabaseAuthError(err, 'Network error sending reset email.') };
+    }
+  }, []);
 
-    const strength = evaluatePasswordStrength(payload.password);
+  const updateRecoveredPassword = useCallback(async (newPassword: string): Promise<AuthResult> => {
+    if (!isSupabaseConfigured || !supabase) {
+      return {
+        ok: false,
+        error:
+          supabaseConfigError ??
+          'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to update your password.',
+      };
+    }
+    const strength = evaluatePasswordStrength(newPassword);
     if (!strength.checks.length || strength.score < 2) {
       return {
         ok: false,
-        error: 'Choose a stronger password (at least 8 characters with mixed case or numbers).',
+        error: 'New password must be at least 8 characters with mixed case or numbers.',
       };
     }
-
-    const accounts = readStoredAccounts();
-    if (accounts.some((acc) => acc.email === cleanEmail)) {
-      return { ok: false, error: 'An account with this email already exists in this browser.' };
-    }
-    if (accounts.some((acc) => acc.username === cleanUsername)) {
-      return { ok: false, error: 'That username is already taken on this device.' };
-    }
-
     try {
-      const passwordSalt = generateSaltHex();
-      const recoverySalt = generateSaltHex();
-      const recoveryCode = generateRecoveryCode();
-      const [passwordHash, recoveryHash] = await Promise.all([
-        deriveSecretHash(payload.password, passwordSalt),
-        deriveSecretHash(recoveryCode.replace(/[^A-Z0-9]/g, '').toUpperCase(), recoverySalt),
-      ]);
-
-      const nowIso = new Date().toISOString();
-      const account: LocalAccountRecord = {
-        id: generateAccountId(),
-        name: cleanName,
-        username: cleanUsername,
-        email: cleanEmail,
-        role: 'Cybersecurity Learner',
-        bio: '',
-        focusTrack: payload.focusTrack,
-        avatarAccent: 'cyan',
-        passwordSalt,
-        passwordHash,
-        recoverySalt,
-        recoveryHash,
-        joinedAt: nowIso,
-        lastLoginAt: nowIso,
-      };
-
-      const nextAccounts = [...accounts, account];
-      writeStoredAccounts(nextAccounts);
-      setLocalAccountsCount(nextAccounts.length);
-
-      const guestProgress = readStoredProgressByKey(PROGRESS_STORAGE_KEY);
-      const nextProgress =
-        payload.importGuestProgress && hasAnyProgress(guestProgress)
-          ? guestProgress
-          : DEFAULT_PROGRESS;
-      const profile = accountToProfile(account);
-      writeStoredProgressByKey(progressKeyForUser(profile), nextProgress);
-
-      setRememberSession(payload.rememberMe);
-      setUser(profile);
-      setProgress(nextProgress);
-
-      return { ok: true, recoveryCode };
-    } catch {
-      return {
-        ok: false,
-        error: 'Unable to secure your password in this browser. Please try a modern browser context.',
-      };
-    }
-  }, []);
-
-  const loginWithPassword = useCallback(async (payload: LoginPayload): Promise<AuthResult> => {
-    const rawIdentifier = payload.identifier.trim().toLowerCase().replace(/^@+/, '');
-    if (!rawIdentifier) {
-      return { ok: false, error: 'Enter your email address or username.' };
-    }
-    if (!payload.password) {
-      return { ok: false, error: 'Enter your password.' };
-    }
-
-    const lockout = getLockoutRemainingSeconds(rawIdentifier);
-    if (lockout > 0) {
-      return {
-        ok: false,
-        lockedSeconds: lockout,
-        error: `Too many failed attempts. Try again in ${lockout}s.`,
-      };
-    }
-
-    const accounts = readStoredAccounts();
-    const account = accounts.find(
-      (acc) => acc.email === rawIdentifier || acc.username === rawIdentifier,
-    );
-
-    if (!account) {
-      const attempt = recordFailedAttempt(rawIdentifier);
-      if (attempt.lockedSeconds > 0) {
-        return {
-          ok: false,
-          lockedSeconds: attempt.lockedSeconds,
-          error: `Too many failed attempts. Try again in ${attempt.lockedSeconds}s.`,
-        };
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        return { ok: false, error: formatSupabaseAuthError(error, 'Could not update password.') };
       }
-      return {
-        ok: false,
-        error: `Invalid credentials. ${attempt.attemptsLeft} attempt${attempt.attemptsLeft === 1 ? '' : 's'} remaining before temporary cooldown.`,
-      };
-    }
-
-    try {
-      const matches = await verifySecretHash(
-        payload.password,
-        account.passwordSalt,
-        account.passwordHash,
-      );
-      if (!matches) {
-        const attempt = recordFailedAttempt(rawIdentifier);
-        if (attempt.lockedSeconds > 0) {
-          return {
-            ok: false,
-            lockedSeconds: attempt.lockedSeconds,
-            error: `Too many failed attempts. Try again in ${attempt.lockedSeconds}s.`,
-          };
-        }
-        return {
-          ok: false,
-          error: `Invalid credentials. ${attempt.attemptsLeft} attempt${attempt.attemptsLeft === 1 ? '' : 's'} remaining before temporary cooldown.`,
-        };
-      }
-
-      clearFailedAttempts(rawIdentifier);
-      const updatedAccount: LocalAccountRecord = {
-        ...account,
-        lastLoginAt: new Date().toISOString(),
-      };
-      const updatedAccounts = accounts.map((acc) => (acc.id === account.id ? updatedAccount : acc));
-      writeStoredAccounts(updatedAccounts);
-
-      const profile = accountToProfile(updatedAccount);
-      const accountProgress = readStoredProgressByKey(progressKeyForUser(profile));
-      setRememberSession(payload.rememberMe);
-      setUser(profile);
-      setProgress(accountProgress);
-
-      return { ok: true };
-    } catch {
-      return {
-        ok: false,
-        error: 'Unable to verify credentials in this browser context.',
-      };
+      setIsPasswordRecovery(false);
+      return { ok: true, message: 'Password updated successfully! You are now signed in.' };
+    } catch (err) {
+      return { ok: false, error: formatSupabaseAuthError(err, 'Network error updating password.') };
     }
   }, []);
 
@@ -713,79 +946,20 @@ export function useCyberArenaState() {
       recoveryCode: string;
       newPassword: string;
     }): Promise<AuthResult> => {
-      const rawIdentifier = payload.identifier.trim().toLowerCase().replace(/^@+/, '');
-      const normalizedCode = payload.recoveryCode.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-
-      if (!rawIdentifier) {
-        return { ok: false, error: 'Enter your email address or username.' };
-      }
-      if (normalizedCode.length < 10) {
-        return { ok: false, error: 'Enter your full recovery code (format: CA-XXXX-XXXX-XXXX).' };
-      }
-
-      const strength = evaluatePasswordStrength(payload.newPassword);
-      if (!strength.checks.length || strength.score < 2) {
+      if (!isSupabaseConfigured || !supabase) {
         return {
           ok: false,
-          error: 'New password must be at least 8 characters with mixed case or numbers.',
+          error:
+            supabaseConfigError ??
+            'Supabase is not configured. Local recovery-code fallback has been disabled.',
         };
       }
-
-      const lockout = getLockoutRemainingSeconds(rawIdentifier);
-      if (lockout > 0) {
-        return {
-          ok: false,
-          lockedSeconds: lockout,
-          error: `Too many failed attempts. Try again in ${lockout}s.`,
-        };
+      if (isPasswordRecovery) {
+        return updateRecoveredPassword(payload.newPassword);
       }
-
-      const accounts = readStoredAccounts();
-      const account = accounts.find(
-        (acc) => acc.email === rawIdentifier || acc.username === rawIdentifier,
-      );
-      if (!account) {
-        recordFailedAttempt(rawIdentifier);
-        return { ok: false, error: 'No matching account or invalid recovery code.' };
-      }
-
-      try {
-        const matches = await verifySecretHash(
-          normalizedCode,
-          account.recoverySalt,
-          account.recoveryHash,
-        );
-        if (!matches) {
-          recordFailedAttempt(rawIdentifier);
-          return { ok: false, error: 'No matching account or invalid recovery code.' };
-        }
-
-        const newPasswordSalt = generateSaltHex();
-        const newRecoverySalt = generateSaltHex();
-        const newRecoveryCode = generateRecoveryCode();
-        const [newPasswordHash, newRecoveryHash] = await Promise.all([
-          deriveSecretHash(payload.newPassword, newPasswordSalt),
-          deriveSecretHash(newRecoveryCode.replace(/[^A-Z0-9]/g, '').toUpperCase(), newRecoverySalt),
-        ]);
-
-        const updatedAccount: LocalAccountRecord = {
-          ...account,
-          passwordSalt: newPasswordSalt,
-          passwordHash: newPasswordHash,
-          recoverySalt: newRecoverySalt,
-          recoveryHash: newRecoveryHash,
-          lastLoginAt: new Date().toISOString(),
-        };
-
-        writeStoredAccounts(accounts.map((acc) => (acc.id === account.id ? updatedAccount : acc)));
-        clearFailedAttempts(rawIdentifier);
-
-        return { ok: true, recoveryCode: newRecoveryCode };
-      } catch {
-        return { ok: false, error: 'Unable to reset password in this browser context.' };
-      }
+      return requestPasswordReset(payload.identifier);
     },
-    [],
+    [isPasswordRecovery, requestPasswordReset, updateRecoveredPassword],
   );
 
   const signInAsDemo = useCallback(() => {
@@ -795,8 +969,8 @@ export function useCyberArenaState() {
       name: 'Demo Cadet',
       username: 'demo_cadet',
       email: 'demo@cyberarena.local',
-      role: 'Guest Explorer',
-      bio: 'Exploring CyberArena paths and simulated labs locally.',
+      role: 'Guest Explorer (Local Preview)',
+      bio: 'Exploring CyberArena paths and simulated labs locally (not synced to Supabase cloud).',
       focusTrack: 'linux',
       avatarAccent: 'blue',
       joinedAt: nowIso,
@@ -823,32 +997,34 @@ export function useCyberArenaState() {
       if (!USERNAME_PATTERN.test(cleanUsername)) {
         return {
           ok: false,
-          error: 'Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.',
+          error:
+            'Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.',
         };
       }
 
       if (!user.isDemo) {
-        const accounts = readStoredAccounts();
-        const conflict = accounts.find(
-          (acc) => acc.username === cleanUsername && acc.id !== user.id,
-        );
-        if (conflict) {
-          return { ok: false, error: 'That username is already used by another local profile.' };
+        if (!isSupabaseConfigured || !supabase) {
+          return {
+            ok: false,
+            error:
+              supabaseConfigError ??
+              'Supabase is not configured. Cloud profile changes cannot be saved.',
+          };
         }
-        const nextAccounts = accounts.map((acc) =>
-          acc.id === user.id
-            ? {
-                ...acc,
-                name: cleanName,
-                username: cleanUsername,
-                role: cleanRole,
-                bio: cleanBio,
-                focusTrack: payload.focusTrack,
-                avatarAccent: payload.avatarAccent,
-              }
-            : acc,
-        );
-        writeStoredAccounts(nextAccounts);
+        writeUserPrefs(user.id, { bio: cleanBio, avatarAccent: payload.avatarAccent });
+        void supabase
+          .from('profiles')
+          .update({
+            display_name: cleanName,
+            username: cleanUsername,
+            focus_track: payload.focusTrack,
+          })
+          .eq('id', user.id)
+          .then(({ error }) => {
+            if (error) {
+              console.warn('[CyberArena] Profile update failed:', error.message);
+            }
+          });
       }
 
       setUser({
@@ -868,7 +1044,15 @@ export function useCyberArenaState() {
   const changePassword = useCallback(
     async (currentPassword: string, newPassword: string): Promise<AuthResult> => {
       if (!user || user.isDemo) {
-        return { ok: false, error: 'Password changes are only available for registered local accounts.' };
+        return { ok: false, error: 'Password changes are only available for registered Supabase accounts.' };
+      }
+      if (!isSupabaseConfigured || !supabase) {
+        return {
+          ok: false,
+          error:
+            supabaseConfigError ??
+            'Supabase is not configured. Password changes require an active Supabase Auth connection.',
+        };
       }
       const strength = evaluatePasswordStrength(newPassword);
       if (!strength.checks.length || strength.score < 2) {
@@ -878,87 +1062,44 @@ export function useCyberArenaState() {
         };
       }
 
-      const accounts = readStoredAccounts();
-      const account = accounts.find((acc) => acc.id === user.id);
-      if (!account) {
-        return { ok: false, error: 'Local account record could not be found.' };
-      }
-
       try {
-        const ok = await verifySecretHash(
-          currentPassword,
-          account.passwordSalt,
-          account.passwordHash,
-        );
-        if (!ok) {
+        const { error: verifyErr } = await supabase.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword,
+        });
+        if (verifyErr) {
           return { ok: false, error: 'Current password is incorrect.' };
         }
-
-        const newSalt = generateSaltHex();
-        const newHash = await deriveSecretHash(newPassword, newSalt);
-        writeStoredAccounts(
-          accounts.map((acc) =>
-            acc.id === user.id
-              ? { ...acc, passwordSalt: newSalt, passwordHash: newHash }
-              : acc,
-          ),
-        );
-        return { ok: true };
-      } catch {
-        return { ok: false, error: 'Unable to update password in this browser context.' };
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) {
+          return { ok: false, error: formatSupabaseAuthError(error, 'Could not update password.') };
+        }
+        return { ok: true, message: 'Password updated securely in Supabase Auth.' };
+      } catch (err) {
+        return { ok: false, error: formatSupabaseAuthError(err) };
       }
     },
     [user],
   );
 
   const regenerateRecoveryCode = useCallback(async (): Promise<AuthResult> => {
-    if (!user || user.isDemo) {
-      return { ok: false, error: 'Recovery codes are only available for registered local accounts.' };
-    }
-    const accounts = readStoredAccounts();
-    const account = accounts.find((acc) => acc.id === user.id);
-    if (!account) {
-      return { ok: false, error: 'Local account record could not be found.' };
-    }
-
-    try {
-      const recoveryCode = generateRecoveryCode();
-      const recoverySalt = generateSaltHex();
-      const recoveryHash = await deriveSecretHash(
-        recoveryCode.replace(/[^A-Z0-9]/g, '').toUpperCase(),
-        recoverySalt,
-      );
-      writeStoredAccounts(
-        accounts.map((acc) =>
-          acc.id === user.id ? { ...acc, recoverySalt, recoveryHash } : acc,
-        ),
-      );
-      return { ok: true, recoveryCode };
-    } catch {
-      return { ok: false, error: 'Unable to generate recovery code right now.' };
-    }
-  }, [user]);
+    return {
+      ok: false,
+      error:
+        'CyberArena uses Supabase email-based password reset instead of browser-local recovery codes.',
+    };
+  }, []);
 
   const deleteAccount = useCallback(
-    async (password: string): Promise<AuthResult> => {
+    async (_password: string): Promise<AuthResult> => {
       if (!user) return { ok: false, error: 'No active session.' };
+
       if (!user.isDemo) {
-        const accounts = readStoredAccounts();
-        const account = accounts.find((acc) => acc.id === user.id);
-        if (account) {
-          const valid = await verifySecretHash(password, account.passwordSalt, account.passwordHash);
-          if (!valid) {
-            return { ok: false, error: 'Incorrect password. Account was not deleted.' };
-          }
-        }
-        const remaining = accounts.filter((acc) => acc.id !== user.id);
-        writeStoredAccounts(remaining);
-        setLocalAccountsCount(remaining.length);
-        try {
-          window.localStorage.removeItem(progressKeyForUser(user));
-        } catch {
-          // Ignore storage removal errors.
-        }
+        return {
+          ok: false,
+          error:
+            'Deleting a Supabase Auth account requires a server-side admin endpoint (never exposed in frontend code). You can sign out safely instead.',
+        };
       }
 
       setUser(null);
@@ -969,8 +1110,16 @@ export function useCyberArenaState() {
   );
 
   const signOut = useCallback(() => {
+    if (isSupabaseConfigured && supabase && user && !user.isDemo) {
+      void supabase.auth.signOut();
+    }
+    activeSupabaseUserIdRef.current = null;
     setUser(null);
     setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
+  }, [user]);
+
+  const clearPasswordRecovery = useCallback(() => {
+    setIsPasswordRecovery(false);
   }, []);
 
   // Derived real metrics computed strictly from saved state
@@ -1108,12 +1257,29 @@ export function useCyberArenaState() {
     };
   }, [progress]);
 
+  // Keep profiles.total_xp & profiles.streak_days in sync when authenticated with Supabase
+  const lastSyncedRef = useRef<string>('');
+  useEffect(() => {
+    if (!isSupabaseConfigured || !user || user.isDemo || cloudSyncStatus !== 'synced') return;
+    const signature = `${user.id}:${derived.totalXp}:${derived.streak}`;
+    if (signature === lastSyncedRef.current) return;
+    lastSyncedRef.current = signature;
+    void syncProfileStats(user.id, derived.totalXp, derived.streak);
+  }, [user, derived.totalXp, derived.streak, cloudSyncStatus]);
+
   return {
     progress,
     user,
     rememberSession,
     hasGuestProgress,
     localAccountsCount,
+    isSupabaseMode: isSupabaseConfigured,
+    supabaseConfigError,
+    missingSupabaseEnvVars,
+    authLoading,
+    cloudSyncStatus,
+    isPasswordRecovery,
+    clearPasswordRecovery,
     derived,
     toggleLesson,
     markLabCompleted,
@@ -1124,6 +1290,8 @@ export function useCyberArenaState() {
     resetCourseProgress,
     registerAccount,
     loginWithPassword,
+    requestPasswordReset,
+    updateRecoveredPassword,
     resetPasswordWithRecoveryCode,
     signInAsDemo,
     updateProfile,
