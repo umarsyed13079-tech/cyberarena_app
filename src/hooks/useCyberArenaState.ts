@@ -20,18 +20,20 @@ import type {
 import {
   EMAIL_PATTERN,
   USERNAME_PATTERN,
-  clearFailedAttempts,
   deriveDefaultUsername,
   evaluatePasswordStrength,
   normalizeEmail,
   normalizeUsername,
 } from '../utils/localAuth';
 import {
+  clearSupabaseAuthStorage,
   formatSupabaseAuthError,
   isSupabaseConfigured,
   mapProfileRowToUser,
   missingSupabaseEnvVars,
   normalizeFocusTrack,
+  parseAuthCallbackErrorFromLocation,
+  setSupabaseAuthPersistence,
   supabase,
   supabaseConfigError,
   type SupabaseProfileRow,
@@ -391,6 +393,7 @@ export function useCyberArenaState() {
   const [rememberSession, setRememberSession] = useState<boolean>(initialSession.remembered);
   const [authLoading, setAuthLoading] = useState<boolean>(isSupabaseConfigured);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(false);
+  const [authErrorBanner, setAuthErrorBanner] = useState<string | null>(null);
   const [cloudSyncStatus, setCloudSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [progress, setProgress] = useState<ArenaProgress>(() =>
     typeof window !== 'undefined'
@@ -402,6 +405,12 @@ export function useCyberArenaState() {
   const pendingImportRef = useRef<boolean>(false);
   const activeSupabaseUserIdRef = useRef<string | null>(null);
   const hydratingPromiseRef = useRef<{ key: string; promise: Promise<void> } | null>(null);
+  const cloudSyncStatusRef = useRef<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const lastSyncedRef = useRef<string>('');
+
+  useEffect(() => {
+    cloudSyncStatusRef.current = cloudSyncStatus;
+  }, [cloudSyncStatus]);
 
   const hydrateCloudSession = useCallback(async (session: Session | null) => {
     if (!session?.user) {
@@ -457,6 +466,18 @@ export function useCyberArenaState() {
 
   // Initialize Supabase Auth session restoration + listener
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const callbackError = parseAuthCallbackErrorFromLocation(
+        window.location.search,
+        window.location.hash,
+      );
+      if (callbackError.hasError && callbackError.message) {
+        setAuthErrorBanner(callbackError.message);
+        // Remove stale auth error params from the address bar/history
+        window.history.replaceState({}, '', window.location.pathname || '/');
+      }
+    }
+
     if (!isSupabaseConfigured || !supabase) {
       setAuthLoading(false);
       return;
@@ -470,6 +491,9 @@ export function useCyberArenaState() {
         if (!active) return;
         if (error) {
           console.warn('[CyberArena] getSession error:', error.message);
+          setAuthErrorBanner(
+            formatSupabaseAuthError(error, 'Your previous session expired. Please sign in again.'),
+          );
           setAuthLoading(false);
           return;
         }
@@ -483,14 +507,28 @@ export function useCyberArenaState() {
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       if (event === 'PASSWORD_RECOVERY') {
+        setAuthErrorBanner(null);
         setIsPasswordRecovery(true);
       }
       if (event === 'SIGNED_OUT') {
         activeSupabaseUserIdRef.current = null;
+        hydratingPromiseRef.current = null;
+        pendingImportRef.current = false;
+        lastSyncedRef.current = '';
+        setIsPasswordRecovery(false);
         setUser((prev) => (prev?.isDemo ? prev : null));
         setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
         setCloudSyncStatus('idle');
         return;
+      }
+      if (event === 'TOKEN_REFRESHED') {
+        if (
+          session?.user &&
+          activeSupabaseUserIdRef.current === session.user.id &&
+          cloudSyncStatusRef.current === 'synced'
+        ) {
+          return;
+        }
       }
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
         if (session?.user) {
@@ -882,6 +920,9 @@ export function useCyberArenaState() {
           };
         }
 
+        setSupabaseAuthPersistence(payload.rememberMe);
+        setRememberSession(payload.rememberMe);
+        setAuthErrorBanner(null);
         pendingImportRef.current = payload.importGuestProgress;
         const redirectTo = `${window.location.origin}/login`;
         const { data, error } = await supabase.auth.signUp({
@@ -961,17 +1002,24 @@ export function useCyberArenaState() {
       }
 
       try {
+        setSupabaseAuthPersistence(payload.rememberMe);
+        setRememberSession(payload.rememberMe);
+        setAuthErrorBanner(null);
         const { data, error } = await supabase.auth.signInWithPassword({
           email: rawIdentifier,
           password: payload.password,
         });
         if (error) {
-          return { ok: false, error: formatSupabaseAuthError(error, 'Sign in failed.') };
+          const isUnconfirmed = error.message.toLowerCase().includes('email not confirmed');
+          return {
+            ok: false,
+            requiresEmailConfirmation: isUnconfirmed,
+            error: formatSupabaseAuthError(error, 'Sign in failed.'),
+          };
         }
-        clearFailedAttempts(rawIdentifier);
         await hydrateCloudSession(data.session);
         trackAnalyticsEvent('login', {
-          actor: rawIdentifier.includes('@') ? 'learner' : rawIdentifier,
+          actor: 'learner',
           isAuthenticated: true,
           meta: { method: 'supabase_password' },
         });
@@ -982,6 +1030,45 @@ export function useCyberArenaState() {
     },
     [hydrateCloudSession],
   );
+
+  const resendConfirmationEmail = useCallback(async (emailInput: string): Promise<AuthResult> => {
+    if (!isSupabaseConfigured || !supabase) {
+      return {
+        ok: false,
+        error:
+          supabaseConfigError ??
+          'Supabase is not configured. Cannot resend confirmation email right now.',
+      };
+    }
+    const cleanEmail = normalizeEmail(emailInput);
+    if (!EMAIL_PATTERN.test(cleanEmail)) {
+      return { ok: false, error: 'Enter a valid email address to resend your confirmation link.' };
+    }
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: cleanEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/login`,
+        },
+      });
+      if (error) {
+        return {
+          ok: false,
+          error: formatSupabaseAuthError(error, 'Could not resend confirmation email.'),
+        };
+      }
+      return {
+        ok: true,
+        message: `If an unconfirmed account exists for ${cleanEmail}, a fresh confirmation link has been sent. Check your inbox and spam folder.`,
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        error: formatSupabaseAuthError(err, 'Network error resending confirmation email.'),
+      };
+    }
+  }, []);
 
   const requestPasswordReset = useCallback(async (emailInput: string): Promise<AuthResult> => {
     if (!isSupabaseConfigured || !supabase) {
@@ -1005,7 +1092,7 @@ export function useCyberArenaState() {
       }
       return {
         ok: true,
-        message: `Password reset email sent to ${cleanEmail}. Open the link in your inbox to set a new password.`,
+        message: `If an account exists for ${cleanEmail}, a password reset link has been sent. Open the link in your inbox or spam folder to set a new password.`,
       };
     } catch (err) {
       return { ok: false, error: formatSupabaseAuthError(err, 'Network error sending reset email.') };
@@ -1164,6 +1251,12 @@ export function useCyberArenaState() {
             'Supabase is not configured. Password changes require an active Supabase Auth connection.',
         };
       }
+      if (currentPassword === newPassword) {
+        return {
+          ok: false,
+          error: 'Your new password must be different from your current password.',
+        };
+      }
       const strength = evaluatePasswordStrength(newPassword);
       if (!strength.checks.length || strength.score < 2) {
         return {
@@ -1221,15 +1314,28 @@ export function useCyberArenaState() {
 
   const signOut = useCallback(() => {
     if (isSupabaseConfigured && supabase && user && !user.isDemo) {
-      void supabase.auth.signOut();
+      void supabase.auth.signOut({ scope: 'local' }).catch(() => {
+        clearSupabaseAuthStorage();
+      });
     }
+    clearSupabaseAuthStorage();
     activeSupabaseUserIdRef.current = null;
+    hydratingPromiseRef.current = null;
+    pendingImportRef.current = false;
+    lastSyncedRef.current = '';
+    setIsPasswordRecovery(false);
+    setAuthErrorBanner(null);
+    setCloudSyncStatus('idle');
     setUser(null);
     setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
   }, [user]);
 
   const clearPasswordRecovery = useCallback(() => {
     setIsPasswordRecovery(false);
+  }, []);
+
+  const clearAuthErrorBanner = useCallback(() => {
+    setAuthErrorBanner(null);
   }, []);
 
   // Derived real metrics computed strictly from saved state
@@ -1373,7 +1479,6 @@ export function useCyberArenaState() {
   }, [progress]);
 
   // Keep profiles.total_xp & profiles.streak_days in sync when authenticated with Supabase
-  const lastSyncedRef = useRef<string>('');
   useEffect(() => {
     if (!isSupabaseConfigured || !user || user.isDemo || cloudSyncStatus !== 'synced') return;
     const signature = `${user.id}:${derived.totalXp}:${derived.streak}`;
@@ -1394,7 +1499,9 @@ export function useCyberArenaState() {
     authLoading,
     cloudSyncStatus,
     isPasswordRecovery,
+    authErrorBanner,
     clearPasswordRecovery,
+    clearAuthErrorBanner,
     derived,
     toggleLesson,
     markLabCompleted,
@@ -1408,6 +1515,7 @@ export function useCyberArenaState() {
     resetAllProgress,
     registerAccount,
     loginWithPassword,
+    resendConfirmationEmail,
     requestPasswordReset,
     updateRecoveredPassword,
     resetPasswordWithRecoveryCode,

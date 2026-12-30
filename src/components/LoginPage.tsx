@@ -9,6 +9,9 @@ interface LoginPageProps {
   isSupabaseMode?: boolean;
   supabaseConfigError?: string | null;
   isPasswordRecovery?: boolean;
+  authErrorBanner?: string | null;
+  onClearAuthErrorBanner?: () => void;
+  onResendConfirmation?: (email: string) => Promise<AuthResult>;
   onBackHome: () => void;
   onAuthenticated: () => void;
   onLogin: (payload: LoginPayload) => Promise<AuthResult>;
@@ -30,6 +33,9 @@ export function LoginPage({
   isSupabaseMode = false,
   supabaseConfigError = null,
   isPasswordRecovery = false,
+  authErrorBanner = null,
+  onClearAuthErrorBanner,
+  onResendConfirmation,
   onBackHome,
   onAuthenticated,
   onLogin,
@@ -63,6 +69,9 @@ export function LoginPage({
           isSupabaseMode={isSupabaseMode}
           supabaseConfigError={supabaseConfigError}
           isPasswordRecovery={isPasswordRecovery}
+          authErrorBanner={authErrorBanner}
+          onClearAuthErrorBanner={onClearAuthErrorBanner}
+          onResendConfirmation={onResendConfirmation}
           onSuccess={onAuthenticated}
           onLogin={onLogin}
           onRegister={onRegister}

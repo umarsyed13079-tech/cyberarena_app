@@ -236,7 +236,9 @@ export default function App() {
     supabaseConfigError,
     cloudSyncStatus,
     isPasswordRecovery,
+    authErrorBanner,
     clearPasswordRecovery,
+    clearAuthErrorBanner,
     derived,
     toggleLesson,
     markLabCompleted,
@@ -250,6 +252,7 @@ export default function App() {
     resetAllProgress,
     registerAccount,
     loginWithPassword,
+    resendConfirmationEmail,
     requestPasswordReset,
     updateRecoveredPassword,
     resetPasswordWithRecoveryCode,
@@ -467,12 +470,18 @@ export default function App() {
     };
   }, []);
 
-  // Automatically direct user to the new-password view after clicking a Supabase reset link
+  // Automatically direct user to the login / new-password view after clicking a Supabase email link
   useEffect(() => {
     if (isSupabaseMode && isPasswordRecovery && route.view !== 'login' && !loginOpen) {
       navigate({ view: 'login' });
     }
   }, [isSupabaseMode, isPasswordRecovery, route.view, loginOpen, navigate]);
+
+  useEffect(() => {
+    if (authErrorBanner && route.view !== 'login' && !loginOpen) {
+      navigate({ view: 'login' });
+    }
+  }, [authErrorBanner, route.view, loginOpen, navigate]);
 
   // Scroll to target section after returning from sub-pages to Home
   useEffect(() => {
@@ -720,6 +729,9 @@ export default function App() {
             isSupabaseMode={isSupabaseMode}
             supabaseConfigError={supabaseConfigError}
             isPasswordRecovery={isPasswordRecovery}
+            authErrorBanner={authErrorBanner}
+            onClearAuthErrorBanner={clearAuthErrorBanner}
+            onResendConfirmation={resendConfirmationEmail}
             onBackHome={() => navigate({ view: 'home' })}
             onAuthenticated={() => {
               if (!hasSeenWelcome()) {
@@ -1076,6 +1088,9 @@ export default function App() {
         isSupabaseMode={isSupabaseMode}
         supabaseConfigError={supabaseConfigError}
         isPasswordRecovery={isPasswordRecovery}
+        authErrorBanner={authErrorBanner}
+        onClearAuthErrorBanner={clearAuthErrorBanner}
+        onResendConfirmation={resendConfirmationEmail}
         onClose={() => setLoginOpen(false)}
         onLogin={loginWithPassword}
         onRegister={handleRegisterWithGrowth}

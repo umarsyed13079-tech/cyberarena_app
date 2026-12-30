@@ -22,15 +22,10 @@ import type { AuthResult, CourseTopic } from '../types';
 import type { LoginPayload, RegisterPayload } from '../hooks/useCyberArenaState';
 import {
   FOCUS_TRACK_OPTIONS,
-  MAX_FAILED_ATTEMPTS,
   deriveDefaultUsername,
   evaluatePasswordStrength,
-  formatRecoveryCodeInput,
   generateStrongPassword,
-  getFailedAttemptCount,
-  getLockoutRemainingSeconds,
   validateEmailField,
-  validateIdentifierField,
   validateNameField,
   validateUsernameField,
 } from '../utils/localAuth';
@@ -44,6 +39,9 @@ interface AuthPanelProps {
   isSupabaseMode?: boolean;
   supabaseConfigError?: string | null;
   isPasswordRecovery?: boolean;
+  authErrorBanner?: string | null;
+  onClearAuthErrorBanner?: () => void;
+  onResendConfirmation?: (email: string) => Promise<AuthResult>;
   showCloseButton?: boolean;
   onClose?: () => void;
   onSuccess: () => void;
@@ -68,6 +66,9 @@ export function AuthPanel({
   isSupabaseMode = false,
   supabaseConfigError = null,
   isPasswordRecovery = false,
+  authErrorBanner = null,
+  onClearAuthErrorBanner,
+  onResendConfirmation,
   showCloseButton = false,
   onClose,
   onSuccess,
@@ -92,8 +93,8 @@ export function AuthPanel({
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
-  const [lockoutSeconds, setLockoutSeconds] = useState(0);
-  const [failedCount, setFailedCount] = useState(0);
+  const [needsEmailResend, setNeedsEmailResend] = useState(false);
+  const [resendBusy, setResendBusy] = useState(false);
 
   // Sign up fields
   const [fullName, setFullName] = useState('');
@@ -128,22 +129,6 @@ export function AuthPanel({
   useEffect(() => {
     onRecoveryVisibilityChange?.(mode === 'recovery');
   }, [mode, onRecoveryVisibilityChange]);
-
-  // Live lockout countdown
-  useEffect(() => {
-    if (lockoutSeconds <= 0) return;
-    const timer = window.setInterval(() => {
-      setLockoutSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [lockoutSeconds]);
-
-  // Sync lockout timer & failed attempts count for current identifier
-  useEffect(() => {
-    if (mode !== 'login') return;
-    setLockoutSeconds(getLockoutRemainingSeconds(identifier));
-    setFailedCount(getFailedAttemptCount(identifier));
-  }, [identifier, mode]);
 
   // Automatically switch into password update mode when coming from a Supabase reset email link
   useEffect(() => {
@@ -188,7 +173,6 @@ export function AuthPanel({
     [newPassword, resetIdentifier],
   );
 
-  const recoveryCleanLength = recoveryInput.replace(/[^A-Z0-9]/g, '').replace(/^CA/, '').length;
   const passwordsMatch =
     confirmPassword.length === 0 ? null : signupPassword === confirmPassword;
   const loginPasswordHasEdgeSpace =
@@ -234,12 +218,40 @@ export function AuthPanel({
     }
   };
 
+  const handleResendConfirmation = async () => {
+    if (!onResendConfirmation || resendBusy) return;
+    const targetEmail = identifier.trim().toLowerCase();
+    if (!targetEmail) {
+      setError('Enter your email address above first so we can resend your confirmation link.');
+      return;
+    }
+    setResendBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const result = await onResendConfirmation(targetEmail);
+      if (!result.ok) {
+        setError(result.error ?? 'Could not resend confirmation email.');
+        return;
+      }
+      setNeedsEmailResend(false);
+      setNotice(
+        result.message ??
+          `If an unconfirmed account exists for ${targetEmail}, a fresh confirmation link has been sent.`,
+      );
+    } finally {
+      setResendBusy(false);
+    }
+  };
+
   const handleLoginSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setIdentifierTouched(true);
-    if (lockoutSeconds > 0 || busy) return;
+    if (busy) return;
     setError(null);
     setNotice(null);
+    setNeedsEmailResend(false);
+    onClearAuthErrorBanner?.();
     setBusy(true);
 
     try {
@@ -250,14 +262,12 @@ export function AuthPanel({
       });
       if (!result.ok) {
         setError(result.error ?? 'Sign in failed.');
-        setFailedCount(getFailedAttemptCount(identifier));
-        if (result.lockedSeconds) {
-          setLockoutSeconds(result.lockedSeconds);
+        if (result.requiresEmailConfirmation) {
+          setNeedsEmailResend(true);
         }
         return;
       }
       setLoginPassword('');
-      setFailedCount(0);
       onSuccess();
     } finally {
       setBusy(false);
@@ -318,9 +328,11 @@ export function AuthPanel({
         setAcknowledgedCode(false);
         setMode('recovery');
       } else if (result.requiresEmailConfirmation) {
+        const savedEmail = email.trim().toLowerCase();
         setEmail('');
         setMode('login');
-        setIdentifier(email.trim().toLowerCase());
+        setIdentifier(savedEmail);
+        setNeedsEmailResend(true);
         setNotice(
           result.message ??
             'Account created! Check your email inbox and click the confirmation link before signing in.',
@@ -727,13 +739,47 @@ export function AuthPanel({
               </div>
             )}
 
+            {authErrorBanner && (
+              <div
+                role="alert"
+                className="mt-5 flex items-start justify-between gap-2.5 rounded-lg border border-rose-400/45 bg-rose-950/30 px-3.5 py-2.5 text-xs text-rose-100"
+              >
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                  <span>{authErrorBanner}</span>
+                </div>
+                {onClearAuthErrorBanner && (
+                  <button
+                    type="button"
+                    onClick={onClearAuthErrorBanner}
+                    aria-label="Dismiss message"
+                    className="shrink-0 text-rose-200/70 hover:text-white cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+
             {notice && (
               <div
                 role="status"
-                className="mt-5 flex items-center gap-2 rounded-lg border border-[#22d3ee]/40 bg-[#22d3ee]/10 px-3.5 py-2.5 text-xs text-cyan-100"
+                className="mt-5 flex flex-col gap-2 rounded-lg border border-[#22d3ee]/40 bg-[#22d3ee]/10 px-3.5 py-2.5 text-xs text-cyan-100"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22d3ee]" />
-                <span>{notice}</span>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22d3ee]" />
+                  <span>{notice}</span>
+                </div>
+                {mode === 'login' && needsEmailResend && onResendConfirmation && (
+                  <button
+                    type="button"
+                    disabled={resendBusy}
+                    onClick={handleResendConfirmation}
+                    className="self-start text-[11px] font-medium text-[#22d3ee] underline decoration-[#22d3ee]/50 hover:text-cyan-200 disabled:opacity-50 cursor-pointer"
+                  >
+                    {resendBusy ? 'Sending confirmation link...' : 'Resend confirmation email'}
+                  </button>
+                )}
               </div>
             )}
 
@@ -844,75 +890,56 @@ export function AuthPanel({
                         <span>Leading or trailing space detected in password input.</span>
                       </p>
                     )}
-                    {failedCount > 0 && lockoutSeconds === 0 && (
-                      <div className="rounded-lg border border-amber-400/30 bg-amber-950/20 px-3 py-2">
-                        <div className="flex items-center justify-between text-[11px] text-amber-200 tabular-nums">
-                          <span>Attempt protection active</span>
-                          <span>
-                            {Math.max(0, MAX_FAILED_ATTEMPTS - failedCount)} of {MAX_FAILED_ATTEMPTS} left
-                          </span>
-                        </div>
-                        <div className="mt-1.5 grid grid-cols-5 gap-1">
-                          {Array.from({ length: MAX_FAILED_ATTEMPTS }).map((_, idx) => (
-                            <div
-                              key={idx}
-                              className={`h-1 rounded-full ${
-                                idx < failedCount ? 'bg-amber-400' : 'bg-[#1c2e4d]'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {lockoutSeconds > 0 && (
-                      <div className="rounded-lg border border-rose-400/40 bg-rose-950/25 px-3 py-2 text-[11px] text-rose-200 tabular-nums">
-                        <div className="flex items-center justify-between">
-                          <span>Brute-force cooldown active</span>
-                          <span className="font-semibold">{lockoutSeconds}s</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#080e1b]">
-                          <div
-                            className="h-full rounded-full bg-rose-400 transition-all duration-1000"
-                            style={{ width: `${Math.min(100, (lockoutSeconds / 30) * 100)}%` }}
-                          />
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(event) => setRememberMe(event.target.checked)}
-                    className="h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                    className="mt-0.5 h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
                   />
-                  <span>Keep me signed in on this browser</span>
+                  <span>
+                    Keep me signed in on this browser
+                    <span className="block text-[11px] text-slate-500">
+                      Uncheck on shared devices to end the session when this tab closes.
+                    </span>
+                  </span>
                 </label>
 
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
+                    className="flex flex-col gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
                   >
-                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
-                    <span>{error}</span>
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                      <span>{error}</span>
+                    </div>
+                    {needsEmailResend && onResendConfirmation && (
+                      <button
+                        type="button"
+                        disabled={resendBusy}
+                        onClick={handleResendConfirmation}
+                        className="self-start text-[11px] font-medium text-[#22d3ee] underline decoration-[#22d3ee]/50 hover:text-cyan-200 disabled:opacity-50 cursor-pointer"
+                      >
+                        {resendBusy ? 'Sending confirmation link...' : 'Resend confirmation email'}
+                      </button>
+                    )}
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  disabled={busy || lockoutSeconds > 0 || !isSupabaseMode}
+                  disabled={busy || !isSupabaseMode}
                   className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer tabular-nums"
                 >
                   {!isSupabaseMode
                     ? 'Cloud Sign In Unavailable (Missing Env Vars)'
-                    : lockoutSeconds > 0
-                      ? `Cooldown active (${lockoutSeconds}s)`
-                      : busy
-                        ? 'Verifying...'
-                        : 'Sign In'}
+                    : busy
+                      ? 'Verifying...'
+                      : 'Sign In'}
                 </button>
 
                 <div className="relative py-1">
@@ -1022,7 +1049,7 @@ export function AuthPanel({
                         }`}
                       >
                         {usernameValidation.valid
-                          ? `@${username.toLowerCase()} is available`
+                          ? 'Username format looks good (availability checked on submit).'
                           : usernameValidation.message}
                       </p>
                     )}
@@ -1232,14 +1259,19 @@ export function AuthPanel({
                       <span>Import my existing guest progress & XP into this account</span>
                     </label>
                   )}
-                  <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(event) => setRememberMe(event.target.checked)}
-                      className="h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
                     />
-                    <span>Keep me signed in on this browser</span>
+                    <span>
+                      Keep me signed in on this browser
+                      <span className="block text-[11px] text-slate-500">
+                        Uncheck on shared devices to end the session when this tab closes.
+                      </span>
+                    </span>
                   </label>
                 </div>
 
@@ -1286,33 +1318,6 @@ export function AuthPanel({
                       }}
                       placeholder="alex@example.com"
                       className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
-                    />
-                  </div>
-                )}
-
-                {false && (
-                  <div>
-                    <div className="flex items-center justify-between text-xs">
-                      <label htmlFor="reset-code" className="font-medium text-slate-300">
-                        One-time recovery code
-                      </label>
-                      <span className="text-[11px] text-slate-400 tabular-nums">
-                        {Math.min(12, recoveryCleanLength)} / 12 characters
-                      </span>
-                    </div>
-                    <input
-                      id="reset-code"
-                      type="text"
-                      value={recoveryInput}
-                      onChange={(event) => {
-                        setRecoveryInput(formatRecoveryCodeInput(event.target.value));
-                        if (error) setError(null);
-                      }}
-                      placeholder="CA-XXXX-XXXX-XXXX"
-                      autoComplete="off"
-                      spellCheck={false}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm tracking-wider text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
-                      style={{ fontFamily: 'var(--font-mono)' }}
                     />
                   </div>
                 )}

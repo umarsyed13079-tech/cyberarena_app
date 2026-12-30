@@ -11,6 +11,9 @@ interface LoginModalProps {
   isSupabaseMode?: boolean;
   supabaseConfigError?: string | null;
   isPasswordRecovery?: boolean;
+  authErrorBanner?: string | null;
+  onClearAuthErrorBanner?: () => void;
+  onResendConfirmation?: (email: string) => Promise<AuthResult>;
   onClose: () => void;
   onLogin: (payload: LoginPayload) => Promise<AuthResult>;
   onRegister: (payload: RegisterPayload) => Promise<AuthResult>;
@@ -33,6 +36,9 @@ export function LoginModal({
   isSupabaseMode = false,
   supabaseConfigError = null,
   isPasswordRecovery = false,
+  authErrorBanner = null,
+  onClearAuthErrorBanner,
+  onResendConfirmation,
   onClose,
   onLogin,
   onRegister,
@@ -84,6 +90,9 @@ export function LoginModal({
           isSupabaseMode={isSupabaseMode}
           supabaseConfigError={supabaseConfigError}
           isPasswordRecovery={isPasswordRecovery}
+          authErrorBanner={authErrorBanner}
+          onClearAuthErrorBanner={onClearAuthErrorBanner}
+          onResendConfirmation={onResendConfirmation}
           showCloseButton
           onClose={onClose}
           onSuccess={onClose}
