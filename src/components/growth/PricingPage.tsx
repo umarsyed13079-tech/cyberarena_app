@@ -31,12 +31,12 @@ export function PricingPage({ waitlistSaved, onToggleWaitlist, onStartFree }: Pr
       </section>
 
       <div className="mx-auto max-w-5xl px-5 sm:px-8 pt-10 space-y-8">
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-100">
-          <AlertTriangle className="h-5 w-5 text-amber-300 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-xs sm:text-sm text-emerald-100">
+          <AlertTriangle className="h-5 w-5 text-emerald-300 shrink-0 mt-0.5" />
           <div>
-            <strong>Transparent Status — Payments Not Connected:</strong> CyberArena does not
-            simulate credit card charges or fake subscriptions. Pro waitlist preferences are stored
-            locally until a real payment processor (such as Stripe) and backend are connected.
+            <strong>100% Free Public Launch — No Payments Active:</strong> CyberArena does not
+            process credit cards, subscriptions, or transactions. All core learning features are
+            free to use, and optional future-plan interest is stored locally on your device.
           </div>
         </div>
 

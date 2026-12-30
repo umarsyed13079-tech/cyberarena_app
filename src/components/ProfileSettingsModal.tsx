@@ -44,7 +44,7 @@ interface ProfileSettingsModalProps {
   isSupabaseMode?: boolean;
   progressSummaryLabel?: string;
   onClose: () => void;
-  onUpdateProfile: (payload: UpdateProfilePayload) => AuthResult;
+  onUpdateProfile: (payload: UpdateProfilePayload) => AuthResult | Promise<AuthResult>;
   onChangePassword: (currentPassword: string, newPassword: string) => Promise<AuthResult>;
   onRegenerateRecoveryCode: () => Promise<AuthResult>;
   onDeleteAccount: (password: string) => Promise<AuthResult>;
@@ -178,14 +178,28 @@ export function ProfileSettingsModal({
 
   const accentStyle = AVATAR_ACCENT_STYLES[avatarAccent];
 
-  const handleSaveProfile = (event: FormEvent) => {
+  const handleSaveProfile = async (event: FormEvent) => {
     event.preventDefault();
-    const res = onUpdateProfile({ name, username, role, bio, focusTrack, avatarAccent });
-    if (!res.ok) {
-      setProfileStatus({ type: 'error', message: res.error ?? 'Could not save changes.' });
-      return;
+    setBusy(true);
+    setProfileStatus(null);
+    try {
+      const res = await onUpdateProfile({ name, username, role, bio, focusTrack, avatarAccent });
+      if (!res.ok) {
+        setProfileStatus({ type: 'error', message: res.error ?? 'Could not save changes.' });
+        return;
+      }
+      setProfileStatus({
+        type: 'success',
+        message: res.message ?? 'Profile updated successfully.',
+      });
+    } catch {
+      setProfileStatus({
+        type: 'error',
+        message: 'Could not save profile changes. Please try again.',
+      });
+    } finally {
+      setBusy(false);
     }
-    setProfileStatus({ type: 'success', message: 'Profile updated successfully.' });
   };
 
   const handleSavePassword = async (event: FormEvent) => {
@@ -509,9 +523,10 @@ export function ProfileSettingsModal({
 
             <button
               type="submit"
-              className="min-h-[44px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+              disabled={busy}
+              className="min-h-[44px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-60 transition-colors cursor-pointer"
             >
-              Save Profile Changes
+              {busy ? 'Saving Profile...' : 'Save Profile Changes'}
             </button>
           </form>
         ) : tab === 'data' ? (
@@ -822,7 +837,11 @@ export function ProfileSettingsModal({
       <ResetProgressModal
         open={resetModalOpen}
         title="Reset All Local Progress?"
-        description="This will wipe your local browser XP, streaks, completed lessons, labs, daily missions, and saved CTF flags."
+        description={
+          user.isDemo
+            ? 'This will wipe your local browser XP, streaks, completed lessons, labs, daily missions, and saved CTF flags.'
+            : 'This clears your local browser cache (XP, streaks, lessons, labs, and flags stored in this browser). Records already saved to your Supabase cloud account remain intact and will reload on refresh.'
+        }
         statsLabel={progressSummaryLabel}
         confirmLabel="Yes, Reset Everything"
         onCancel={() => setResetModalOpen(false)}

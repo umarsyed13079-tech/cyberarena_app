@@ -28,17 +28,6 @@ export type AppView =
   | 'guides'
   | 'analytics'
   | 'appsec-lab'
-  | 'campus-landing'
-  | 'campus-register'
-  | 'campus-dashboard'
-  | 'campus-students'
-  | 'campus-teachers'
-  | 'campus-classes'
-  | 'campus-courses'
-  | 'campus-assignments'
-  | 'campus-analytics'
-  | 'campus-settings'
-  | 'campus-admin'
   | 'dashboard'
   | 'login';
 

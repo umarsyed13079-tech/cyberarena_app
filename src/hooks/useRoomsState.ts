@@ -359,6 +359,14 @@ export function useRoomsState(user: UserProfile | null) {
         };
       });
 
+      if (roomCompletedNow) {
+        trackAnalyticsEvent('room_complete', {
+          actor: user?.username ?? 'guest',
+          isAuthenticated: Boolean(user && !user.isDemo),
+          meta: { room_id: roomId, path: room.pathId },
+        });
+      }
+
       if (roomCompletedNow && user && !user.isDemo && isSupabaseConfigured) {
         const roomTotalXp =
           room.completionBonusXp +

@@ -69,13 +69,14 @@ export function Footer({
               >
                 <Share2 className="h-4 w-4" />
               </button>
-              <a
-                href="mailto:support@cyberarena.local"
-                aria-label="Contact CyberArena"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1d3356] bg-[#0b1424] text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 transition-colors"
+              <button
+                type="button"
+                onClick={() => onNavigate('community')}
+                aria-label="Get help in CyberArena Community"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1d3356] bg-[#0b1424] text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 transition-colors cursor-pointer"
               >
                 <Mail className="h-4 w-4" />
-              </a>
+              </button>
             </div>
           </div>
 
@@ -205,12 +206,13 @@ export function Footer({
                 </button>
               </li>
               <li>
-                <a
-                  href="mailto:support@cyberarena.local"
-                  className="hover:text-cyan-300 transition-colors"
+                <button
+                  type="button"
+                  onClick={() => onNavigate('community')}
+                  className="hover:text-cyan-300 transition-colors cursor-pointer"
                 >
-                  Contact
-                </a>
+                  Help &amp; Support
+                </button>
               </li>
               <li>
                 <button
@@ -245,7 +247,7 @@ export function Footer({
                   onClick={() => onNavigate('pricing')}
                   className="hover:text-cyan-300 transition-colors cursor-pointer"
                 >
-                  Free & Pro Plans
+                  Free Plan &amp; Status
                 </button>
               </li>
               <li>
@@ -263,7 +265,7 @@ export function Footer({
                   onClick={() => onNavigate('analytics')}
                   className="hover:text-cyan-300 transition-colors cursor-pointer"
                 >
-                  Growth Analytics
+                  Growth Analytics (Admin)
                 </button>
               </li>
               {onOpenDeployChecklist && (

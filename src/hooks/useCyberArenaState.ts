@@ -401,37 +401,58 @@ export function useCyberArenaState() {
 
   const pendingImportRef = useRef<boolean>(false);
   const activeSupabaseUserIdRef = useRef<string | null>(null);
+  const hydratingPromiseRef = useRef<{ key: string; promise: Promise<void> } | null>(null);
 
   const hydrateCloudSession = useCallback(async (session: Session | null) => {
     if (!session?.user) {
       activeSupabaseUserIdRef.current = null;
+      hydratingPromiseRef.current = null;
       setUser((prev) => (prev?.isDemo ? prev : null));
       setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
       setCloudSyncStatus('idle');
       return;
     }
 
-    activeSupabaseUserIdRef.current = session.user.id;
-    setCloudSyncStatus('syncing');
-
-    const profile = await fetchOrBuildProfile(session.user);
-    setUser(profile);
-
-    // Optional safe guest progress import right after a fresh registration
-    if (pendingImportRef.current) {
-      pendingImportRef.current = false;
-      const guestProgress = readStoredProgressByKey(PROGRESS_STORAGE_KEY);
-      if (hasAnyProgress(guestProgress)) {
-        await importGuestProgressToSupabase(session.user.id, guestProgress);
-      }
+    const sessionKey = `${session.user.id}:${session.access_token.slice(-12)}`;
+    if (hydratingPromiseRef.current?.key === sessionKey) {
+      return hydratingPromiseRef.current.promise;
     }
 
-    const baseLocal = readStoredProgressByKey(progressKeyForUser(profile));
-    const cloudRows = await fetchUserProgressRows(session.user.id);
-    const merged = mergeCloudProgressIntoArena(baseLocal, cloudRows);
-    setProgress(merged);
-    writeStoredProgressByKey(progressKeyForUser(profile), merged);
-    setCloudSyncStatus('synced');
+    const runHydration = (async () => {
+      activeSupabaseUserIdRef.current = session.user.id;
+      setCloudSyncStatus('syncing');
+
+      try {
+        const profile = await fetchOrBuildProfile(session.user);
+        setUser(profile);
+
+        // Optional safe guest progress import right after a fresh registration
+        if (pendingImportRef.current) {
+          pendingImportRef.current = false;
+          const guestProgress = readStoredProgressByKey(PROGRESS_STORAGE_KEY);
+          if (hasAnyProgress(guestProgress)) {
+            await importGuestProgressToSupabase(session.user.id, guestProgress);
+          }
+        }
+
+        const baseLocal = readStoredProgressByKey(progressKeyForUser(profile));
+        const cloudRows = await fetchUserProgressRows(session.user.id);
+        const merged = mergeCloudProgressIntoArena(baseLocal, cloudRows);
+        setProgress(merged);
+        writeStoredProgressByKey(progressKeyForUser(profile), merged);
+        setCloudSyncStatus('synced');
+      } catch (err) {
+        console.warn('[CyberArena] Cloud session hydration failed:', err);
+        setCloudSyncStatus('error');
+      } finally {
+        if (hydratingPromiseRef.current?.key === sessionKey) {
+          hydratingPromiseRef.current = null;
+        }
+      }
+    })();
+
+    hydratingPromiseRef.current = { key: sessionKey, promise: runHydration };
+    return runHydration;
   }, []);
 
   // Initialize Supabase Auth session restoration + listener
@@ -838,11 +859,21 @@ export function useCyberArenaState() {
 
       try {
         // Check duplicate username cleanly before signup
-        const { data: existingProfile } = await supabase
+        const { data: existingProfile, error: checkError } = await supabase
           .from('profiles')
           .select('id')
           .eq('username', cleanUsername)
           .maybeSingle();
+
+        if (checkError) {
+          return {
+            ok: false,
+            error: formatSupabaseAuthError(
+              checkError,
+              'Could not verify username availability right now. Please try again.',
+            ),
+          };
+        }
 
         if (existingProfile) {
           return {
@@ -1052,7 +1083,7 @@ export function useCyberArenaState() {
   }, []);
 
   const updateProfile = useCallback(
-    (payload: UpdateProfilePayload): AuthResult => {
+    async (payload: UpdateProfilePayload): Promise<AuthResult> => {
       if (!user) return { ok: false, error: 'No active session.' };
 
       const cleanName = payload.name.trim();
@@ -1080,32 +1111,42 @@ export function useCyberArenaState() {
               'Supabase is not configured. Cloud profile changes cannot be saved.',
           };
         }
-        writeUserPrefs(user.id, { bio: cleanBio, avatarAccent: payload.avatarAccent });
-        void supabase
+
+        const { error } = await supabase
           .from('profiles')
           .update({
             display_name: cleanName,
             username: cleanUsername,
             focus_track: payload.focusTrack,
           })
-          .eq('id', user.id)
-          .then(({ error }) => {
-            if (error) {
-              console.warn('[CyberArena] Profile update failed:', error.message);
-            }
-          });
+          .eq('id', user.id);
+
+        if (error) {
+          return {
+            ok: false,
+            error: formatSupabaseAuthError(error, 'Could not save profile changes to Supabase.'),
+          };
+        }
+
+        writeUserPrefs(user.id, { bio: cleanBio, avatarAccent: payload.avatarAccent });
       }
 
       setUser({
         ...user,
         name: cleanName,
         username: cleanUsername,
-        role: cleanRole,
+        // Keep server-managed role intact for authenticated cloud accounts
+        role: user.isDemo ? cleanRole : user.role,
         bio: cleanBio,
         focusTrack: payload.focusTrack,
         avatarAccent: payload.avatarAccent,
       });
-      return { ok: true };
+      return {
+        ok: true,
+        message: user.isDemo
+          ? 'Local demo profile updated.'
+          : 'Profile updated and saved to your cloud account.',
+      };
     },
     [user],
   );

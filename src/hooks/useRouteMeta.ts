@@ -142,32 +142,6 @@ function getRouteMeta(route: RouteState): RouteMeta {
         description:
           'Practice browser-only application security defenses: compare simulated vulnerable HTML vs escaped output for XSS payloads and calculate live password entropy and crack times.',
       };
-    case 'campus-landing':
-      return {
-        title: 'CyberArena Campus — Institutional Cybersecurity Platform',
-        description:
-          'Multi-tenant cybersecurity education management for colleges, universities, schools, and training centers.',
-      };
-    case 'campus-register':
-      return {
-        title: 'Register Your Institution | CyberArena Campus',
-        description:
-          'Submit your college or training institution application for verification on CyberArena Campus.',
-      };
-    case 'campus-dashboard':
-    case 'campus-students':
-    case 'campus-teachers':
-    case 'campus-classes':
-    case 'campus-courses':
-    case 'campus-assignments':
-    case 'campus-analytics':
-    case 'campus-settings':
-    case 'campus-admin':
-      return {
-        title: 'Campus Management Console | CyberArena Campus',
-        description:
-          'Manage cohorts, classes, teachers, assignments, analytics, and institutional verification securely on CyberArena Campus.',
-      };
     case 'dashboard':
       return {
         title: 'Student Dashboard | CyberArena',

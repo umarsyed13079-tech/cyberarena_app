@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,7 +17,10 @@ import {
   X,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { CyberWorldCanvas } from './CyberWorldCanvas';
+
+const CyberWorldCanvas = lazy(() =>
+  import('./CyberWorldCanvas').then((m) => ({ default: m.CyberWorldCanvas })),
+);
 import { CyberCard3D } from './CyberCard3D';
 import { WelcomeShowcaseSections } from './WelcomeShowcaseSections';
 import {
@@ -315,7 +318,9 @@ export function WelcomeExperience({
         />
 
         {/* Interactive Three.js 3D Cyber World */}
-        <CyberWorldCanvas scrollProgressRef={scrollProgressRef} />
+        <Suspense fallback={null}>
+          <CyberWorldCanvas scrollProgressRef={scrollProgressRef} />
+        </Suspense>
 
         {/* Directional readability scrim on left (pure gradient, zero backdrop-blur over WebGL) */}
         <div

@@ -64,9 +64,6 @@ const GrowthAnalyticsPage = lazy(() =>
 const AppSecDefenseLabPage = lazy(() =>
   import('./components/AppSecDefenseLabPage').then((m) => ({ default: m.AppSecDefenseLabPage })),
 );
-const CampusModule = lazy(() =>
-  import('./campus/CampusModule').then((m) => ({ default: m.CampusModule })),
-);
 import { AchievementToast } from './components/growth/AchievementToast';
 import {
   WelcomeExperience,
@@ -77,7 +74,6 @@ import { Footer } from './components/Footer';
 import { CourseModal } from './components/CourseModal';
 import { LoginModal } from './components/LoginModal';
 import { ProfileSettingsModal } from './components/ProfileSettingsModal';
-import { DeploymentChecklistModal } from './components/DeploymentChecklistModal';
 import { COURSES } from './data/courses';
 import { getLevelForXp } from './data/arenaData';
 import { getRoomBySlug, type RoomPathId } from './data/roomsData';
@@ -99,14 +95,30 @@ import {
 import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
 import type { Course, CourseLesson, RouteState } from './types';
 
+function getCleanedLocationPath(): string {
+  if (typeof window === 'undefined') {
+    return '/';
+  }
+  const rawHash = window.location.hash.replace(/^#/, '');
+  const pathCandidate = rawHash.startsWith('/') && rawHash.length > 1 ? rawHash : window.location.pathname;
+  return pathCandidate.replace(/\/+$/, '') || '/';
+}
+
+// CyberArena Campus is postponed for the initial public launch (source & migrations kept intact on disk).
+function isPostponedCampusPath(cleanedPath: string): boolean {
+  return (
+    cleanedPath === '/campus' ||
+    cleanedPath.startsWith('/campus/') ||
+    cleanedPath === '/admin/campus'
+  );
+}
+
 function parseRouteFromLocation(): RouteState {
   if (typeof window === 'undefined') {
     return { view: 'home' };
   }
 
-  const rawHash = window.location.hash.replace(/^#/, '');
-  const pathCandidate = rawHash.startsWith('/') && rawHash.length > 1 ? rawHash : window.location.pathname;
-  const cleaned = pathCandidate.replace(/\/+$/, '') || '/';
+  const cleaned = getCleanedLocationPath();
 
   if (cleaned === '/login') return { view: 'login' };
   if (cleaned === '/welcome') return { view: 'welcome' };
@@ -134,17 +146,7 @@ function parseRouteFromLocation(): RouteState {
   }
   if (cleaned === '/admin/analytics' || cleaned === '/analytics') return { view: 'analytics' };
   if (cleaned === '/appsec-lab') return { view: 'appsec-lab' };
-  if (cleaned === '/campus') return { view: 'campus-landing' };
-  if (cleaned === '/campus/register') return { view: 'campus-register' };
-  if (cleaned === '/campus/dashboard') return { view: 'campus-dashboard' };
-  if (cleaned === '/campus/students') return { view: 'campus-students' };
-  if (cleaned === '/campus/teachers') return { view: 'campus-teachers' };
-  if (cleaned === '/campus/classes') return { view: 'campus-classes' };
-  if (cleaned === '/campus/courses') return { view: 'campus-courses' };
-  if (cleaned === '/campus/assignments') return { view: 'campus-assignments' };
-  if (cleaned === '/campus/analytics') return { view: 'campus-analytics' };
-  if (cleaned === '/campus/settings') return { view: 'campus-settings' };
-  if (cleaned === '/campus/admin' || cleaned === '/admin/campus') return { view: 'campus-admin' };
+  if (isPostponedCampusPath(cleaned)) return { view: 'home' };
   if (cleaned === '/practice') return { view: 'practice' };
   if (cleaned === '/dashboard') return { view: 'dashboard' };
   if (cleaned === '/courses') return { view: 'courses' };
@@ -190,17 +192,6 @@ function routeToPath(route: RouteState): string {
   }
   if (route.view === 'analytics') return '/admin/analytics';
   if (route.view === 'appsec-lab') return '/appsec-lab';
-  if (route.view === 'campus-landing') return '/campus';
-  if (route.view === 'campus-register') return '/campus/register';
-  if (route.view === 'campus-dashboard') return '/campus/dashboard';
-  if (route.view === 'campus-students') return '/campus/students';
-  if (route.view === 'campus-teachers') return '/campus/teachers';
-  if (route.view === 'campus-classes') return '/campus/classes';
-  if (route.view === 'campus-courses') return '/campus/courses';
-  if (route.view === 'campus-assignments') return '/campus/assignments';
-  if (route.view === 'campus-analytics') return '/campus/analytics';
-  if (route.view === 'campus-settings') return '/campus/settings';
-  if (route.view === 'campus-admin') return '/campus/admin';
   if (route.view === 'practice') return '/practice';
   if (route.view === 'dashboard') return '/dashboard';
   if (route.view === 'courses') return '/courses';
@@ -227,7 +218,6 @@ function activeNavFromRoute(route: RouteState): string {
   if (route.view === 'profile') return 'dashboard';
   if (route.view === 'analytics') return 'dashboard';
   if (route.view === 'appsec-lab') return 'ctf';
-  if (route.view.startsWith('campus-')) return 'campus';
   if (route.view === 'practice') return 'ctf';
   if (route.view === 'dashboard') return 'dashboard';
   if (route.view === 'courses' || route.view === 'course-detail' || route.view === 'lesson') {
@@ -244,6 +234,7 @@ export default function App() {
     localAccountsCount,
     isSupabaseMode,
     supabaseConfigError,
+    cloudSyncStatus,
     isPasswordRecovery,
     clearPasswordRecovery,
     derived,
@@ -305,7 +296,6 @@ export default function App() {
   const [modalTab, setModalTab] = useState<'curriculum' | 'lab'>('lab');
   const [loginOpen, setLoginOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [deployChecklistOpen, setDeployChecklistOpen] = useState(false);
   const [roomsPathFilter, setRoomsPathFilter] = useState<'all' | RoomPathId>('all');
   const [initialCommandZone, setInitialCommandZone] = useState<RoomPathId | null>(null);
   const [showFirstVisitWelcome, setShowFirstVisitWelcome] = useState<boolean>(() => {
@@ -457,7 +447,14 @@ export default function App() {
 
   // Keep view synced with browser Back/Forward navigation
   useEffect(() => {
+    const normalizePostponedUrl = () => {
+      if (isPostponedCampusPath(getCleanedLocationPath())) {
+        window.history.replaceState({}, '', '/');
+      }
+    };
+    normalizePostponedUrl();
     const handlePopState = () => {
+      normalizePostponedUrl();
       const next = parseRouteFromLocation();
       setRoute(next);
       setActiveSection(activeNavFromRoute(next));
@@ -587,11 +584,6 @@ export default function App() {
         navigate({ view: 'appsec-lab' });
         return;
       }
-      if (sectionId === 'campus') {
-        setPendingScrollTarget(null);
-        navigate({ view: 'campus-landing' });
-        return;
-      }
       if (sectionId === 'practice') {
         setPendingScrollTarget(null);
         navigate({ view: 'practice' });
@@ -677,6 +669,7 @@ export default function App() {
         completedLessonsTotal={derived.completedLessonsCount}
         totalLessons={totalLessons}
         totalXp={combinedTotalXp}
+        cloudSyncStatus={cloudSyncStatus}
         onNavigate={handleNavAction}
         onOpenLogin={() => setLoginOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -968,16 +961,6 @@ export default function App() {
             }}
             onBackDashboard={() => navigate({ view: 'dashboard' })}
           />
-        ) : route.view.startsWith('campus-') ? (
-          <CampusModule
-            activeView={route.view as import('./campus/types').CampusRouteView}
-            user={user}
-            userTotalXp={combinedTotalXp}
-            userStreak={derived.streak}
-            onNavigate={(campusView) => navigate({ view: campusView })}
-            onOpenLogin={() => setLoginOpen(true)}
-            onOpenCourse={(courseSlug) => navigate({ view: 'course-detail', courseSlug })}
-          />
         ) : route.view === 'practice' ? (
           <PracticePage
             solvedChallenges={progress.solvedChallenges}
@@ -1069,12 +1052,6 @@ export default function App() {
         onNavigate={handleNavAction}
         onSelectCourse={handleOpenCoursePage}
         onOpenLogin={() => setLoginOpen(true)}
-        onOpenDeployChecklist={() => setDeployChecklistOpen(true)}
-      />
-
-      <DeploymentChecklistModal
-        open={deployChecklistOpen}
-        onClose={() => setDeployChecklistOpen(false)}
       />
 
       <CourseModal
@@ -1173,8 +1150,11 @@ export default function App() {
             // Ignore storage errors
           }
           growth.pushToast({
-            title: 'Progress Reset',
-            detail: 'Local XP, streaks, lessons, labs, and CTF flags were cleared.',
+            title: 'Local Progress Cleared',
+            detail:
+              user && !user.isDemo
+                ? 'Browser cache cleared. Cloud-saved Supabase progress stays intact.'
+                : 'Local XP, streaks, lessons, labs, and CTF flags were cleared.',
             tone: 'amber',
           });
         }}

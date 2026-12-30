@@ -10,6 +10,7 @@ interface NavbarProps {
   completedLessonsTotal: number;
   totalLessons: number;
   totalXp: number;
+  cloudSyncStatus?: 'idle' | 'syncing' | 'synced' | 'error';
   onNavigate: (sectionId: string) => void;
   onOpenLogin: () => void;
   onOpenSettings: () => void;
@@ -22,7 +23,6 @@ const NAV_ITEMS = [
   { id: 'learn-paths', label: 'Learning Paths' },
   { id: 'rooms', label: 'Training Rooms' },
   { id: 'ctf', label: 'CTF Arena' },
-  { id: 'campus', label: 'Campus' },
   { id: 'community', label: 'Community' },
   { id: 'leaderboard', label: 'Leaderboard' },
 ];
@@ -33,6 +33,7 @@ export function Navbar({
   completedLessonsTotal,
   totalLessons,
   totalXp,
+  cloudSyncStatus = 'idle',
   onNavigate,
   onOpenLogin,
   onOpenSettings,
@@ -164,7 +165,16 @@ export function Navbar({
                   <div className="border-b border-[#1c3255] pb-3">
                     <p className="text-sm font-semibold text-white truncate">{user.name}</p>
                     <p className="text-xs text-slate-400 truncate mt-0.5">
-                      @{user.username} · {user.isDemo ? 'Demo session' : user.role}
+                      @{user.username} ·{' '}
+                      {user.isDemo
+                        ? 'Local demo preview'
+                        : cloudSyncStatus === 'syncing'
+                          ? 'Syncing to cloud…'
+                          : cloudSyncStatus === 'error'
+                            ? 'Cloud sync issue'
+                            : cloudSyncStatus === 'synced'
+                              ? 'Cloud synced'
+                              : user.role}
                     </p>
                   </div>
                   <div className="py-3 space-y-1.5 text-xs text-slate-300 tabular-nums border-b border-[#1c3255]">

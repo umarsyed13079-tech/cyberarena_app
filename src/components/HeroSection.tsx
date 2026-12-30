@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -8,7 +8,10 @@ import {
   Play,
   Trophy,
 } from 'lucide-react';
-import { CyberWorldCanvas } from './CyberWorldCanvas';
+
+const CyberWorldCanvas = lazy(() =>
+  import('./CyberWorldCanvas').then((m) => ({ default: m.CyberWorldCanvas })),
+);
 import { CTF_ARENA_CHALLENGES } from '../data/ctfArenaData';
 import { LEARNING_PATHS, TRAINING_ROOMS } from '../data/roomsData';
 import type { LevelInfo } from '../types';
@@ -109,11 +112,13 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Interactive 3D Holographic Globe & Floating Cyber Icons */}
-      <CyberWorldCanvas
-        scrollProgressRef={scrollProgressRef}
-        className="opacity-95"
-      />
+      {/* Interactive 3D Holographic Globe & Floating Cyber Icons (lazy-loaded so Three.js never blocks first paint) */}
+      <Suspense fallback={null}>
+        <CyberWorldCanvas
+          scrollProgressRef={scrollProgressRef}
+          className="opacity-95"
+        />
+      </Suspense>
 
       {/* Directional readability scrims (pure rgba, zero backdrop-blur) */}
       <div
@@ -160,8 +165,8 @@ export function HeroSection({
           </h1>
 
           <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300">
-            Master cybersecurity through immersive missions, interactive labs, and
-            real-world inspired challenges.
+            Free browser-based cybersecurity training with guided paths, safe interactive labs,
+            CTF challenges, and progress tracking — no local VM setup required.
           </p>
 
           {/* Primary Cinematic Action Buttons */}

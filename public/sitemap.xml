@@ -1,77 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>https://cyberarena-pages.pages.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/courses</loc>
+    <loc>https://cyberarena-pages.pages.dev/courses</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/courses/networking</loc>
+    <loc>https://cyberarena-pages.pages.dev/courses/networking</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/courses/linux</loc>
+    <loc>https://cyberarena-pages.pages.dev/courses/linux</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/courses/python</loc>
+    <loc>https://cyberarena-pages.pages.dev/courses/python</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/courses/web-security</loc>
+    <loc>https://cyberarena-pages.pages.dev/courses/web-security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/learn/paths</loc>
+    <loc>https://cyberarena-pages.pages.dev/learn/paths</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/rooms</loc>
+    <loc>https://cyberarena-pages.pages.dev/rooms</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/academy</loc>
+    <loc>https://cyberarena-pages.pages.dev/academy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/ctf</loc>
+    <loc>https://cyberarena-pages.pages.dev/appsec-lab</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/practice</loc>
+    <loc>https://cyberarena-pages.pages.dev/ctf</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://cyberarena-pages.pages.dev/practice</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/skills</loc>
+    <loc>https://cyberarena-pages.pages.dev/skills</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/community</loc>
+    <loc>https://cyberarena-pages.pages.dev/community</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>/guides</loc>
+    <loc>https://cyberarena-pages.pages.dev/guides</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/pricing</loc>
+    <loc>https://cyberarena-pages.pages.dev/pricing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>

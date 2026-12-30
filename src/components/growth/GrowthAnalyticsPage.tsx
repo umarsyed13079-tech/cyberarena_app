@@ -354,12 +354,12 @@ export function GrowthAnalyticsPage({
             </button>
           )}
           {authState === 'forbidden' && (
-            <div className="rounded-xl border border-[#1d3356] bg-[#060b16] p-4 text-left text-xs text-slate-400 space-y-2">
-              <p className="font-semibold text-slate-200">Grant admin role in Supabase SQL Editor:</p>
-              <code className="block overflow-x-auto rounded-lg bg-[#0d1628] px-3 py-2 font-mono text-[11px] text-cyan-300">
-                {`update public.profiles set role = 'admin' where id = '${user?.id ?? '<your-user-uuid>'}';`}
-              </code>
-              <p>Client-submitted roles are never trusted by the dashboard or database.</p>
+            <div className="rounded-xl border border-[#1d3356] bg-[#060b16] p-4 text-left text-xs text-slate-400 space-y-1.5">
+              <p className="font-semibold text-slate-200">Administrator permissions required</p>
+              <p>
+                This dashboard is restricted to authorized CyberArena administrators. Permissions
+                are verified securely by the server on every request.
+              </p>
             </div>
           )}
         </div>
@@ -651,8 +651,11 @@ export function GrowthAnalyticsPage({
                   },
                   {
                     label: 'Avg Learning Activity',
-                    value: s.avgLearningActivity.toString(),
-                    note: 'Events per active learner',
+                    value: s.activeLearnersInRange > 0 ? s.avgLearningActivity.toString() : '—',
+                    note:
+                      s.activeLearnersInRange > 0
+                        ? 'Events per active learner'
+                        : 'Unavailable until learners are active',
                     icon: Zap,
                     accent: 'text-emerald-300',
                   },
@@ -1064,9 +1067,9 @@ export function GrowthAnalyticsPage({
                 <span className="font-bold text-cyan-300">{s.totalXpAwarded.toLocaleString()}</span>
               </div>
               <div className="rounded-2xl border border-[#1d3356] bg-[#0b1424]/70 px-4 py-3.5 flex items-center justify-between">
-                <span className="text-slate-400">Pro Waitlist / Billing</span>
-                <span className="font-medium text-amber-300">
-                  {proWaitlistSaved ? 'Opted in (local)' : 'Billing unavailable'}
+                <span className="text-slate-400">Platform Billing</span>
+                <span className="font-medium text-emerald-300">
+                  {proWaitlistSaved ? 'Free launch · Waitlist (local)' : 'Free launch · No billing'}
                 </span>
               </div>
             </div>
