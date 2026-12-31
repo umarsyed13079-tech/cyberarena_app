@@ -321,22 +321,28 @@ export const Navbar = memo(function Navbar({
           className="lg:hidden border-b border-cyan-500/20 bg-[#060b16] px-5 pb-6 pt-3 shadow-2xl shadow-black/70 max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#1c3255]/60">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={activeSection === item.id ? 'page' : undefined}
-                onClick={() => handleLinkClick(item.id)}
-                className={`flex min-h-[48px] items-center justify-between text-left text-base font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded ${
-                  activeSection === item.id ? 'text-cyan-300' : 'text-slate-200 hover:text-white'
-                }`}
-              >
-                <span>{item.label}</span>
-                {activeSection === item.id && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" aria-hidden="true" />
-                )}
-              </button>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                activeSection === item.id ||
+                (item.id === 'learn-paths' && activeSection === 'courses') ||
+                (item.id === 'home' && activeSection === 'learn');
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => handleLinkClick(item.id)}
+                  className={`flex min-h-[48px] items-center justify-between text-left text-base font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded ${
+                    isActive ? 'text-cyan-300' : 'text-slate-200 hover:text-white'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
             <button
               type="button"
               onClick={() => handleLinkClick('dashboard')}
