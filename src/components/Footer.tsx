@@ -11,6 +11,7 @@ interface FooterProps {
   onSelectCourse: (course: Course) => void;
   onOpenLogin: () => void;
   onOpenDeployChecklist?: () => void;
+  onOpenAnalyticsPreferences?: () => void;
 }
 
 export const Footer = memo(function Footer({
@@ -19,6 +20,7 @@ export const Footer = memo(function Footer({
   onSelectCourse,
   onOpenLogin,
   onOpenDeployChecklist,
+  onOpenAnalyticsPreferences,
 }: FooterProps) {
   return (
     <footer className="footer-stable relative min-h-[420px] overflow-hidden bg-[#060b16] pt-16 pb-12 border-t border-cyan-500/15">
@@ -297,7 +299,18 @@ export const Footer = memo(function Footer({
 
         <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {CURRENT_YEAR} CyberArena. All rights reserved.</p>
-          <p>Controlled, authorized cybersecurity education · All labs run in safe browser simulations.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>Controlled, authorized cybersecurity education · All labs run in safe browser simulations.</p>
+            {onOpenAnalyticsPreferences && (
+              <button
+                type="button"
+                onClick={onOpenAnalyticsPreferences}
+                className="text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-cyan-300 hover:decoration-cyan-400/60 transition-colors cursor-pointer"
+              >
+                Analytics Privacy
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </footer>

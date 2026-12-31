@@ -42,7 +42,17 @@ export function looksLikeServiceRoleKey(key: string): boolean {
   }
 }
 
-const isUrlValid = rawUrl.startsWith('https://') && !isPlaceholderValue(rawUrl);
+function isValidHttpsUrl(value: string): boolean {
+  if (!value || /\s/.test(value)) return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+const isUrlValid = isValidHttpsUrl(rawUrl) && !isPlaceholderValue(rawUrl);
 const isKeyServiceRole = looksLikeServiceRoleKey(rawPublishableKey);
 const isKeyValid =
   rawPublishableKey.length > 10 && !isPlaceholderValue(rawPublishableKey) && !isKeyServiceRole;
@@ -55,23 +65,7 @@ export const invalidSupabaseEnvVars: string[] = [];
 if (rawUrl && !isUrlValid) invalidSupabaseEnvVars.push('VITE_SUPABASE_URL');
 if (rawPublishableKey && !isKeyValid) invalidSupabaseEnvVars.push('VITE_SUPABASE_PUBLISHABLE_KEY');
 
-export const isSupabaseConfigured = isUrlValid && isKeyValid;
-
-export const supabaseConfigError: string | null = isSupabaseConfigured
-  ? null
-  : isKeyServiceRole
-    ? 'Unsafe configuration blocked: VITE_SUPABASE_PUBLISHABLE_KEY appears to be a secret/service_role key. Replace it with your public anon/publishable key immediately.'
-    : missingSupabaseEnvVars.length > 0 && invalidSupabaseEnvVars.length > 0
-      ? `Supabase is not configured. Missing: ${missingSupabaseEnvVars.join(', ')}. Invalid or placeholder value: ${invalidSupabaseEnvVars.join(', ')}.`
-      : missingSupabaseEnvVars.length > 0
-        ? `Supabase is not configured. Missing required environment variable${missingSupabaseEnvVars.length > 1 ? 's' : ''}: ${missingSupabaseEnvVars.join(', ')}.`
-        : `Supabase configuration is invalid or still uses placeholder values for: ${invalidSupabaseEnvVars.join(', ')}.`;
-
-if (!isSupabaseConfigured && typeof console !== 'undefined') {
-  console.warn(
-    `[CyberArena] ${supabaseConfigError} Cloud authentication and cloud progress sync are disabled until both public variables are configured. Demo Cadet remains available as a local preview only.`,
-  );
-}
+const isSupabaseConfigValid = isUrlValid && isKeyValid;
 
 function getStorageSafe(kind: AuthPersistMode): Storage | null {
   if (typeof window === 'undefined') return null;
@@ -168,16 +162,47 @@ const cyberArenaAuthStorage = {
   },
 };
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(rawUrl, rawPublishableKey, {
+const createClientResult: { client: SupabaseClient | null; initError: string | null } = (() => {
+  if (!isSupabaseConfigValid) return { client: null, initError: null };
+  try {
+    const client = createClient(rawUrl, rawPublishableKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
         storage: cyberArenaAuthStorage,
       },
-    })
-  : null;
+    });
+    return { client, initError: null };
+  } catch {
+    return {
+      client: null,
+      initError:
+        'Supabase could not be initialized. Verify VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are valid values.',
+    };
+  }
+})();
+
+export const supabase: SupabaseClient | null = createClientResult.client;
+export const isSupabaseConfigured = isSupabaseConfigValid && supabase !== null;
+
+export const supabaseConfigError: string | null = isSupabaseConfigured
+  ? null
+  : createClientResult.initError
+    ? createClientResult.initError
+    : isKeyServiceRole
+      ? 'Unsafe configuration blocked: VITE_SUPABASE_PUBLISHABLE_KEY appears to be a secret/service_role key. Replace it with your public anon/publishable key immediately.'
+      : missingSupabaseEnvVars.length > 0 && invalidSupabaseEnvVars.length > 0
+        ? `Supabase is not configured. Missing: ${missingSupabaseEnvVars.join(', ')}. Invalid or placeholder value: ${invalidSupabaseEnvVars.join(', ')}.`
+        : missingSupabaseEnvVars.length > 0
+          ? `Supabase is not configured. Missing required environment variable${missingSupabaseEnvVars.length > 1 ? 's' : ''}: ${missingSupabaseEnvVars.join(', ')}.`
+          : `Supabase configuration is invalid or still uses placeholder values for: ${invalidSupabaseEnvVars.join(', ')}.`;
+
+if (!isSupabaseConfigured && typeof console !== 'undefined') {
+  console.warn(
+    `[CyberArena] ${supabaseConfigError} Cloud authentication and cloud progress sync are disabled until both public variables are configured. Demo Cadet remains available as a local preview only.`,
+  );
+}
 
 /**
  * Inspects URL query/hash for Supabase Auth callback errors (e.g., expired reset or confirmation links).

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CoursesSection } from './components/CoursesSection';
@@ -100,7 +100,23 @@ import {
   downloadProgressBackup,
   validateAndParseProgressBackup,
 } from './utils/progressBackup';
-import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
+import {
+  getOrCreateVisitorContext,
+  trackAnalyticsEvent,
+  trackPageView,
+} from './utils/analytics';
+import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
+import {
+  capturePostHogPageView,
+  captureProductEvent,
+  getAnalyticsConsent,
+  identifyPostHogUser,
+  isPostHogConfigured,
+  schedulePostHogInit,
+  setAnalyticsConsent,
+  shouldPromptForAnalyticsConsent,
+  type AnalyticsConsentStatus,
+} from './utils/posthog';
 import type { Course, CourseLesson, RouteState } from './types';
 
 function getCleanedLocationPath(): string {
@@ -285,20 +301,144 @@ export default function App() {
   const growth = useGrowthState(user);
 
   const [route, setRoute] = useState<RouteState>(parseRouteFromLocation);
+  const [analyticsConsent, setAnalyticsConsentState] = useState<AnalyticsConsentStatus>(() =>
+    getAnalyticsConsent(),
+  );
+  const [consentBannerOpen, setConsentBannerOpen] = useState<boolean>(() =>
+    shouldPromptForAnalyticsConsent(),
+  );
+  const lastTrackedRoutePathRef = useRef<string | null>(null);
+  const isAuthenticated = Boolean(user && !user.isDemo);
   useRouteMeta(route);
+
   useEffect(() => {
-    trackPageView(routeToPath(route), {
+    if (analyticsConsent === 'granted') {
+      schedulePostHogInit();
+    }
+  }, [analyticsConsent]);
+
+  useEffect(() => {
+    if (user && !user.isDemo && user.id && analyticsConsent === 'granted') {
+      identifyPostHogUser(user.id, {
+        focusTrack: user.focusTrack,
+        isReturning: getOrCreateVisitorContext().isReturning,
+      });
+    }
+  }, [user, analyticsConsent]);
+
+  useEffect(() => {
+    const path = routeToPath(route);
+    if (lastTrackedRoutePathRef.current === path) return;
+    lastTrackedRoutePathRef.current = path;
+
+    const isReturning = getOrCreateVisitorContext().isReturning;
+
+    trackPageView(path, {
       actor: user?.username ?? 'anonymous',
-      isAuthenticated: Boolean(user && !user.isDemo),
+      isAuthenticated,
     });
+    capturePostHogPageView(path, {
+      view: route.view,
+      is_authenticated: isAuthenticated,
+      is_returning: isReturning,
+    });
+
     if (route.view === 'lesson' && route.courseSlug && route.lessonSlug) {
       trackAnalyticsEvent('lesson_start', {
         actor: user?.username ?? 'anonymous',
-        isAuthenticated: Boolean(user && !user.isDemo),
+        isAuthenticated,
         meta: { course_id: route.courseSlug, lesson_id: route.lessonSlug },
       });
+    } else if (route.view === 'learn-paths' || route.view === 'courses') {
+      captureProductEvent(
+        'learning_path_opened',
+        {
+          event_category: 'learning',
+          learning_path_id: 'catalog',
+          view: route.view,
+        },
+        { dedupKey: `learning_path_opened:${route.view}`, dedupWindowMs: 10_000 },
+      );
+    } else if (route.view === 'course-detail' && route.courseSlug) {
+      captureProductEvent(
+        'learning_path_opened',
+        {
+          event_category: 'learning',
+          learning_path_id: route.courseSlug,
+          view: route.view,
+        },
+        { dedupKey: `learning_path_opened:${route.courseSlug}`, dedupWindowMs: 10_000 },
+      );
+    } else if (route.view === 'room-detail' && route.roomSlug) {
+      const matchedRoom = getRoomBySlug(route.roomSlug);
+      captureProductEvent(
+        'room_started',
+        {
+          event_category: 'rooms',
+          room_id: matchedRoom?.id ?? route.roomSlug,
+          room_slug: route.roomSlug,
+          learning_path_id: matchedRoom?.pathId,
+        },
+        { oncePerSessionKey: route.roomSlug },
+      );
+    } else if (route.view === 'practice') {
+      captureProductEvent(
+        'practice_lab_started',
+        {
+          event_category: 'practice',
+          lab_id: 'terminal_sandbox',
+        },
+        { oncePerSessionKey: 'terminal_sandbox' },
+      );
+    } else if (route.view === 'academy') {
+      captureProductEvent(
+        'academy_opened',
+        { event_category: 'academy' },
+        { dedupKey: 'academy_opened', dedupWindowMs: 10_000 },
+      );
+    } else if (route.view === 'appsec-lab') {
+      captureProductEvent(
+        'appsec_lab_opened',
+        { event_category: 'appsec' },
+        { dedupKey: 'appsec_lab_opened', dedupWindowMs: 10_000 },
+      );
+    } else if (route.view === 'community') {
+      captureProductEvent(
+        'community_opened',
+        { event_category: 'community' },
+        { dedupKey: 'community_opened', dedupWindowMs: 10_000 },
+      );
+    } else if (route.view === 'dashboard') {
+      captureProductEvent(
+        'dashboard_opened',
+        { event_category: 'dashboard', is_authenticated: isAuthenticated },
+        { dedupKey: 'dashboard_opened', dedupWindowMs: 10_000 },
+      );
     }
-  }, [route, user]);
+  }, [route, user?.username, isAuthenticated]);
+
+  const handleAcceptAnalytics = useCallback(() => {
+    setAnalyticsConsent('granted');
+    setAnalyticsConsentState('granted');
+    setConsentBannerOpen(false);
+    if (user && !user.isDemo && user.id) {
+      identifyPostHogUser(user.id, {
+        focusTrack: user.focusTrack,
+        isReturning: getOrCreateVisitorContext().isReturning,
+      });
+    }
+    capturePostHogPageView(routeToPath(route), {
+      view: route.view,
+      is_authenticated: isAuthenticated,
+      is_returning: getOrCreateVisitorContext().isReturning,
+    });
+  }, [user, route, isAuthenticated]);
+
+  const handleDeclineAnalytics = useCallback(() => {
+    setAnalyticsConsent('denied');
+    setAnalyticsConsentState('denied');
+    setConsentBannerOpen(false);
+  }, []);
   const [activeSection, setActiveSection] = useState<string>(() =>
     activeNavFromRoute(parseRouteFromLocation()),
   );
@@ -337,6 +477,16 @@ export default function App() {
       if (result.ok) {
         growth.logEvent('registration', payload.username);
         growth.attributeReferralOnSignup(payload.username);
+        captureProductEvent(
+          'user_signed_up',
+          {
+            event_category: 'auth',
+            learning_path_id: payload.focusTrack,
+            is_cloud: isSupabaseMode,
+            requires_email_confirmation: Boolean(result.requiresEmailConfirmation),
+          },
+          { dedupKey: 'user_signed_up', dedupWindowMs: 5_000 },
+        );
         growth.pushToast({
           title: result.requiresEmailConfirmation
             ? 'Confirm Your Email'
@@ -386,6 +536,15 @@ export default function App() {
           isAuthenticated: Boolean(user && !user.isDemo),
           meta: { course_id: courseId },
         });
+        captureProductEvent(
+          'practice_lab_completed',
+          {
+            event_category: 'practice',
+            lab_id: courseId,
+            learning_path_id: courseId,
+          },
+          { oncePerSessionKey: courseId },
+        );
       }
       if (progress.completedLabs.length === 0) {
         growth.logEvent('first_lab', user?.username ?? 'guest', courseId);
@@ -633,7 +792,7 @@ export default function App() {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
-    [route.view, navigate],
+    [route.view, navigate, user?.username],
   );
 
   const handleOpenCoursePage = useCallback(
@@ -711,21 +870,62 @@ export default function App() {
             mode="page"
             onDismiss={() => navigate({ view: 'home' })}
             onExplorePaths={() => navigate({ view: 'learn-paths' })}
-            onCompleteToRoom={(roomSlug) => {
+            onCompleteToRoom={(roomSlug, selection) => {
               growth.logEvent('onboarding_completed', user?.username ?? 'guest', roomSlug);
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'room',
+                  room_id: roomSlug,
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               handleOpenRoom(roomSlug);
             }}
-            onCompleteToPaths={() => {
+            onCompleteToPaths={(selection) => {
               growth.logEvent('onboarding_completed', user?.username ?? 'guest', 'paths');
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'paths',
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               navigate({ view: 'learn-paths' });
             }}
-            onCompleteToDashboard={() => {
+            onCompleteToDashboard={(selection) => {
               growth.logEvent('onboarding_completed', user?.username ?? 'guest', 'dashboard');
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'dashboard',
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               navigate({ view: 'dashboard' });
             }}
             onOpenCtf={() => navigate({ view: 'ctf' })}
-            onEnterTrainingWorld={(zoneId) => {
+            onEnterTrainingWorld={(zoneId, selection) => {
               growth.logEvent('onboarding_completed', user?.username ?? 'guest', zoneId);
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'training_world',
+                  learning_path_id: zoneId,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               setInitialCommandZone(zoneId);
               navigate({ view: 'learn' });
             }}
@@ -1081,6 +1281,9 @@ export default function App() {
         onNavigate={handleNavAction}
         onSelectCourse={handleOpenCoursePage}
         onOpenLogin={() => setLoginOpen(true)}
+        onOpenAnalyticsPreferences={
+          isPostHogConfigured ? () => setConsentBannerOpen(true) : undefined
+        }
       />
 
       {selectedLabCourse && (
@@ -1212,15 +1415,49 @@ export default function App() {
               setShowFirstVisitWelcome(false);
               navigate({ view: 'learn-paths' });
             }}
-            onCompleteToRoom={(roomSlug) => {
+            onCompleteToRoom={(roomSlug, selection) => {
+              growth.logEvent('onboarding_completed', user?.username ?? 'guest', roomSlug);
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'room',
+                  room_id: roomSlug,
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               setShowFirstVisitWelcome(false);
               handleOpenRoom(roomSlug);
             }}
-            onCompleteToPaths={() => {
+            onCompleteToPaths={(selection) => {
+              growth.logEvent('onboarding_completed', user?.username ?? 'guest', 'paths');
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'paths',
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               setShowFirstVisitWelcome(false);
               navigate({ view: 'learn-paths' });
             }}
-            onCompleteToDashboard={() => {
+            onCompleteToDashboard={(selection) => {
+              growth.logEvent('onboarding_completed', user?.username ?? 'guest', 'dashboard');
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'dashboard',
+                  learning_path_id: selection.interest,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               setShowFirstVisitWelcome(false);
               navigate({ view: 'dashboard' });
             }}
@@ -1228,7 +1465,18 @@ export default function App() {
               setShowFirstVisitWelcome(false);
               navigate({ view: 'ctf' });
             }}
-            onEnterTrainingWorld={(zoneId) => {
+            onEnterTrainingWorld={(zoneId, selection) => {
+              growth.logEvent('onboarding_completed', user?.username ?? 'guest', zoneId);
+              captureProductEvent(
+                'onboarding_completed',
+                {
+                  event_category: 'onboarding',
+                  destination: 'training_world',
+                  learning_path_id: zoneId,
+                  experience_level: selection.level,
+                },
+                { oncePerSessionKey: 'onboarding' },
+              );
               setShowFirstVisitWelcome(false);
               setInitialCommandZone(zoneId);
               navigate({ view: 'learn' });
@@ -1259,6 +1507,15 @@ export default function App() {
       )}
 
       <AchievementToast toasts={growth.toastQueue} onDismiss={growth.dismissToast} />
+      {isPostHogConfigured && (
+        <AnalyticsConsentBanner
+          open={consentBannerOpen}
+          currentConsent={analyticsConsent}
+          onAccept={handleAcceptAnalytics}
+          onDecline={handleDeclineAnalytics}
+          onClose={() => setConsentBannerOpen(false)}
+        />
+      )}
     </div>
   );
 }

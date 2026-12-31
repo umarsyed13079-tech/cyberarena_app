@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { ResetProgressModal } from './ResetProgressModal';
 import { trackAnalyticsEvent } from '../utils/analytics';
+import { captureProductEvent } from '../utils/posthog';
 import {
   CTF_ARENA_BADGES,
   CTF_ARENA_CATEGORIES,
@@ -223,6 +224,16 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
         isAuthenticated: Boolean(user && !user.isDemo),
         meta: { challenge_id: challenge.id, category: challenge.category, xp: challenge.xp },
       });
+      captureProductEvent(
+        'ctf_completed',
+        {
+          event_category: 'ctf',
+          challenge_id: challenge.id,
+          category: challenge.category,
+          difficulty: challenge.difficulty,
+        },
+        { oncePerSessionKey: challenge.id },
+      );
     }
 
     setArenaState((prev) => {
@@ -577,7 +588,19 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                   return (
                     <article
                       key={challenge.id}
-                      onClick={() => setActiveChallengeId(challenge.id)}
+                      onClick={() => {
+                        setActiveChallengeId(challenge.id);
+                        captureProductEvent(
+                          'ctf_started',
+                          {
+                            event_category: 'ctf',
+                            challenge_id: challenge.id,
+                            category: challenge.category,
+                            difficulty: challenge.difficulty,
+                          },
+                          { oncePerSessionKey: challenge.id },
+                        );
+                      }}
                       className={`arena-card-interactive group flex flex-col rounded-2xl border p-6 cursor-pointer transition-colors ${
                         isSolved
                           ? 'border-emerald-400/50 bg-[#0d1f26]'
@@ -640,6 +663,16 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                           onClick={(event) => {
                             event.stopPropagation();
                             setActiveChallengeId(challenge.id);
+                            captureProductEvent(
+                              'ctf_started',
+                              {
+                                event_category: 'ctf',
+                                challenge_id: challenge.id,
+                                category: challenge.category,
+                                difficulty: challenge.difficulty,
+                              },
+                              { oncePerSessionKey: challenge.id },
+                            );
                           }}
                           className={`inline-flex items-center gap-1 font-semibold transition-colors cursor-pointer ${
                             isSolved

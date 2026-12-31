@@ -8,6 +8,7 @@ import {
   removeVerifiedProgress,
 } from '../utils/cloudProgress';
 import { trackAnalyticsEvent } from '../utils/analytics';
+import { captureProductEvent } from '../utils/posthog';
 
 export interface RoomsStorageState {
   completedTaskIds: Record<string, string[]>;
@@ -267,6 +268,15 @@ export function useRoomsState(user: UserProfile | null) {
           isAuthenticated: Boolean(user && !user.isDemo),
           meta: { room_id: roomId, path: room.pathId },
         });
+        captureProductEvent(
+          'room_completed',
+          {
+            event_category: 'rooms',
+            room_id: roomId,
+            learning_path_id: room.pathId,
+          },
+          { oncePerSessionKey: roomId },
+        );
       }
 
       if (user && !user.isDemo && isSupabaseConfigured) {
@@ -376,6 +386,15 @@ export function useRoomsState(user: UserProfile | null) {
           isAuthenticated: Boolean(user && !user.isDemo),
           meta: { room_id: roomId, path: room.pathId },
         });
+        captureProductEvent(
+          'room_completed',
+          {
+            event_category: 'rooms',
+            room_id: roomId,
+            learning_path_id: room.pathId,
+          },
+          { oncePerSessionKey: roomId },
+        );
       }
 
       if (roomCompletedNow && user && !user.isDemo && isSupabaseConfigured) {

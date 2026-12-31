@@ -50,6 +50,11 @@ import {
   syncProfileStats,
 } from '../utils/cloudProgress';
 import { trackAnalyticsEvent } from '../utils/analytics';
+import {
+  captureProductEvent,
+  identifyPostHogUser,
+  resetPostHogUser,
+} from '../utils/posthog';
 
 const PROGRESS_STORAGE_KEY = 'cyberarena_progress_v1';
 const USER_STORAGE_KEY = 'cyberarena_user_v1';
@@ -1115,10 +1120,17 @@ export function useCyberArenaState() {
           };
         }
         await hydrateCloudSession(data.session);
+        if (data.session?.user?.id) {
+          identifyPostHogUser(data.session.user.id);
+        }
         trackAnalyticsEvent('login', {
           actor: 'learner',
           isAuthenticated: true,
           meta: { method: 'supabase_password' },
+        });
+        captureProductEvent('user_logged_in', {
+          event_category: 'auth',
+          method: 'supabase_password',
         });
         return { ok: true };
       } catch (err) {
@@ -1431,6 +1443,7 @@ export function useCyberArenaState() {
     setIsPasswordRecovery(false);
     setAuthErrorBanner(null);
     setCloudSyncStatus('idle');
+    resetPostHogUser();
     setUser(null);
     setProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
   }, [user]);

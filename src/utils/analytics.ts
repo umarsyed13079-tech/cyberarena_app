@@ -278,15 +278,19 @@ export function trackAnalyticsEvent(
   appendLocalAnalyticsEvent(localEntry);
 
   if (isSupabaseConfigured && supabase) {
-    void supabase
-      .rpc('track_growth_event', {
+    void Promise.resolve(
+      supabase.rpc('track_growth_event', {
         p_event_type: eventType,
         p_meta: safeMeta,
-      })
+      }),
+    )
       .then(({ error }) => {
         if (error && import.meta.env.DEV) {
           console.warn('[CyberArena Analytics] Could not record event:', error.message);
         }
+      })
+      .catch(() => {
+        // Non-blocking analytics call; never interrupt learner flows or spam production consoles.
       });
   }
 }
