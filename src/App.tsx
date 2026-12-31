@@ -729,6 +729,13 @@ export default function App() {
               setInitialCommandZone(zoneId);
               navigate({ view: 'learn' });
             }}
+            onOpenRooms={() => {
+              setRoomsPathFilter('all');
+              navigate({ view: 'rooms' });
+            }}
+            onOpenPractice={() => navigate({ view: 'practice' })}
+            onOpenAcademy={() => navigate({ view: 'academy' })}
+            onOpenAppSecLab={() => navigate({ view: 'appsec-lab' })}
           />
         ) : route.view === 'login' ? (
           <LoginPage
@@ -1225,6 +1232,27 @@ export default function App() {
               setShowFirstVisitWelcome(false);
               setInitialCommandZone(zoneId);
               navigate({ view: 'learn' });
+            }}
+            onOpenRooms={() => {
+              markWelcomeSeen();
+              setShowFirstVisitWelcome(false);
+              setRoomsPathFilter('all');
+              navigate({ view: 'rooms' });
+            }}
+            onOpenPractice={() => {
+              markWelcomeSeen();
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'practice' });
+            }}
+            onOpenAcademy={() => {
+              markWelcomeSeen();
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'academy' });
+            }}
+            onOpenAppSecLab={() => {
+              markWelcomeSeen();
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'appsec-lab' });
             }}
           />
         </Suspense>

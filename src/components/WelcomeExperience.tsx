@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
   Code2,
-  Compass,
   Flag,
   Globe,
   Layers,
@@ -19,7 +18,6 @@ import {
 import { BrandMark } from './BrandMark';
 import { DeferredCyberWorld } from './DeferredCyberWorld';
 import { CyberCard3D } from './CyberCard3D';
-import { WelcomeShowcaseSections } from './WelcomeShowcaseSections';
 import {
   LEARNING_PATHS,
   getRoomsForPath,
@@ -45,12 +43,18 @@ export {
   type OnboardingSelection,
 };
 
+const HERO_ENTRANCE_IMAGE = '/src/assets/images/academy_entrance_hero_1798697029593.webp';
+
+const WelcomeShowcaseSections = lazy(() =>
+  import('./WelcomeShowcaseSections').then((m) => ({ default: m.WelcomeShowcaseSections })),
+);
+
 const LEVEL_OPTIONS: Array<{
   id: ExperienceLevel;
   title: string;
   subtitle: string;
   guidance: string;
-  rank: string;
+  tier: string;
   Icon: typeof Shield;
   glow: string;
 }> = [
@@ -58,28 +62,28 @@ const LEVEL_OPTIONS: Array<{
     id: 'Beginner',
     title: 'Beginner',
     subtitle: 'New to cybersecurity',
-    guidance: 'Start step by step with core concepts, guided rooms, and zero assumptions.',
-    rank: 'Tier 01',
+    guidance: 'Build core concepts step by step with guided rooms and structured briefings.',
+    tier: 'Tier 01',
     Icon: Shield,
-    glow: 'rgba(34, 211, 238, 0.28)',
+    glow: 'rgba(34, 211, 238, 0.24)',
   },
   {
     id: 'Intermediate',
     title: 'Intermediate',
     subtitle: 'Know the basics',
-    guidance: 'Sharpen your hands-on instincts with simulated labs and practical missions.',
-    rank: 'Tier 02',
+    guidance: 'Strengthen hands-on judgment through simulated labs and operational missions.',
+    tier: 'Tier 02',
     Icon: Layers,
-    glow: 'rgba(56, 189, 248, 0.28)',
+    glow: 'rgba(56, 189, 248, 0.24)',
   },
   {
     id: 'Advanced',
     title: 'Advanced',
     subtitle: 'Ready for challenges',
-    guidance: 'Jump straight into defensive labs, terminal challenges, and CTF flags.',
-    rank: 'Tier 03',
+    guidance: 'Move directly into defensive labs, shell investigations, and CTF scenarios.',
+    tier: 'Tier 03',
     Icon: ShieldCheck,
-    glow: 'rgba(129, 140, 248, 0.3)',
+    glow: 'rgba(129, 140, 248, 0.26)',
   },
 ];
 
@@ -93,30 +97,30 @@ const INTEREST_OPTIONS: Array<{
   {
     id: 'networking',
     label: 'Networking',
-    description: 'IP addresses, DNS discovery, TCP/UDP & ports',
+    description: 'Protocols, DNS discovery, TCP/UDP & infrastructure',
     icon: Network,
-    glow: 'rgba(34, 211, 238, 0.28)',
+    glow: 'rgba(34, 211, 238, 0.24)',
   },
   {
     id: 'linux',
     label: 'Linux',
-    description: 'Terminal commands, files, logs & permissions',
+    description: 'Shell commands, permissions, services & system admin',
     icon: TerminalSquare,
-    glow: 'rgba(56, 189, 248, 0.28)',
+    glow: 'rgba(56, 189, 248, 0.24)',
   },
   {
     id: 'python',
     label: 'Python',
-    description: 'Security automation & safe log parsing scripts',
+    description: 'Security scripting, parsing & automation tooling',
     icon: Code2,
-    glow: 'rgba(129, 140, 248, 0.3)',
+    glow: 'rgba(129, 140, 248, 0.26)',
   },
   {
     id: 'web-security',
     label: 'Web Security',
-    description: 'HTTP/HTTPS, headers, cookies & web defenses',
+    description: 'HTTP defense, auth hardening & app security',
     icon: Globe,
-    glow: 'rgba(167, 139, 250, 0.28)',
+    glow: 'rgba(167, 139, 250, 0.24)',
   },
 ];
 
@@ -129,6 +133,10 @@ interface WelcomeExperienceProps {
   onCompleteToDashboard: (selection: OnboardingSelection) => void;
   onOpenCtf: (selection: OnboardingSelection) => void;
   onEnterTrainingWorld?: (zoneId: RoomPathId, selection: OnboardingSelection) => void;
+  onOpenRooms?: () => void;
+  onOpenPractice?: () => void;
+  onOpenAcademy?: () => void;
+  onOpenAppSecLab?: () => void;
 }
 
 export function WelcomeExperience({
@@ -140,24 +148,34 @@ export function WelcomeExperience({
   onCompleteToDashboard,
   onOpenCtf,
   onEnterTrainingWorld,
+  onOpenRooms,
+  onOpenPractice,
+  onOpenAcademy,
+  onOpenAppSecLab,
 }: WelcomeExperienceProps) {
   const [stage, setStage] = useState<'hero' | 'level' | 'interest' | 'ready'>('hero');
   const [selectedLevel, setSelectedLevel] = useState<ExperienceLevel>('Beginner');
   const [selectedInterests, setSelectedInterests] = useState<RoomPathId[]>(['networking']);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroBackdropRef = useRef<HTMLImageElement | null>(null);
   const scrollProgressRef = useRef<number>(0);
 
-  // Track subtle scroll depth for the 3D globe without causing React re-renders
+  // Restrained GPU-only parallax on the architectural backdrop & deferred 3D overlay
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const updateScroll = () => {
       const heroHeight = heroSectionRef.current?.offsetHeight || window.innerHeight || 720;
       const scrollTop =
-        mode === 'overlay'
-          ? (overlayRef.current?.scrollTop ?? 0)
-          : window.scrollY;
-      scrollProgressRef.current = Math.min(Math.max(scrollTop / heroHeight, 0), 1.4);
+        mode === 'overlay' ? (overlayRef.current?.scrollTop ?? 0) : window.scrollY;
+      const progress = Math.min(Math.max(scrollTop / heroHeight, 0), 1.4);
+      scrollProgressRef.current = progress;
+      if (!prefersReduced && heroBackdropRef.current) {
+        const shiftY = (Math.min(scrollTop, heroHeight) * 0.14).toFixed(1);
+        heroBackdropRef.current.style.transform = `translate3d(0, ${shiftY}px, 0) scale(1.04)`;
+      }
     };
 
     const target = mode === 'overlay' ? overlayRef.current : window;
@@ -179,7 +197,7 @@ export function WelcomeExperience({
   const toggleInterest = (id: RoomPathId) => {
     setSelectedInterests((prev) => {
       if (prev.includes(id)) {
-        if (prev.length === 1) return prev; // Keep at least one selected
+        if (prev.length === 1) return prev;
         return prev.filter((item) => item !== id);
       }
       return [...prev, id];
@@ -193,13 +211,24 @@ export function WelcomeExperience({
     completedAt: new Date().toISOString(),
   });
 
-  const handleStartOnboarding = () => {
-    setStage('level');
+  const scrollToTop = () => {
     if (mode === 'overlay' && overlayRef.current) {
       overlayRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleStartOnboarding = () => {
+    setStage('level');
+    scrollToTop();
   };
 
   const handleEnterCyberArena = () => {
@@ -244,7 +273,7 @@ export function WelcomeExperience({
     }
   };
 
-  const handleExploreClick = () => {
+  const handleExplorePathsClick = () => {
     markWelcomeSeen();
     onExplorePaths();
   };
@@ -254,20 +283,13 @@ export function WelcomeExperience({
     onDismiss();
   };
 
-  const handleScrollToExplore = () => {
-    const target = document.getElementById('explore-cyber-world');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const onboardingProgress =
     stage === 'level' ? 33 : stage === 'interest' ? 68 : stage === 'ready' ? 100 : 0;
 
   const containerClass =
     mode === 'overlay'
-      ? 'fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-[#080e1b]'
-      : 'relative min-h-screen overflow-x-hidden bg-[#080e1b]';
+      ? 'fixed inset-0 z-50 overflow-y-auto overflow-x-clip bg-[#050a14]'
+      : 'relative min-h-screen overflow-x-clip bg-[#050a14]';
 
   const interestLabels = selectedInterests
     .map((id) => INTEREST_OPTIONS.find((opt) => opt.id === id)?.label ?? id)
@@ -279,173 +301,258 @@ export function WelcomeExperience({
       className={containerClass}
       role={mode === 'overlay' ? 'dialog' : undefined}
       aria-modal={mode === 'overlay' ? true : undefined}
-      aria-label="Welcome to CyberArena"
+      aria-label="CyberArena Cybersecurity Training Academy Entrance"
     >
-      {/* HERO & 3D CYBER WORLD ENTRANCE */}
+      {/* CINEMATIC FULL-SCREEN ACADEMY ENTRANCE HERO */}
       <section
         ref={heroSectionRef}
-        className="relative flex min-h-[calc(100vh-4rem)] lg:min-h-[96vh] flex-col overflow-hidden bg-[#080e1b]"
+        className="relative flex min-h-screen lg:min-h-[100svh] flex-col overflow-hidden bg-[#050a14]"
       >
-        {/* Atmospheric gradient depth behind the 3D scene */}
+        {/* Realistic SOC architectural backdrop (paints immediately for LCP) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_72%_48%,rgba(34,211,238,0.14),rgba(37,99,235,0.08)_42%,rgba(8,14,27,0)_76%)]"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[#050a14]"
+        >
+          {!heroImgFailed ? (
+            <img
+              ref={heroBackdropRef}
+              src={HERO_ENTRANCE_IMAGE}
+              alt=""
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="sync"
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+              className="h-full w-full scale-[1.04] object-cover object-center opacity-55 will-change-transform"
+            />
+          ) : (
+            <div className="h-full w-full bg-[radial-gradient(ellipse_75%_65%_at_72%_45%,rgba(34,211,238,0.16),rgba(30,64,175,0.1)_44%,#050a14_82%)]" />
+          )}
+
+          {/* Subtle ambient atmospheric light */}
+          <div className="academy-ambient-light absolute -top-32 right-[8%] h-[32rem] w-[32rem] rounded-full bg-cyan-500/12 blur-3xl" />
+          <div className="absolute bottom-0 left-[5%] h-80 w-80 rounded-full bg-indigo-600/12 blur-3xl" />
+
+          {/* Subtle architectural network arcs overlay (desktop) */}
+          <svg
+            viewBox="0 0 1440 768"
+            className="hidden md:block absolute inset-0 h-full w-full opacity-45"
+            fill="none"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <path
+              d="M 780 620 Q 1020 260 1380 310"
+              stroke="rgba(125,211,252,0.16)"
+              strokeWidth="1"
+            />
+            <path
+              d="M 780 620 Q 1020 260 1380 310"
+              stroke="rgba(34,211,238,0.7)"
+              strokeWidth="1.2"
+              className="academy-network-arc"
+            />
+            <path
+              d="M 640 160 Q 980 410 1340 190"
+              stroke="rgba(129,140,248,0.14)"
+              strokeWidth="1"
+            />
+            <path
+              d="M 640 160 Q 980 410 1340 190"
+              stroke="rgba(165,243,252,0.55)"
+              strokeWidth="1.1"
+              className="academy-network-arc"
+              style={{ animationDelay: '-4.5s' }}
+            />
+          </svg>
+        </div>
+
+        {/* Interactive 3D moving cyber globe (unchanged behavior & visibility across viewports) */}
+        <DeferredCyberWorld scrollProgressRef={scrollProgressRef} className="opacity-95" />
+
+        {/* Measured architectural contrast scrims for crisp WCAG AA+ legibility without dimming the globe */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#050a14]/95 via-[#050a14]/68 to-transparent lg:w-[64%]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-indigo-700/14 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050a14]/88 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050a14] via-[#050a14]/72 to-transparent"
         />
 
-        {/* Interactive Three.js 3D Cyber World (deferred until idle) */}
-        <DeferredCyberWorld scrollProgressRef={scrollProgressRef} />
-
-        {/* Directional readability scrim on left (pure gradient, zero backdrop-blur over WebGL) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080e1b]/95 via-[#080e1b]/68 to-transparent lg:w-[64%]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080e1b] via-[#080e1b]/65 to-transparent"
-        />
-
-        {/* Top navigation header inside welcome entrance */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 py-5 sm:py-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22d3ee]/45 bg-[#0e192c]/95 shadow-[0_0_24px_-6px_rgba(34,211,238,0.7)]">
-              <BrandMark className="h-6 w-6" />
+        {/* Clean 3-Zone Top Bar */}
+        <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 py-5 sm:py-6">
+          <button
+            type="button"
+            onClick={() => {
+              if (stage !== 'hero') setStage('hero');
+              else scrollToTop();
+            }}
+            className="flex items-center gap-2.5 text-lg font-bold tracking-[0.04em] text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            <BrandMark className="h-6 w-6 shrink-0" />
+            <span>
+              CYBER<span className="text-cyan-300">ARENA</span>
             </span>
-            <div className="leading-tight">
-              <span
-                className="block text-base sm:text-lg font-bold tracking-tight text-white"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                CyberArena
-              </span>
-              <span className="block text-[11px] font-medium text-[#22d3ee]">
-                Learn. Practice. Defend.
-              </span>
-            </div>
-          </div>
+          </button>
 
-          <div className="flex items-center gap-2.5">
+          <nav
+            aria-label="Academy sections"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setStage('hero');
+                window.requestAnimationFrame(() => scrollToSection('academy-intro'));
+              }}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Academy
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStage('hero');
+                window.requestAnimationFrame(() => scrollToSection('training-divisions'));
+              }}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Divisions
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStage('hero');
+                window.requestAnimationFrame(() => scrollToSection('training-environment'));
+              }}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Environment
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
             {stage !== 'hero' && (
               <button
                 type="button"
                 onClick={() => setStage('hero')}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1f3457] bg-[#0d1628]/92 px-3.5 text-xs font-medium text-slate-200 hover:border-[#22d3ee]/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-3.5 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>3D Overview</span>
+                <span>Entrance</span>
               </button>
             )}
             <button
               type="button"
               onClick={handleSkip}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1f3457] bg-[#0d1628]/92 px-3.5 text-xs font-medium text-slate-300 hover:border-[#22d3ee]/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-4 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <span>{mode === 'overlay' ? 'Skip for now' : 'Back to Home'}</span>
+              <span>{mode === 'overlay' ? 'Skip to Site' : 'Back to Home'}</span>
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* STAGE: HERO ENTRANCE */}
+        {/* STAGE: CINEMATIC HERO */}
         {stage === 'hero' && (
-          <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 sm:px-8 pt-6 pb-16 sm:pb-20">
-            <div className="max-w-2xl space-y-6">
-              <p className="cyber-shimmer-text inline-block text-sm sm:text-base font-semibold tracking-wide">
-                Learn. Practice. Defend.
+          <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-12">
+            <div className="my-auto max-w-3xl cyber-hero-in">
+              <p
+                className="text-xs sm:text-[13px] font-semibold tracking-[0.24em] text-cyan-300"
+                style={{ fontFamily: 'var(--font-mono)' }}
+              >
+                CYBERSECURITY TRAINING ACADEMY
               </p>
 
               <h1
-                className="text-balance text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight text-white leading-[1.04] drop-shadow-[0_4px_28px_rgba(34,211,238,0.22)]"
+                className="mt-5 text-balance text-4xl sm:text-5xl lg:text-[4.15rem] font-bold tracking-[-0.02em] text-white leading-[1.03]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                ENTER THE WORLD OF CYBERSECURITY
+                ENTER THE WORLD OF CYBERSECURITY.
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-slate-200 max-w-xl">
-                Your journey from curious beginner to skilled cyber defender starts here.
+              <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
+                Learn cybersecurity through practical challenges, interactive labs, and real-world
+                security concepts. Build the skills to understand, defend, and secure the digital
+                world.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-3">
+              <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3.5">
                 <button
                   type="button"
                   onClick={handleStartOnboarding}
-                  className="cyber-glow-btn-primary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#22d3ee] via-cyan-300 to-sky-400 px-8 text-sm font-bold tracking-wide text-[#080e1b] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080e1b]"
+                  className="cyber-glow-btn-primary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-8 text-sm font-bold tracking-[0.06em] text-[#050a14] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a14]"
                 >
-                  <span>START YOUR JOURNEY</span>
-                  <ArrowRight className="h-4.5 w-4.5" />
+                  <span>ENTER CYBERARENA</span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleOpenArenaDirect}
-                  className="cyber-glow-btn-secondary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-xl border border-[#22d3ee]/45 px-7 text-sm font-semibold tracking-wide text-white whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]"
+                  onClick={() => scrollToSection('academy-intro')}
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/[0.18] bg-[#091220]/75 px-7 text-sm font-semibold tracking-[0.06em] text-white hover:border-cyan-400/60 hover:bg-[#0d192d]/90 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
-                  <Flag className="h-4 w-4 text-[#22d3ee]" />
-                  <span>EXPLORE THE ARENA</span>
-                </button>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs sm:text-sm text-slate-300">
-                <span>Interactive training rooms</span>
-                <span aria-hidden="true" className="text-slate-600">·</span>
-                <span>Safe browser sandboxes</span>
-                <span aria-hidden="true" className="text-slate-600">·</span>
-                <button
-                  type="button"
-                  onClick={handleExploreClick}
-                  className="inline-flex items-center gap-1 font-medium text-[#22d3ee] hover:text-cyan-200 transition-colors cursor-pointer"
-                >
-                  <Compass className="h-3.5 w-3.5" />
-                  <span>Browse all learning paths</span>
+                  <span>EXPLORE TRAINING</span>
                 </button>
               </div>
             </div>
 
-            {/* Subtle scroll cue */}
-            <div className="mt-14 sm:mt-16 lg:mt-20">
+            {/* Quiet bottom horizon bar */}
+            <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.1] pt-6 text-xs text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span>Four training divisions</span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span>Browser-isolated labs</span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span>CTF arena &amp; progress tracking</span>
+              </div>
+
               <button
                 type="button"
-                onClick={handleScrollToExplore}
-                className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-[#22d3ee] transition-colors cursor-pointer"
+                onClick={() => scrollToSection('academy-intro')}
+                className="inline-flex items-center gap-2 self-start sm:self-auto text-xs font-medium text-cyan-300 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
-                <span>Scroll to explore the world</span>
-                <ChevronDown className="h-4 w-4 animate-bounce" />
+                <span>Scroll to explore the academy</span>
+                <ChevronDown className="h-4 w-4 cyber-cue-bounce" />
               </button>
             </div>
           </div>
         )}
 
-        {/* STAGE: INTERACTIVE ONBOARDING (Solid/Translucent Surface — zero backdrop-blur over WebGL) */}
+        {/* STAGE: PERSONALIZED ONBOARDING (Preserved 3-step flow) */}
         {stage !== 'hero' && (
           <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 sm:px-8 py-8 sm:py-12">
-            <div className="rounded-3xl border border-[#22d3ee]/30 bg-[#081020]/94 p-6 sm:p-10 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.88),0_0_48px_-18px_rgba(34,211,238,0.35)]">
-              {/* Animated Onboarding Step Progress */}
+            <div className="rounded-2xl border border-white/[0.14] bg-[#070f1d]/96 p-6 sm:p-10 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)]">
               <div className="mb-8">
                 <div className="flex items-center justify-between text-xs font-medium text-slate-300 mb-2.5">
-                  <span className="text-[#22d3ee]">
+                  <span className="text-cyan-300">
                     {stage === 'level'
                       ? 'Step 1 of 3 — Experience Level'
                       : stage === 'interest'
-                        ? 'Step 2 of 3 — Focus Interests'
+                        ? 'Step 2 of 3 — Training Divisions'
                         : 'Step 3 of 3 — Ready to Launch'}
                   </span>
-                  <span className="font-mono tabular-nums text-slate-400">
+                  <span
+                    className="tabular-nums text-slate-400"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
                     {onboardingProgress}%
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#0f1c33] border border-[#1d3152]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0c172a]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#22d3ee] via-sky-400 to-indigo-400 transition-all duration-500 ease-out"
-                    style={{ width: `${onboardingProgress}%` }}
+                    className="h-full origin-left rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 transition-transform duration-500 ease-out"
+                    style={{ transform: `scaleX(${onboardingProgress / 100})` }}
                   />
                 </div>
               </div>
 
-              {/* STEP 1: EXPERIENCE LEVEL */}
               {stage === 'level' && (
                 <div className="cyber-stage-in">
                   <div className="text-center max-w-xl mx-auto">
@@ -453,10 +560,10 @@ export function WelcomeExperience({
                       className="text-balance text-2xl sm:text-4xl font-bold text-white"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      Choose your experience level
+                      Select your experience level
                     </h2>
                     <p className="mt-2.5 text-sm sm:text-base text-slate-300">
-                      We will tailor your starting room and pacing so every mission feels exciting.
+                      CyberArena tailors your opening room and pacing to match your foundation.
                     </p>
                   </div>
 
@@ -470,34 +577,37 @@ export function WelcomeExperience({
                           asButton
                           ariaPressed={isSelected}
                           glowColor={option.glow}
-                          maxTilt={9}
+                          maxTilt={5}
                           onClick={() => setSelectedLevel(option.id)}
-                          className={`flex flex-col rounded-2xl border p-6 ${
+                          className={`flex flex-col rounded-xl border p-6 ${
                             isSelected
-                              ? 'border-[#22d3ee] bg-gradient-to-b from-[#132642] to-[#0d192e] shadow-[0_0_32px_-10px_rgba(34,211,238,0.68)]'
-                              : 'border-[#1f3457] bg-[#0d1729] hover:border-[#22d3ee]/55'
+                              ? 'border-cyan-400 bg-[#0d1c33]'
+                              : 'border-white/[0.1] bg-[#0a1322] hover:border-cyan-400/50'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span
-                              className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+                              className={`flex h-10 w-10 items-center justify-center rounded-lg border ${
                                 isSelected
-                                  ? 'border-[#22d3ee]/60 bg-[#22d3ee]/15 text-[#22d3ee]'
-                                  : 'border-[#203659] bg-[#080e1b] text-slate-300'
+                                  ? 'border-cyan-400/60 bg-cyan-400/12 text-cyan-300'
+                                  : 'border-white/[0.1] bg-[#050a14] text-slate-300'
                               }`}
                             >
                               <Icon className="h-5 w-5" />
                             </span>
                             {isSelected ? (
-                              <CheckCircle2 className="h-5 w-5 text-[#22d3ee]" />
+                              <CheckCircle2 className="h-5 w-5 text-cyan-300" />
                             ) : (
-                              <span className="font-mono text-[11px] text-slate-500">
-                                {option.rank}
+                              <span
+                                className="text-[11px] text-slate-500"
+                                style={{ fontFamily: 'var(--font-mono)' }}
+                              >
+                                {option.tier}
                               </span>
                             )}
                           </div>
                           <h3 className="mt-5 text-lg font-bold text-white">{option.title}</h3>
-                          <p className="mt-0.5 text-xs font-medium text-[#22d3ee]">
+                          <p className="mt-0.5 text-xs font-medium text-cyan-300">
                             {option.subtitle}
                           </p>
                           <p className="mt-3 text-xs leading-relaxed text-slate-300">
@@ -512,7 +622,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('hero')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#26426d] bg-[#0d1628] px-5 text-sm font-medium text-slate-200 hover:border-[#22d3ee]/60 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#0a1322] px-5 text-sm font-medium text-slate-200 hover:border-cyan-400/55 cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>Back</span>
@@ -521,7 +631,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('interest')}
-                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#22d3ee] to-sky-400 px-7 text-sm font-bold text-[#080e1b] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-7 text-sm font-bold text-[#050a14] cursor-pointer"
                     >
                       <span>Continue</span>
                       <ArrowRight className="h-4 w-4" />
@@ -530,7 +640,6 @@ export function WelcomeExperience({
                 </div>
               )}
 
-              {/* STEP 2: INTERESTS SELECTION (multi-select) */}
               {stage === 'interest' && (
                 <div className="cyber-stage-in">
                   <div className="text-center max-w-xl mx-auto">
@@ -538,11 +647,11 @@ export function WelcomeExperience({
                       className="text-balance text-2xl sm:text-4xl font-bold text-white"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      Pick your cyber interests
+                      Choose your training divisions
                     </h2>
                     <p className="mt-2.5 text-sm sm:text-base text-slate-300">
-                      Select one or more tracks to personalize your CyberArena path. Your first
-                      selection sets your starter room.
+                      Select one or more divisions. Your first choice sets your recommended starter
+                      room.
                     </p>
                   </div>
 
@@ -559,36 +668,35 @@ export function WelcomeExperience({
                           asButton
                           ariaPressed={isSelected}
                           glowColor={item.glow}
-                          maxTilt={8}
+                          maxTilt={5}
                           onClick={() => toggleInterest(item.id)}
-                          className={`flex items-start gap-4 rounded-2xl border p-5 ${
+                          className={`flex items-start gap-4 rounded-xl border p-5 ${
                             isSelected
-                              ? 'border-[#22d3ee] bg-gradient-to-br from-[#132642] to-[#0d192e] shadow-[0_0_28px_-10px_rgba(34,211,238,0.65)]'
-                              : 'border-[#1f3457] bg-[#0d1729] hover:border-[#22d3ee]/55'
+                              ? 'border-cyan-400 bg-[#0d1c33]'
+                              : 'border-white/[0.1] bg-[#0a1322] hover:border-cyan-400/50'
                           }`}
                         >
                           <span
-                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
+                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${
                               isSelected
-                                ? 'border-[#22d3ee]/60 bg-[#22d3ee]/15 text-[#22d3ee]'
-                                : 'border-[#203659] bg-[#080e1b] text-slate-300'
+                                ? 'border-cyan-400/60 bg-cyan-400/12 text-cyan-300'
+                                : 'border-white/[0.1] bg-[#050a14] text-slate-300'
                             }`}
                           >
-                            <Icon className="h-5.5 w-5.5" />
+                            <Icon className="h-5 w-5" />
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-base font-bold text-white">{item.label}</span>
                               {isSelected && (
-                                <CheckCircle2 className="h-5 w-5 text-[#22d3ee] shrink-0" />
+                                <CheckCircle2 className="h-5 w-5 text-cyan-300 shrink-0" />
                               )}
                             </div>
                             <p className="mt-1 text-xs leading-relaxed text-slate-300">
                               {item.description}
                             </p>
-                            <p className="mt-2.5 text-[11px] font-medium text-[#22d3ee] tabular-nums">
-                              {count} interactive rooms
-                              {isPrimary ? ' · Primary start' : ''}
+                            <p className="mt-2.5 text-[11px] font-medium text-cyan-300 tabular-nums">
+                              {count} interactive rooms{isPrimary ? ' · Primary start' : ''}
                             </p>
                           </div>
                         </CyberCard3D>
@@ -600,7 +708,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('level')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#26426d] bg-[#0d1628] px-5 text-sm font-medium text-slate-200 hover:border-[#22d3ee]/60 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#0a1322] px-5 text-sm font-medium text-slate-200 hover:border-cyan-400/55 cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>Back</span>
@@ -609,7 +717,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('ready')}
-                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#22d3ee] to-sky-400 px-7 text-sm font-bold text-[#080e1b] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-7 text-sm font-bold text-[#050a14] cursor-pointer"
                     >
                       <span>Finish Setup</span>
                       <ArrowRight className="h-4 w-4" />
@@ -618,14 +726,13 @@ export function WelcomeExperience({
                 </div>
               )}
 
-              {/* STEP 3: PERSONALIZED WELCOME */}
               {stage === 'ready' && (
                 <div className="cyber-stage-in text-center max-w-2xl mx-auto">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/50 bg-emerald-400/12 text-emerald-300 shadow-[0_0_32px_-8px_rgba(52,211,153,0.6)]">
-                    <CheckCircle2 className="h-8 w-8" />
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-emerald-400/45 bg-emerald-400/10 text-emerald-300">
+                    <CheckCircle2 className="h-7 w-7" />
                   </div>
 
-                  <p className="mt-5 text-xs font-semibold tracking-wide text-[#22d3ee]">
+                  <p className="mt-5 text-xs font-medium text-cyan-300">
                     {selectedLevel} · {interestLabels}
                   </p>
 
@@ -633,32 +740,32 @@ export function WelcomeExperience({
                     className="mt-2 text-balance text-3xl sm:text-4xl font-bold text-white"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    Welcome to Your Cyber World
+                    Your training track is ready
                   </h2>
 
                   <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
-                    Your preferences are saved locally. Begin your journey with{' '}
+                    Your preferences are saved locally. Begin with{' '}
                     <strong className="text-white">{recommendedPath.title}</strong>
                     {starterRoom ? (
                       <>
                         {' '}
-                        inside <strong className="text-[#22d3ee]">{starterRoom.title}</strong>.
+                        inside <strong className="text-cyan-300">{starterRoom.title}</strong>.
                       </>
                     ) : (
                       '.'
                     )}
                   </p>
 
-                  <dl className="mt-7 grid grid-cols-3 gap-3 rounded-2xl border border-[#1d3152] bg-[#0a1324] p-4 sm:p-5 text-xs sm:text-sm tabular-nums">
+                  <dl className="mt-7 grid grid-cols-3 gap-3 rounded-xl border border-white/[0.1] bg-[#050a14] p-4 sm:p-5 text-xs sm:text-sm tabular-nums">
                     <div>
-                      <dt className="text-slate-400 text-xs">Primary Path</dt>
+                      <dt className="text-slate-400 text-xs">Primary Division</dt>
                       <dd className="mt-1 font-semibold text-white">
                         {recommendedPath.shortTitle}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-slate-400 text-xs">Rooms</dt>
-                      <dd className="mt-1 font-semibold text-[#22d3ee]">
+                      <dd className="mt-1 font-semibold text-cyan-300">
                         {recommendedRooms.length} rooms
                       </dd>
                     </div>
@@ -674,7 +781,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleEnterCyberArena}
-                      className="cyber-glow-btn-primary inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22d3ee] via-cyan-300 to-sky-400 px-8 text-sm font-bold tracking-wide text-[#080e1b] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-8 text-sm font-bold tracking-wide text-[#050a14] cursor-pointer"
                     >
                       <span>ENTER CYBERARENA</span>
                       <ArrowRight className="h-4 w-4" />
@@ -683,18 +790,18 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleGoDashboard}
-                      className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#26426d] bg-[#0d1628] px-6 text-sm font-medium text-white hover:border-[#22d3ee]/60 transition-colors cursor-pointer"
+                      className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/[0.16] bg-[#0a1322] px-6 text-sm font-medium text-white hover:border-cyan-400/55 transition-colors cursor-pointer"
                     >
-                      <LayoutDashboard className="h-4 w-4 text-[#22d3ee]" />
+                      <LayoutDashboard className="h-4 w-4 text-cyan-300" />
                       <span>Go to Dashboard</span>
                     </button>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-[#1b2e4d] pt-5 text-xs">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-white/[0.08] pt-5 text-xs">
                     <button
                       type="button"
                       onClick={handleOpenArenaDirect}
-                      className="inline-flex items-center gap-1.5 font-medium text-emerald-300 hover:text-emerald-200 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-medium text-cyan-300 hover:text-white cursor-pointer"
                     >
                       <Flag className="h-3.5 w-3.5" />
                       <span>Open CTF Challenge Arena</span>
@@ -715,23 +822,29 @@ export function WelcomeExperience({
         )}
       </section>
 
-      {/* BELOW-THE-HERO IMMERSIVE SHOWCASE SECTIONS */}
-      <WelcomeShowcaseSections
-        onStartJourney={handleStartOnboarding}
-        onExploreArena={handleOpenArenaDirect}
-        onSelectTrack={handleSelectTrackFromShowcase}
-        onExplorePaths={handleExploreClick}
-      />
+      {/* LAZY-LOADED BELOW-THE-FOLD ACADEMY EXPERIENCE */}
+      <Suspense fallback={<div className="min-h-[900px] bg-[#050a14]" aria-hidden="true" />}>
+        <WelcomeShowcaseSections
+          onStartJourney={handleStartOnboarding}
+          onExploreArena={handleOpenArenaDirect}
+          onSelectTrack={handleSelectTrackFromShowcase}
+          onExplorePaths={handleExplorePathsClick}
+          onOpenRooms={onOpenRooms}
+          onOpenPractice={onOpenPractice}
+          onOpenAcademy={onOpenAcademy}
+          onOpenAppSecLab={onOpenAppSecLab}
+          onOpenDashboard={handleGoDashboard}
+        />
+      </Suspense>
 
-      {/* Clean minimal footer inside overlay mode */}
       {mode === 'overlay' && (
-        <footer className="border-t border-[#162540] bg-[#060c18] px-5 sm:px-8 py-6">
+        <footer className="border-t border-white/[0.08] bg-[#040812] px-5 sm:px-8 py-6">
           <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <p>CyberArena — Learn. Practice. Defend. All labs run in safe browser simulations.</p>
             <button
               type="button"
               onClick={handleSkip}
-              className="text-slate-300 hover:text-[#22d3ee] transition-colors cursor-pointer"
+              className="text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
             >
               Continue to Homepage
             </button>
