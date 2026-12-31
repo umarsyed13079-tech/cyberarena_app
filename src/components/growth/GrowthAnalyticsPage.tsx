@@ -44,6 +44,7 @@ import {
   readLocalAnalyticsEvents,
   type GrowthAnalyticsSnapshot,
 } from '../../utils/analytics';
+import { AdminSecurityPanel } from './AdminSecurityPanel';
 
 type RangePreset = 'today' | '7d' | '30d' | '90d' | 'custom';
 type TrendGrain = 'weekly' | 'monthly';
@@ -1157,6 +1158,10 @@ export function GrowthAnalyticsPage({
                 </div>
               )}
             </div>
+
+            {isSupabaseMode && authState === 'authorized' && user && !user.isDemo && (
+              <AdminSecurityPanel currentAdminUserId={user.id} />
+            )}
           </>
         ) : null}
       </div>

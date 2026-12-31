@@ -39,13 +39,15 @@ import {
   type SupabaseProfileRow,
 } from '../utils/supabase';
 import {
-  deleteProgressItem,
+  claimVerifiedProgress,
   encodeLessonItemId,
   fetchUserProgressRows,
   importGuestProgressToSupabase,
+  invalidateProgressCache,
+  logSecurityEvent,
   mergeCloudProgressIntoArena,
+  removeVerifiedProgress,
   syncProfileStats,
-  upsertProgressItem,
 } from '../utils/cloudProgress';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
@@ -445,7 +447,7 @@ export function useCyberArenaState() {
         }
 
         const baseLocal = readStoredProgressByKey(progressKeyForUser(profile));
-        const cloudRows = await fetchUserProgressRows(session.user.id);
+        const cloudRows = await fetchUserProgressRows(session.user.id, { force: true });
         const merged = mergeCloudProgressIntoArena(baseLocal, cloudRows);
         setProgress(merged);
         writeStoredProgressByKey(progressKeyForUser(profile), merged);
@@ -473,6 +475,7 @@ export function useCyberArenaState() {
       );
       if (callbackError.hasError && callbackError.message) {
         setAuthErrorBanner(callbackError.message);
+        logSecurityEvent('auth_link_error', { source: 'url_callback' });
         // Remove stale auth error params from the address bar/history
         window.history.replaceState({}, '', window.location.pathname || '/');
       }
@@ -491,6 +494,7 @@ export function useCyberArenaState() {
         if (!active) return;
         if (error) {
           console.warn('[CyberArena] getSession error:', error.message);
+          logSecurityEvent('auth_session_expired', { source: 'session_restore' });
           setAuthErrorBanner(
             formatSupabaseAuthError(error, 'Your previous session expired. Please sign in again.'),
           );
@@ -628,9 +632,9 @@ export function useCyberArenaState() {
       if (isSupabaseConfigured && cloudUserId) {
         const itemId = encodeLessonItemId(courseId, lessonId);
         if (willBeDone) {
-          void upsertProgressItem(cloudUserId, 'lesson', itemId, XP_REWARDS.lesson);
+          void claimVerifiedProgress(cloudUserId, 'lesson', itemId, XP_REWARDS.lesson);
         } else {
-          void deleteProgressItem(cloudUserId, 'lesson', itemId);
+          void removeVerifiedProgress(cloudUserId, 'lesson', itemId);
         }
       }
     },
@@ -638,7 +642,7 @@ export function useCyberArenaState() {
   );
 
   const markLabCompleted = useCallback(
-    (courseId: string) => {
+    (courseId: string, submittedAnswer?: string) => {
       let inserted = false;
       setProgress((prev) => {
         if (prev.completedLabs.includes(courseId)) return prev;
@@ -674,14 +678,20 @@ export function useCyberArenaState() {
       });
 
       if (inserted && isSupabaseConfigured && user && !user.isDemo) {
-        void upsertProgressItem(user.id, 'course_lab', courseId, XP_REWARDS.courseLab);
+        void claimVerifiedProgress(
+          user.id,
+          'course_lab',
+          courseId,
+          XP_REWARDS.courseLab,
+          submittedAnswer,
+        );
       }
     },
     [user],
   );
 
   const markChallengeSolved = useCallback(
-    (challengeId: string) => {
+    (challengeId: string, submittedAnswer?: string) => {
       const challenge = CTF_CHALLENGES.find((c) => c.id === challengeId);
       if (!challenge) return;
       let inserted = false;
@@ -717,7 +727,13 @@ export function useCyberArenaState() {
       });
 
       if (inserted && isSupabaseConfigured && user && !user.isDemo) {
-        void upsertProgressItem(user.id, 'ctf', challengeId, challenge.xp);
+        void claimVerifiedProgress(
+          user.id,
+          'ctf',
+          challengeId,
+          challenge.xp,
+          submittedAnswer,
+        );
       }
     },
     [user],
@@ -744,27 +760,35 @@ export function useCyberArenaState() {
     });
   }, []);
 
-  const markTerminalMissionCompleted = useCallback((missionId: string) => {
-    setProgress((prev) => {
-      if (prev.completedTerminalMissions.includes(missionId)) return prev;
+  const markTerminalMissionCompleted = useCallback(
+    (missionId: string) => {
       const mission = TERMINAL_MISSIONS.find((m) => m.id === missionId);
-      if (!mission) return prev;
-      const today = getTodayKey();
-      return {
-        ...prev,
-        completedTerminalMissions: [...prev.completedTerminalMissions, missionId],
-        activeDates: prev.activeDates.includes(today)
-          ? prev.activeDates
-          : [...prev.activeDates, today],
-        activityLog: appendActivity(
-          prev.activityLog,
-          `Completed terminal mission: ${mission.title}`,
-          'terminal',
-          mission.xp,
-        ),
-      };
-    });
-  }, []);
+      if (!mission) return;
+      let inserted = false;
+      setProgress((prev) => {
+        if (prev.completedTerminalMissions.includes(missionId)) return prev;
+        inserted = true;
+        const today = getTodayKey();
+        return {
+          ...prev,
+          completedTerminalMissions: [...prev.completedTerminalMissions, missionId],
+          activeDates: prev.activeDates.includes(today)
+            ? prev.activeDates
+            : [...prev.activeDates, today],
+          activityLog: appendActivity(
+            prev.activityLog,
+            `Completed terminal mission: ${mission.title}`,
+            'terminal',
+            mission.xp,
+          ),
+        };
+      });
+      if (inserted && isSupabaseConfigured && user && !user.isDemo) {
+        void claimVerifiedProgress(user.id, 'terminal_mission', missionId, mission.xp);
+      }
+    },
+    [user],
+  );
 
   const markAppSecChallengeCompleted = useCallback(
     (challengeId: 'appsec-xss-defense' | 'appsec-password-entropy'): boolean => {
@@ -803,9 +827,12 @@ export function useCyberArenaState() {
           ),
         };
       });
+      if (isSupabaseConfigured && user && !user.isDemo) {
+        void claimVerifiedProgress(user.id, 'appsec_challenge', challengeId, challenge.xp);
+      }
       return true;
     },
-    [progress.completedAppSecChallenges],
+    [progress.completedAppSecChallenges, user],
   );
 
   const claimDailyMission = useCallback((missionId: string, label: string, xpReward: number) => {
@@ -841,9 +868,9 @@ export function useCyberArenaState() {
       });
 
       if (isSupabaseConfigured && user && !user.isDemo && course) {
-        void deleteProgressItem(user.id, 'course_lab', courseId);
+        void removeVerifiedProgress(user.id, 'course_lab', courseId);
         for (const lesson of course.lessons) {
-          void deleteProgressItem(user.id, 'lesson', encodeLessonItemId(courseId, lesson.id));
+          void removeVerifiedProgress(user.id, 'lesson', encodeLessonItemId(courseId, lesson.id));
         }
       }
     },
@@ -896,24 +923,48 @@ export function useCyberArenaState() {
       }
 
       try {
-        // Check duplicate username cleanly before signup
-        const { data: existingProfile, error: checkError } = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('username', cleanUsername)
-          .maybeSingle();
+        // Prefer privacy-safe is_username_available RPC (avoids enumerating profile rows);
+        // fall back to legacy profiles lookup only if the hardening migration is not yet applied.
+        let isAvailable: boolean | null = null;
+        const { data: rpcAvailable, error: rpcErr } = await supabase.rpc('is_username_available', {
+          p_username: cleanUsername,
+        });
 
-        if (checkError) {
+        if (!rpcErr && typeof rpcAvailable === 'boolean') {
+          isAvailable = rpcAvailable;
+        } else if (
+          !rpcErr ||
+          rpcErr.code === '42883' ||
+          rpcErr.code === 'PGRST202' ||
+          rpcErr.message.toLowerCase().includes('does not exist')
+        ) {
+          const { data: existingProfile, error: checkError } = await supabase
+            .from('profiles')
+            .select('id')
+            .eq('username', cleanUsername)
+            .maybeSingle();
+
+          if (checkError) {
+            return {
+              ok: false,
+              error: formatSupabaseAuthError(
+                checkError,
+                'Could not verify username availability right now. Please try again.',
+              ),
+            };
+          }
+          isAvailable = !existingProfile;
+        } else {
           return {
             ok: false,
             error: formatSupabaseAuthError(
-              checkError,
+              rpcErr,
               'Could not verify username availability right now. Please try again.',
             ),
           };
         }
 
-        if (existingProfile) {
+        if (isAvailable === false) {
           return {
             ok: false,
             error: `The username @${cleanUsername} is already taken. Choose another handle.`,
@@ -1058,6 +1109,7 @@ export function useCyberArenaState() {
           error: formatSupabaseAuthError(error, 'Could not resend confirmation email.'),
         };
       }
+      logSecurityEvent('auth_resend_confirmation', { flow: 'signup_verify' });
       return {
         ok: true,
         message: `If an unconfirmed account exists for ${cleanEmail}, a fresh confirmation link has been sent. Check your inbox and spam folder.`,
@@ -1120,6 +1172,7 @@ export function useCyberArenaState() {
       if (error) {
         return { ok: false, error: formatSupabaseAuthError(error, 'Could not update password.') };
       }
+      logSecurityEvent('auth_password_changed', { flow: 'recovery' });
       setIsPasswordRecovery(false);
       return { ok: true, message: 'Password updated successfully! You are now signed in.' };
     } catch (err) {
@@ -1216,6 +1269,7 @@ export function useCyberArenaState() {
         }
 
         writeUserPrefs(user.id, { bio: cleanBio, avatarAccent: payload.avatarAccent });
+        logSecurityEvent('profile_updated', { focus_track: payload.focusTrack });
       }
 
       setUser({
@@ -1277,6 +1331,7 @@ export function useCyberArenaState() {
         if (error) {
           return { ok: false, error: formatSupabaseAuthError(error, 'Could not update password.') };
         }
+        logSecurityEvent('auth_password_changed', { flow: 'settings' });
         return { ok: true, message: 'Password updated securely in Supabase Auth.' };
       } catch (err) {
         return { ok: false, error: formatSupabaseAuthError(err) };
@@ -1314,9 +1369,13 @@ export function useCyberArenaState() {
 
   const signOut = useCallback(() => {
     if (isSupabaseConfigured && supabase && user && !user.isDemo) {
+      logSecurityEvent('auth_sign_out', { scope: 'local' });
+      invalidateProgressCache(user.id);
       void supabase.auth.signOut({ scope: 'local' }).catch(() => {
         clearSupabaseAuthStorage();
       });
+    } else {
+      invalidateProgressCache();
     }
     clearSupabaseAuthStorage();
     activeSupabaseUserIdRef.current = null;

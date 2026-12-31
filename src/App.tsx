@@ -371,7 +371,7 @@ export default function App() {
   );
 
   const handleMarkLabTracked = useCallback(
-    (courseId: string) => {
+    (courseId: string, submittedAnswer?: string) => {
       if (!progress.completedLabs.includes(courseId)) {
         trackAnalyticsEvent('course_lab_complete', {
           actor: user?.username ?? 'anonymous',
@@ -388,7 +388,7 @@ export default function App() {
           tone: 'emerald',
         });
       }
-      markLabCompleted(courseId);
+      markLabCompleted(courseId, submittedAnswer);
     },
     [growth, markLabCompleted, progress.completedLabs, user],
   );

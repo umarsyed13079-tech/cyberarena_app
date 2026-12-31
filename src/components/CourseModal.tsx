@@ -18,7 +18,7 @@ interface CourseModalProps {
   labCompleted: boolean;
   onClose: () => void;
   onToggleLesson: (courseId: string, lessonId: string) => void;
-  onLabSolved: (courseId: string) => void;
+  onLabSolved: (courseId: string, submittedAnswer?: string) => void;
   onResetCourse: (courseId: string) => void;
 }
 
@@ -83,7 +83,7 @@ export function CourseModal({
     );
 
     if (isMatch) {
-      onLabSolved(course.id);
+      onLabSolved(course.id, normalized);
       setFeedback({ type: 'success', message: course.lab.successMessage });
     } else {
       setFeedback({

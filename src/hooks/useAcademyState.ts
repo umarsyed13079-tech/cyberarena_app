@@ -13,7 +13,7 @@ import {
 } from '../data/academyContentData';
 import type { UserProfile } from '../types';
 import { isSupabaseConfigured } from '../utils/supabase';
-import { fetchUserProgressRows, upsertProgressItem } from '../utils/cloudProgress';
+import { claimVerifiedProgress, fetchUserProgressRows } from '../utils/cloudProgress';
 
 export interface ExamAttemptRecord {
   id: string;
@@ -92,18 +92,26 @@ function readState(storageKey: string): AcademyStorageState {
     const raw = window.localStorage.getItem(storageKey);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<AcademyStorageState>;
+    const validLabIds = new Set(ACADEMY_LABS.map((l) => l.id));
+    const validModuleIds = new Set(ACADEMY_MODULES.map((m) => m.id));
+    const filterIds = (value: unknown, allow: Set<string>): string[] =>
+      Array.isArray(value)
+        ? Array.from(new Set(value.filter((id): id is string => typeof id === 'string' && allow.has(id))))
+        : [];
     return {
-      completedLabIds: Array.isArray(parsed.completedLabIds) ? parsed.completedLabIds : [],
-      noHintLabIds: Array.isArray(parsed.noHintLabIds) ? parsed.noHintLabIds : [],
+      completedLabIds: filterIds(parsed.completedLabIds, validLabIds),
+      noHintLabIds: filterIds(parsed.noHintLabIds, validLabIds),
       hintsRevealed:
         parsed.hintsRevealed && typeof parsed.hintsRevealed === 'object'
           ? parsed.hintsRevealed
           : {},
-      bookmarkedLabIds: Array.isArray(parsed.bookmarkedLabIds) ? parsed.bookmarkedLabIds : [],
-      completedModuleIds: Array.isArray(parsed.completedModuleIds) ? parsed.completedModuleIds : [],
-      solvedMysteryIds: Array.isArray(parsed.solvedMysteryIds) ? parsed.solvedMysteryIds : [],
+      bookmarkedLabIds: filterIds(parsed.bookmarkedLabIds, validLabIds),
+      completedModuleIds: filterIds(parsed.completedModuleIds, validModuleIds),
+      solvedMysteryIds: filterIds(parsed.solvedMysteryIds, validLabIds),
       examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory.slice(0, 30) : [],
-      activeDates: Array.isArray(parsed.activeDates) ? parsed.activeDates : [],
+      activeDates: Array.isArray(parsed.activeDates)
+        ? parsed.activeDates.filter((d): d is string => typeof d === 'string')
+        : [],
       recentActivity: Array.isArray(parsed.recentActivity)
         ? parsed.recentActivity.slice(0, 25)
         : [],
@@ -316,7 +324,7 @@ export function useAcademyState(user: UserProfile | null) {
       });
 
       if (user && !user.isDemo && isSupabaseConfigured && !alreadyDone) {
-        void upsertProgressItem(user.id, 'academy_lab', labId, awardedXp > 0 ? awardedXp : lab.xp);
+        void claimVerifiedProgress(user.id, 'academy_lab', labId, lab.xp);
       }
 
       return { awardedXp, bonusAwarded };

@@ -15,7 +15,7 @@ interface PracticePageProps {
   solvedChallenges: string[];
   completedTerminalMissions: string[];
   totalXp: number;
-  onChallengeSolved: (challengeId: string) => void;
+  onChallengeSolved: (challengeId: string, submittedAnswer?: string) => void;
   onTerminalCommand: () => void;
   onTerminalMissionComplete: (missionId: string) => void;
 }
@@ -69,7 +69,7 @@ export function PracticePage({
     );
 
     if (isCorrect) {
-      onChallengeSolved(challenge.id);
+      onChallengeSolved(challenge.id, submitted);
       setFeedback((prev) => ({
         ...prev,
         [challenge.id]: {

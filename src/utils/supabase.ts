@@ -246,7 +246,9 @@ export type SupabaseProgressItemType =
   | 'room'
   | 'academy_lab'
   | 'ctf'
-  | 'daily_challenge';
+  | 'daily_challenge'
+  | 'terminal_mission'
+  | 'appsec_challenge';
 
 export interface SupabaseProgressRow {
   id?: string;

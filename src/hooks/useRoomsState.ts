@@ -3,9 +3,9 @@ import { ROOM_BADGES, TRAINING_ROOMS, type RoomPathId } from '../data/roomsData'
 import type { UserProfile } from '../types';
 import { isSupabaseConfigured } from '../utils/supabase';
 import {
-  deleteProgressItem,
+  claimVerifiedProgress,
   fetchUserProgressRows,
-  upsertProgressItem,
+  removeVerifiedProgress,
 } from '../utils/cloudProgress';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
@@ -50,6 +50,7 @@ function readState(storageKey: string): RoomsStorageState {
     const raw = window.localStorage.getItem(storageKey);
     if (!raw) return DEFAULT_ROOMS_STATE;
     const parsed = JSON.parse(raw) as Partial<RoomsStorageState>;
+    const validRoomIds = new Set(TRAINING_ROOMS.map((r) => r.id));
     return {
       completedTaskIds:
         parsed.completedTaskIds && typeof parsed.completedTaskIds === 'object'
@@ -59,12 +60,22 @@ function readState(storageKey: string): RoomsStorageState {
         parsed.answeredQuestionIds && typeof parsed.answeredQuestionIds === 'object'
           ? parsed.answeredQuestionIds
           : {},
-      completedRoomIds: Array.isArray(parsed.completedRoomIds) ? parsed.completedRoomIds : [],
+      completedRoomIds: Array.isArray(parsed.completedRoomIds)
+        ? Array.from(
+            new Set(
+              parsed.completedRoomIds.filter(
+                (id): id is string => typeof id === 'string' && validRoomIds.has(id),
+              ),
+            ),
+          )
+        : [],
       hintsRevealed:
         parsed.hintsRevealed && typeof parsed.hintsRevealed === 'object'
           ? parsed.hintsRevealed
           : {},
-      activeDates: Array.isArray(parsed.activeDates) ? parsed.activeDates : [],
+      activeDates: Array.isArray(parsed.activeDates)
+        ? parsed.activeDates.filter((d): d is string => typeof d === 'string')
+        : [],
       recentEvents: Array.isArray(parsed.recentEvents) ? parsed.recentEvents.slice(0, 20) : [],
     };
   } catch {
@@ -266,9 +277,9 @@ export function useRoomsState(user: UserProfile | null) {
               (sum, t) => sum + t.xp + t.questions.reduce((qSum, q) => qSum + q.xp, 0),
               0,
             );
-          void upsertProgressItem(user.id, 'room', roomId, roomTotalXp);
+          void claimVerifiedProgress(user.id, 'room', roomId, roomTotalXp);
         } else if (roomUncompletedNow) {
-          void deleteProgressItem(user.id, 'room', roomId);
+          void removeVerifiedProgress(user.id, 'room', roomId);
         }
       }
 
@@ -374,7 +385,7 @@ export function useRoomsState(user: UserProfile | null) {
             (sum, t) => sum + t.xp + t.questions.reduce((qSum, q) => qSum + q.xp, 0),
             0,
           );
-        void upsertProgressItem(user.id, 'room', roomId, roomTotalXp);
+        void claimVerifiedProgress(user.id, 'room', roomId, roomTotalXp);
       }
 
       return { xpAwarded, roomCompletedNow };
@@ -414,7 +425,7 @@ export function useRoomsState(user: UserProfile | null) {
         };
       });
       if (user && !user.isDemo && isSupabaseConfigured) {
-        void deleteProgressItem(user.id, 'room', roomId);
+        void removeVerifiedProgress(user.id, 'room', roomId);
       }
     },
     [user],

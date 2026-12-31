@@ -3,10 +3,10 @@ import { getDailyChallengeForDate } from '../data/growthData';
 import type { UserProfile } from '../types';
 import { isSupabaseConfigured } from '../utils/supabase';
 import {
+  claimVerifiedProgress,
   decodeDailyChallengeItemId,
   encodeDailyChallengeItemId,
   fetchUserProgressRows,
-  upsertProgressItem,
 } from '../utils/cloudProgress';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
@@ -353,7 +353,7 @@ export function useGrowthState(user: UserProfile | null) {
         };
       });
       if (user && !user.isDemo && isSupabaseConfigured) {
-        void upsertProgressItem(
+        void claimVerifiedProgress(
           user.id,
           'daily_challenge',
           encodeDailyChallengeItemId(todayKey, challengeId),
