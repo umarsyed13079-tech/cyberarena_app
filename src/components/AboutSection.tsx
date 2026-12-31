@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowRight, Award, BookOpen, TerminalSquare } from 'lucide-react';
 import { CyberCard3D } from './CyberCard3D';
 
@@ -47,11 +48,11 @@ const STAGES = [
   },
 ];
 
-export function AboutSection({ onStartLearning }: AboutSectionProps) {
+export const AboutSection = memo(function AboutSection({ onStartLearning }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15"
+      className="cv-section relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-blue-600/10 blur-3xl" />
@@ -167,4 +168,4 @@ export function AboutSection({ onStartLearning }: AboutSectionProps) {
       </div>
     </section>
   );
-}
+});

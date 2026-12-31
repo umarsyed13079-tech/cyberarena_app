@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   ArrowRight,
   Award,
@@ -58,7 +59,7 @@ const DEMO_MISSIONS = [
   { title: 'Audit HTTP cookie security flags', xp: '+80 XP', done: false },
 ];
 
-export function HomeShowcaseSections({
+export const HomeShowcaseSections = memo(function HomeShowcaseSections({
   onOpenCtf,
   onOpenDashboard,
   onOpenRooms,
@@ -89,7 +90,7 @@ export function HomeShowcaseSections({
       {/* CTF ARENA SHOWCASE */}
       <section
         id="ctf-showcase"
-        className="relative overflow-hidden bg-[#060b16] py-24 sm:py-28 border-b border-cyan-500/15"
+        className="cv-section relative overflow-hidden bg-[#060b16] py-24 sm:py-28 border-b border-cyan-500/15"
       >
         {/* Dramatic Cyber Gradient Background */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -235,7 +236,7 @@ export function HomeShowcaseSections({
       {/* GAMIFICATION SHOWCASE & LEADERBOARD PREVIEW */}
       <section
         id="leaderboard"
-        className="relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15 scroll-mt-16"
+        className="cv-section relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15 scroll-mt-16"
       >
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute left-1/4 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
@@ -513,4 +514,4 @@ export function HomeShowcaseSections({
       </section>
     </>
   );
-}
+});

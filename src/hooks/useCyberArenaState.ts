@@ -409,6 +409,8 @@ export function useCyberArenaState() {
   const hydratingPromiseRef = useRef<{ key: string; promise: Promise<void> } | null>(null);
   const cloudSyncStatusRef = useRef<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const lastSyncedRef = useRef<string>('');
+  const pendingProgressWriteRef = useRef<{ key: string; progress: ArenaProgress } | null>(null);
+  const progressWriteTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     cloudSyncStatusRef.current = cloudSyncStatus;
@@ -547,10 +549,51 @@ export function useCyberArenaState() {
     };
   }, [hydrateCloudSession]);
 
-  // Persist active progress locally as instant cache + to keep non-user_progress fields safe
+  // Flush any pending debounced progress write immediately (safe across unload, tab hide, and account switches)
+  const flushPendingProgressWrite = useCallback(() => {
+    if (progressWriteTimerRef.current !== null) {
+      window.clearTimeout(progressWriteTimerRef.current);
+      progressWriteTimerRef.current = null;
+    }
+    const pending = pendingProgressWriteRef.current;
+    if (pending) {
+      pendingProgressWriteRef.current = null;
+      writeStoredProgressByKey(pending.key, pending.progress);
+    }
+  }, []);
+
+  // Persist active progress locally with a short trailing debounce so rapid clicks/commands stay snappy
   useEffect(() => {
-    writeStoredProgressByKey(progressKeyForUser(user), progress);
-  }, [progress, user]);
+    const storageKey = progressKeyForUser(user);
+    if (
+      pendingProgressWriteRef.current &&
+      pendingProgressWriteRef.current.key !== storageKey
+    ) {
+      flushPendingProgressWrite();
+    }
+    pendingProgressWriteRef.current = { key: storageKey, progress };
+    if (progressWriteTimerRef.current !== null) {
+      window.clearTimeout(progressWriteTimerRef.current);
+    }
+    progressWriteTimerRef.current = window.setTimeout(() => {
+      flushPendingProgressWrite();
+    }, 120);
+  }, [progress, user, flushPendingProgressWrite]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushPendingProgressWrite();
+      }
+    };
+    window.addEventListener('beforeunload', flushPendingProgressWrite);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      window.removeEventListener('beforeunload', flushPendingProgressWrite);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      flushPendingProgressWrite();
+    };
+  }, [flushPendingProgressWrite]);
 
   // Persist non-secret display profile for Demo Cadet preview ONLY
   useEffect(() => {
@@ -568,10 +611,13 @@ export function useCyberArenaState() {
     }
   }, [user, rememberSession]);
 
-  const hasGuestProgress = useMemo(() => {
+  const storedGuestHasProgress = useMemo(() => {
     if (typeof window === 'undefined') return false;
+    if (!user || user.isDemo) return false;
     return hasAnyProgress(readStoredProgressByKey(PROGRESS_STORAGE_KEY));
-  }, [progress, user]);
+  }, [user?.id, user?.isDemo]);
+
+  const hasGuestProgress = !user || user.isDemo ? hasAnyProgress(progress) : storedGuestHasProgress;
 
   const toggleLesson = useCallback(
     (courseId: string, lessonId: string) => {

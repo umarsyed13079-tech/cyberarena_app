@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -8,10 +8,7 @@ import {
   Play,
   Trophy,
 } from 'lucide-react';
-
-const CyberWorldCanvas = lazy(() =>
-  import('./CyberWorldCanvas').then((m) => ({ default: m.CyberWorldCanvas })),
-);
+import { DeferredCyberWorld } from './DeferredCyberWorld';
 import { CTF_ARENA_CHALLENGES } from '../data/ctfArenaData';
 import { LEARNING_PATHS, TRAINING_ROOMS } from '../data/roomsData';
 import type { LevelInfo } from '../types';
@@ -36,7 +33,7 @@ const DIGITAL_RAIN_STREAKS = [
   { left: '93%', height: 100, delay: '5s', duration: '10.8s', color: 'from-transparent via-cyan-400/30 to-transparent' },
 ];
 
-export function HeroSection({
+export const HeroSection = memo(function HeroSection({
   totalXp,
   levelInfo,
   streak,
@@ -112,13 +109,11 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Interactive 3D Holographic Globe & Floating Cyber Icons (lazy-loaded so Three.js never blocks first paint) */}
-      <Suspense fallback={null}>
-        <CyberWorldCanvas
-          scrollProgressRef={scrollProgressRef}
-          className="opacity-95"
-        />
-      </Suspense>
+      {/* Interactive 3D Holographic Globe & Floating Cyber Icons (deferred until idle so Three.js never blocks LCP) */}
+      <DeferredCyberWorld
+        scrollProgressRef={scrollProgressRef}
+        className="opacity-95"
+      />
 
       {/* Directional readability scrims (pure rgba, zero backdrop-blur) */}
       <div
@@ -136,7 +131,7 @@ export function HeroSection({
 
       {/* Foreground Cinematic Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
-        <div className="max-w-2xl cyber-stage-in">
+        <div className="max-w-2xl cyber-hero-in">
           {/* Status Indicator explicitly requested */}
           <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/35 bg-[#0b1424]/90 px-3.5 py-1.5 shadow-[0_0_24px_-8px_rgba(16,185,129,0.5)]">
             <span className="relative flex h-2 w-2">
@@ -263,4 +258,4 @@ export function HeroSection({
       </button>
     </section>
   );
-}
+});

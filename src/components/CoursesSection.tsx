@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import {
   ArrowRight,
   Clock,
@@ -74,7 +74,7 @@ const PATH_STYLES: Record<
   },
 };
 
-export function CoursesSection({
+export const CoursesSection = memo(function CoursesSection({
   courses,
   progress,
   onSelectCourse,
@@ -85,7 +85,7 @@ export function CoursesSection({
   return (
     <section
       id="courses"
-      className="relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15"
+      className="cv-section relative overflow-hidden bg-[#0b1424] py-24 sm:py-28 border-b border-cyan-500/15"
     >
       {/* Ambient lighting */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -146,6 +146,8 @@ export function CoursesSection({
                     <img
                       src={course.image}
                       alt={course.imageAlt}
+                      width={960}
+                      height={717}
                       loading="lazy"
                       decoding="async"
                       onError={() =>
@@ -274,4 +276,4 @@ export function CoursesSection({
       </div>
     </section>
   );
-}
+});

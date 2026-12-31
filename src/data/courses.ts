@@ -1,7 +1,7 @@
 import type { Course } from '../types';
 import { LESSON_CONTENT } from './lessonsContent';
 
-export const HERO_IMAGE = '/src/assets/images/hero_cyber_arena_1798441685635.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_cyber_arena_1798441685635.webp';
 
 export const COURSES: Course[] = [
   {
@@ -18,7 +18,7 @@ export const COURSES: Course[] = [
     catalogLevel: 'Beginner',
     duration: '6 Hours',
     lessonCount: 6,
-    image: '/src/assets/images/course_networking_1798441687446.jpg',
+    image: '/src/assets/images/course_networking_1798441687446.webp',
     imageAlt: 'Dark anodized network routing switch with illuminated blue and cyan fiber-optic cables',
     description:
       'Learn how packets travel across subnets, decode TCP/IP handshakes, and inspect everyday protocols like DNS, DHCP, and HTTP.',
@@ -110,7 +110,7 @@ export const COURSES: Course[] = [
     catalogLevel: 'Beginner',
     duration: '3.5 Hours',
     lessonCount: 10,
-    image: '/src/assets/images/course_linux_1798441686565.jpg',
+    image: '/src/assets/images/course_linux_1798441686565.webp',
     imageAlt: 'Minimalist dark workstation with matte mechanical keyboard lit by subtle cyan and blue light',
     description:
       'Build real command-line fluency across the Linux filesystem, user permissions, running processes, and system log investigation.',
@@ -232,7 +232,7 @@ export const COURSES: Course[] = [
     catalogLevel: 'Beginner',
     duration: '4 Hours',
     lessonCount: 10,
-    image: '/src/assets/images/course_python_1798441686754.jpg',
+    image: '/src/assets/images/course_python_1798441686754.webp',
     imageAlt: 'Interlocking dark titanium geometric modules linked by fine blue and cyan optical fibers',
     description:
       'Write clean Python scripts to parse authentication logs, validate API inputs, query security data, and automate repetitive defense tasks.',
@@ -360,7 +360,7 @@ print(top_offenders)`,
     catalogLevel: 'Beginner',
     duration: '3.5 Hours',
     lessonCount: 10,
-    image: '/src/assets/images/course_web_security_1798441686741.jpg',
+    image: '/src/assets/images/course_web_security_1798441686741.webp',
     imageAlt: 'Layered dark smoked glass and brushed navy metal panels lit with cool cyan edges',
     description:
       'Examine how modern web apps handle sessions, inputs, and trust boundaries—and learn to prevent injection, XSS, and broken access control.',

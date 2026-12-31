@@ -4,8 +4,23 @@ import { HeroSection } from './components/HeroSection';
 import { CoursesSection } from './components/CoursesSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { AboutSection } from './components/AboutSection';
-import { HomeShowcaseSections } from './components/HomeShowcaseSections';
 import { DailyChallengeCard } from './components/growth/DailyChallengeCard';
+
+const HomeShowcaseSections = lazy(() =>
+  import('./components/HomeShowcaseSections').then((m) => ({ default: m.HomeShowcaseSections })),
+);
+const WelcomeExperience = lazy(() =>
+  import('./components/WelcomeExperience').then((m) => ({ default: m.WelcomeExperience })),
+);
+const CourseModal = lazy(() =>
+  import('./components/CourseModal').then((m) => ({ default: m.CourseModal })),
+);
+const LoginModal = lazy(() =>
+  import('./components/LoginModal').then((m) => ({ default: m.LoginModal })),
+);
+const ProfileSettingsModal = lazy(() =>
+  import('./components/ProfileSettingsModal').then((m) => ({ default: m.ProfileSettingsModal })),
+);
 
 const CoursesPage = lazy(() =>
   import('./components/CoursesPage').then((m) => ({ default: m.CoursesPage })),
@@ -65,15 +80,8 @@ const AppSecDefenseLabPage = lazy(() =>
   import('./components/AppSecDefenseLabPage').then((m) => ({ default: m.AppSecDefenseLabPage })),
 );
 import { AchievementToast } from './components/growth/AchievementToast';
-import {
-  WelcomeExperience,
-  hasSeenWelcome,
-  markWelcomeSeen,
-} from './components/WelcomeExperience';
+import { hasSeenWelcome, markWelcomeSeen } from './utils/welcomePrefs';
 import { Footer } from './components/Footer';
-import { CourseModal } from './components/CourseModal';
-import { LoginModal } from './components/LoginModal';
-import { ProfileSettingsModal } from './components/ProfileSettingsModal';
 import { COURSES } from './data/courses';
 import { getLevelForXp } from './data/arenaData';
 import { getRoomBySlug, type RoomPathId } from './data/roomsData';
@@ -668,7 +676,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#060b16] text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#060b16] text-slate-100 flex flex-col">
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
@@ -685,10 +693,10 @@ export default function App() {
         onSignOut={signOut}
       />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-h-[calc(100vh-4rem)] focus:outline-none">
         <Suspense
           fallback={
-            <div className="flex min-h-[60vh] items-center justify-center bg-[#060b16] text-slate-300">
+            <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[#060b16] text-slate-300">
               <div className="flex flex-col items-center gap-3">
                 <span className="h-8 w-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" />
                 <span className="text-xs font-medium tracking-wider uppercase text-cyan-300/80">
@@ -1046,14 +1054,16 @@ export default function App() {
 
             <AboutSection onStartLearning={() => navigate({ view: 'learn-paths' })} />
 
-            <HomeShowcaseSections
-              onOpenCtf={() => navigate({ view: 'ctf' })}
-              onOpenDashboard={() => navigate({ view: 'dashboard' })}
-              onOpenRooms={() => {
-                setRoomsPathFilter('all');
-                navigate({ view: 'rooms' });
-              }}
-            />
+            <Suspense fallback={<div className="min-h-[680px] bg-[#060b16]" aria-hidden="true" />}>
+              <HomeShowcaseSections
+                onOpenCtf={() => navigate({ view: 'ctf' })}
+                onOpenDashboard={() => navigate({ view: 'dashboard' })}
+                onOpenRooms={() => {
+                  setRoomsPathFilter('all');
+                  navigate({ view: 'rooms' });
+                }}
+              />
+            </Suspense>
           </>
         )}
         </Suspense>
@@ -1066,148 +1076,158 @@ export default function App() {
         onOpenLogin={() => setLoginOpen(true)}
       />
 
-      <CourseModal
-        course={selectedLabCourse}
-        initialTab={modalTab}
-        completedLessons={
-          selectedLabCourse ? (progress.completedLessons[selectedLabCourse.id] ?? []) : []
-        }
-        labCompleted={
-          selectedLabCourse ? progress.completedLabs.includes(selectedLabCourse.id) : false
-        }
-        onClose={() => setSelectedLabCourse(null)}
-        onToggleLesson={handleToggleLessonTracked}
-        onLabSolved={handleMarkLabTracked}
-        onResetCourse={resetCourseProgress}
-      />
+      {selectedLabCourse && (
+        <Suspense fallback={null}>
+          <CourseModal
+            course={selectedLabCourse}
+            initialTab={modalTab}
+            completedLessons={progress.completedLessons[selectedLabCourse.id] ?? []}
+            labCompleted={progress.completedLabs.includes(selectedLabCourse.id)}
+            onClose={() => setSelectedLabCourse(null)}
+            onToggleLesson={handleToggleLessonTracked}
+            onLabSolved={handleMarkLabTracked}
+            onResetCourse={resetCourseProgress}
+          />
+        </Suspense>
+      )}
 
-      <LoginModal
-        open={loginOpen}
-        hasGuestProgress={hasGuestProgress}
-        localAccountsCount={localAccountsCount}
-        isSupabaseMode={isSupabaseMode}
-        supabaseConfigError={supabaseConfigError}
-        isPasswordRecovery={isPasswordRecovery}
-        authErrorBanner={authErrorBanner}
-        onClearAuthErrorBanner={clearAuthErrorBanner}
-        onResendConfirmation={resendConfirmationEmail}
-        onClose={() => setLoginOpen(false)}
-        onLogin={loginWithPassword}
-        onRegister={handleRegisterWithGrowth}
-        onResetPassword={resetPasswordWithRecoveryCode}
-        onRequestPasswordReset={requestPasswordReset}
-        onUpdateRecoveredPassword={updateRecoveredPassword}
-        onClearPasswordRecovery={clearPasswordRecovery}
-        onDemoLogin={signInAsDemo}
-      />
+      {loginOpen && (
+        <Suspense fallback={null}>
+          <LoginModal
+            open={loginOpen}
+            hasGuestProgress={hasGuestProgress}
+            localAccountsCount={localAccountsCount}
+            isSupabaseMode={isSupabaseMode}
+            supabaseConfigError={supabaseConfigError}
+            isPasswordRecovery={isPasswordRecovery}
+            authErrorBanner={authErrorBanner}
+            onClearAuthErrorBanner={clearAuthErrorBanner}
+            onResendConfirmation={resendConfirmationEmail}
+            onClose={() => setLoginOpen(false)}
+            onLogin={loginWithPassword}
+            onRegister={handleRegisterWithGrowth}
+            onResetPassword={resetPasswordWithRecoveryCode}
+            onRequestPasswordReset={requestPasswordReset}
+            onUpdateRecoveredPassword={updateRecoveredPassword}
+            onClearPasswordRecovery={clearPasswordRecovery}
+            onDemoLogin={signInAsDemo}
+          />
+        </Suspense>
+      )}
 
-      <ProfileSettingsModal
-        open={settingsOpen}
-        user={user}
-        isSupabaseMode={isSupabaseMode}
-        progressSummaryLabel={`${combinedTotalXp} XP · ${derived.streak}d streak · ${derived.completedLessonsCount} lessons`}
-        onClose={() => setSettingsOpen(false)}
-        onUpdateProfile={updateProfile}
-        onChangePassword={changePassword}
-        onRegenerateRecoveryCode={regenerateRecoveryCode}
-        onDeleteAccount={deleteAccount}
-        onExportProgress={() => {
-          const ctfKey = getCtfArenaStorageKey(user);
-          const ctfState = readCtfArenaState(ctfKey);
-          const result = downloadProgressBackup(progress, ctfState);
-          if (result.ok) {
-            const message = `Saved ${result.filename} to your device.`;
-            growth.pushToast({
-              title: 'Backup Exported',
-              detail: message,
-              tone: 'emerald',
-            });
-            return { ok: true, message };
-          }
-          growth.pushToast({
-            title: 'Export Failed',
-            detail: result.error,
-            tone: 'rose',
-          });
-          return { ok: false, message: result.error };
-        }}
-        onImportProgress={(rawText) => {
-          const parsed = validateAndParseProgressBackup(rawText);
-          if (!parsed.ok) {
-            growth.pushToast({
-              title: 'Import Rejected',
-              detail: parsed.error,
-              tone: 'rose',
-            });
-            return { ok: false, message: parsed.error };
-          }
-          replaceProgress(parsed.data.progress);
-          try {
-            const ctfKey = getCtfArenaStorageKey(user);
-            window.localStorage.setItem(ctfKey, JSON.stringify(parsed.data.ctfArena));
-          } catch {
-            // Ignore quota issues while keeping React state updated
-          }
-          const summaryMsg = `Restored ${parsed.summary.lessonsCount} lessons, ${parsed.summary.labsCount} labs, ${parsed.summary.appsecChallengesCount} AppSec checks, and ${parsed.summary.ctfFlagsCount} CTF flags.`;
-          growth.pushToast({
-            title: 'Backup Imported',
-            detail: summaryMsg,
-            tone: 'emerald',
-          });
-          return { ok: true, message: summaryMsg };
-        }}
-        onResetAllProgress={() => {
-          resetAllProgress();
-          try {
-            const ctfKey = getCtfArenaStorageKey(user);
-            window.localStorage.setItem(ctfKey, JSON.stringify(DEFAULT_CTF_ARENA_STATE));
-          } catch {
-            // Ignore storage errors
-          }
-          growth.pushToast({
-            title: 'Local Progress Cleared',
-            detail:
-              user && !user.isDemo
-                ? 'Browser cache cleared. Cloud-saved Supabase progress stays intact.'
-                : 'Local XP, streaks, lessons, labs, and CTF flags were cleared.',
-            tone: 'amber',
-          });
-        }}
-      />
+      {settingsOpen && (
+        <Suspense fallback={null}>
+          <ProfileSettingsModal
+            open={settingsOpen}
+            user={user}
+            isSupabaseMode={isSupabaseMode}
+            progressSummaryLabel={`${combinedTotalXp} XP · ${derived.streak}d streak · ${derived.completedLessonsCount} lessons`}
+            onClose={() => setSettingsOpen(false)}
+            onUpdateProfile={updateProfile}
+            onChangePassword={changePassword}
+            onRegenerateRecoveryCode={regenerateRecoveryCode}
+            onDeleteAccount={deleteAccount}
+            onExportProgress={() => {
+              const ctfKey = getCtfArenaStorageKey(user);
+              const ctfState = readCtfArenaState(ctfKey);
+              const result = downloadProgressBackup(progress, ctfState);
+              if (result.ok) {
+                const message = `Saved ${result.filename} to your device.`;
+                growth.pushToast({
+                  title: 'Backup Exported',
+                  detail: message,
+                  tone: 'emerald',
+                });
+                return { ok: true, message };
+              }
+              growth.pushToast({
+                title: 'Export Failed',
+                detail: result.error,
+                tone: 'rose',
+              });
+              return { ok: false, message: result.error };
+            }}
+            onImportProgress={(rawText) => {
+              const parsed = validateAndParseProgressBackup(rawText);
+              if (!parsed.ok) {
+                growth.pushToast({
+                  title: 'Import Rejected',
+                  detail: parsed.error,
+                  tone: 'rose',
+                });
+                return { ok: false, message: parsed.error };
+              }
+              replaceProgress(parsed.data.progress);
+              try {
+                const ctfKey = getCtfArenaStorageKey(user);
+                window.localStorage.setItem(ctfKey, JSON.stringify(parsed.data.ctfArena));
+              } catch {
+                // Ignore quota issues while keeping React state updated
+              }
+              const summaryMsg = `Restored ${parsed.summary.lessonsCount} lessons, ${parsed.summary.labsCount} labs, ${parsed.summary.appsecChallengesCount} AppSec checks, and ${parsed.summary.ctfFlagsCount} CTF flags.`;
+              growth.pushToast({
+                title: 'Backup Imported',
+                detail: summaryMsg,
+                tone: 'emerald',
+              });
+              return { ok: true, message: summaryMsg };
+            }}
+            onResetAllProgress={() => {
+              resetAllProgress();
+              try {
+                const ctfKey = getCtfArenaStorageKey(user);
+                window.localStorage.setItem(ctfKey, JSON.stringify(DEFAULT_CTF_ARENA_STATE));
+              } catch {
+                // Ignore storage errors
+              }
+              growth.pushToast({
+                title: 'Local Progress Cleared',
+                detail:
+                  user && !user.isDemo
+                    ? 'Browser cache cleared. Cloud-saved Supabase progress stays intact.'
+                    : 'Local XP, streaks, lessons, labs, and CTF flags were cleared.',
+                tone: 'amber',
+              });
+            }}
+          />
+        </Suspense>
+      )}
 
       {showFirstVisitWelcome && route.view === 'home' && (
-        <WelcomeExperience
-          mode="overlay"
-          onDismiss={() => {
-            markWelcomeSeen();
-            setShowFirstVisitWelcome(false);
-          }}
-          onExplorePaths={() => {
-            setShowFirstVisitWelcome(false);
-            navigate({ view: 'learn-paths' });
-          }}
-          onCompleteToRoom={(roomSlug) => {
-            setShowFirstVisitWelcome(false);
-            handleOpenRoom(roomSlug);
-          }}
-          onCompleteToPaths={() => {
-            setShowFirstVisitWelcome(false);
-            navigate({ view: 'learn-paths' });
-          }}
-          onCompleteToDashboard={() => {
-            setShowFirstVisitWelcome(false);
-            navigate({ view: 'dashboard' });
-          }}
-          onOpenCtf={() => {
-            setShowFirstVisitWelcome(false);
-            navigate({ view: 'ctf' });
-          }}
-          onEnterTrainingWorld={(zoneId) => {
-            setShowFirstVisitWelcome(false);
-            setInitialCommandZone(zoneId);
-            navigate({ view: 'learn' });
-          }}
-        />
+        <Suspense fallback={null}>
+          <WelcomeExperience
+            mode="overlay"
+            onDismiss={() => {
+              markWelcomeSeen();
+              setShowFirstVisitWelcome(false);
+            }}
+            onExplorePaths={() => {
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'learn-paths' });
+            }}
+            onCompleteToRoom={(roomSlug) => {
+              setShowFirstVisitWelcome(false);
+              handleOpenRoom(roomSlug);
+            }}
+            onCompleteToPaths={() => {
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'learn-paths' });
+            }}
+            onCompleteToDashboard={() => {
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'dashboard' });
+            }}
+            onOpenCtf={() => {
+              setShowFirstVisitWelcome(false);
+              navigate({ view: 'ctf' });
+            }}
+            onEnterTrainingWorld={(zoneId) => {
+              setShowFirstVisitWelcome(false);
+              setInitialCommandZone(zoneId);
+              navigate({ view: 'learn' });
+            }}
+          />
+        </Suspense>
       )}
 
       <AchievementToast toasts={growth.toastQueue} onDismiss={growth.dismissToast} />

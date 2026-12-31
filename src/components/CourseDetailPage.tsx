@@ -121,7 +121,10 @@ export function CourseDetailPage({
                   <img
                     src={course.image}
                     alt={course.imageAlt}
+                    width={960}
+                    height={717}
                     decoding="async"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     onError={() => setImageError(true)}
                     className="h-full w-full object-cover"

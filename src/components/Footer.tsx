@@ -1,6 +1,9 @@
+import { memo } from 'react';
 import { Globe, Mail, Share2, TerminalSquare } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { Course } from '../types';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 interface FooterProps {
   courses: Course[];
@@ -10,7 +13,7 @@ interface FooterProps {
   onOpenDeployChecklist?: () => void;
 }
 
-export function Footer({
+export const Footer = memo(function Footer({
   courses,
   onNavigate,
   onSelectCourse,
@@ -18,7 +21,7 @@ export function Footer({
   onOpenDeployChecklist,
 }: FooterProps) {
   return (
-    <footer className="relative overflow-hidden bg-[#060b16] pt-16 pb-12 border-t border-cyan-500/15">
+    <footer className="footer-stable relative min-h-[420px] overflow-hidden bg-[#060b16] pt-16 pb-12 border-t border-cyan-500/15">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/45 to-transparent" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
@@ -284,10 +287,10 @@ export function Footer({
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} CyberArena. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} CyberArena. All rights reserved.</p>
           <p>Safe browser-based cybersecurity education.</p>
         </div>
       </div>
     </footer>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,10 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-
-const CyberWorldCanvas = lazy(() =>
-  import('./CyberWorldCanvas').then((m) => ({ default: m.CyberWorldCanvas })),
-);
+import { DeferredCyberWorld } from './DeferredCyberWorld';
 import { CyberCard3D } from './CyberCard3D';
 import { WelcomeShowcaseSections } from './WelcomeShowcaseSections';
 import {
@@ -28,18 +25,25 @@ import {
   getRoomsForPath,
   type RoomPathId,
 } from '../data/roomsData';
+import {
+  ONBOARDING_PREFS_KEY,
+  WELCOME_SEEN_KEY,
+  hasSeenWelcome,
+  markWelcomeSeen,
+  saveOnboardingSelection,
+  type ExperienceLevel,
+  type OnboardingSelection,
+} from '../utils/welcomePrefs';
 
-export type ExperienceLevel = 'Beginner' | 'Intermediate' | 'Advanced';
-
-export interface OnboardingSelection {
-  level: ExperienceLevel;
-  interest: RoomPathId;
-  interests?: RoomPathId[];
-  completedAt: string;
-}
-
-export const WELCOME_SEEN_KEY = 'cyberarena_welcome_seen_v1';
-export const ONBOARDING_PREFS_KEY = 'cyberarena_onboarding_v1';
+export {
+  ONBOARDING_PREFS_KEY,
+  WELCOME_SEEN_KEY,
+  hasSeenWelcome,
+  markWelcomeSeen,
+  saveOnboardingSelection,
+  type ExperienceLevel,
+  type OnboardingSelection,
+};
 
 const LEVEL_OPTIONS: Array<{
   id: ExperienceLevel;
@@ -125,31 +129,6 @@ interface WelcomeExperienceProps {
   onCompleteToDashboard: (selection: OnboardingSelection) => void;
   onOpenCtf: (selection: OnboardingSelection) => void;
   onEnterTrainingWorld?: (zoneId: RoomPathId, selection: OnboardingSelection) => void;
-}
-
-export function saveOnboardingSelection(selection: OnboardingSelection): void {
-  try {
-    window.localStorage.setItem(WELCOME_SEEN_KEY, 'true');
-    window.localStorage.setItem(ONBOARDING_PREFS_KEY, JSON.stringify(selection));
-  } catch {
-    // Ignore storage errors in restricted contexts.
-  }
-}
-
-export function markWelcomeSeen(): void {
-  try {
-    window.localStorage.setItem(WELCOME_SEEN_KEY, 'true');
-  } catch {
-    // Ignore storage errors in restricted contexts.
-  }
-}
-
-export function hasSeenWelcome(): boolean {
-  try {
-    return window.localStorage.getItem(WELCOME_SEEN_KEY) === 'true';
-  } catch {
-    return false;
-  }
 }
 
 export function WelcomeExperience({
@@ -317,10 +296,8 @@ export function WelcomeExperience({
           className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-indigo-700/14 blur-3xl"
         />
 
-        {/* Interactive Three.js 3D Cyber World */}
-        <Suspense fallback={null}>
-          <CyberWorldCanvas scrollProgressRef={scrollProgressRef} />
-        </Suspense>
+        {/* Interactive Three.js 3D Cyber World (deferred until idle) */}
+        <DeferredCyberWorld scrollProgressRef={scrollProgressRef} />
 
         {/* Directional readability scrim on left (pure gradient, zero backdrop-blur over WebGL) */}
         <div

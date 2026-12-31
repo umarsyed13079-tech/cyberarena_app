@@ -17,7 +17,7 @@ export default defineConfig(() => {
       // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        apply: 'build' as const,
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -44,21 +44,29 @@ export default defineConfig(() => {
     },
     build: {
       outDir: 'dist',
+      target: 'es2020',
+      minify: 'oxc' as const,
+      cssMinify: true,
       sourcemap: false,
       rollupOptions: {
         output: {
           manualChunks(id: string) {
-            if (id.includes('node_modules/three')) {
+            const normalized = id.replace(/\\/g, '/');
+            if (normalized.includes('/node_modules/three/')) {
               return 'vendor-three';
             }
-            if (id.includes('node_modules/lucide-react')) {
-              return 'vendor-icons';
-            }
             if (
-              id.includes('node_modules/react/') ||
-              id.includes('node_modules/react-dom/')
+              normalized.includes('/node_modules/react/') ||
+              normalized.includes('/node_modules/react-dom/') ||
+              normalized.includes('/node_modules/scheduler/')
             ) {
               return 'vendor-react';
+            }
+            if (normalized.includes('/node_modules/@supabase/')) {
+              return 'vendor-supabase';
+            }
+            if (normalized.includes('/node_modules/lucide-react/')) {
+              return 'vendor-icons';
             }
             return undefined;
           },

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -73,7 +73,7 @@ const PREVIEW_TASKS: PreviewTask[] = [
   },
 ];
 
-export function FeaturesSection({
+export const FeaturesSection = memo(function FeaturesSection({
   courses,
   completedLabs,
   solvedChallengesCount,
@@ -169,7 +169,7 @@ export function FeaturesSection({
   return (
     <section
       id="training-preview"
-      className="relative overflow-hidden bg-[#060b16] py-24 sm:py-28 border-b border-cyan-500/15"
+      className="cv-section relative overflow-hidden bg-[#060b16] py-24 sm:py-28 border-b border-cyan-500/15"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute right-0 top-1/4 h-[26rem] w-[26rem] rounded-full bg-blue-600/12 blur-3xl" />
@@ -465,4 +465,4 @@ export function FeaturesSection({
       </div>
     </section>
   );
-}
+});

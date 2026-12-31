@@ -79,36 +79,26 @@ const FLOATING_ICONS = [
   },
 ];
 
-function detectSoftwareGl(): boolean {
-  const probeCanvas = document.createElement('canvas');
-  let isSoftware = false;
+function probeWebGL(): { supported: boolean; isSoftware: boolean } {
   try {
+    const probeCanvas = document.createElement('canvas');
     const gl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
-    if (gl) {
+    if (!gl) return { supported: false, isSoftware: false };
+    let isSoftware = false;
+    try {
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       const name = dbg
         ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))
         : String(gl.getParameter(gl.RENDERER));
       isSoftware = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(name);
-      const lose = gl.getExtension('WEBGL_lose_context');
-      if (lose) lose.loseContext();
+    } catch {
+      isSoftware = false;
     }
-  } catch {
-    isSoftware = true;
-  }
-  return isSoftware;
-}
-
-function canUseWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return false;
     const lose = gl.getExtension('WEBGL_lose_context');
     if (lose) lose.loseContext();
-    return true;
+    return { supported: true, isSoftware };
   } catch {
-    return false;
+    return { supported: false, isSoftware: false };
   }
 }
 
@@ -348,13 +338,16 @@ export function CyberWorldCanvas({
     const container = containerRef.current;
     if (!container) return;
 
-    if (!canUseWebGL()) {
+    const probe = probeWebGL();
+    if (!probe.supported) {
       setFallbackMode(true);
       return;
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isSoftwareGl = detectSoftwareGl();
+    const isSoftwareGl = probe.isSoftware;
+    const isLowCore =
+      typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -389,13 +382,16 @@ export function CyberWorldCanvas({
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
     camera.position.set(0, 0.3, compact ? 9.2 : 8.6);
 
-    // Procedural IBL reflections via RoomEnvironment
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
-    pmrem.dispose();
+    // Procedural IBL reflections via RoomEnvironment (skip on software GL / low-core to prevent long tasks)
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    if (!isSoftwareGl && !isLowCore) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envTarget = pmrem.fromScene(roomEnv, 0.04);
+      scene.environment = envTarget.texture;
+      roomEnv.dispose();
+      pmrem.dispose();
+    }
 
     // Lighting — cinematic cyan / cobalt / indigo 3-point rig
     const hemiLight = new THREE.HemisphereLight('#38bdf8', '#090f24', 0.95);
@@ -837,40 +833,97 @@ export function CyberWorldCanvas({
       camera.position.z = (compact ? 9.2 : 8.6) + smoothScroll * 1.4;
       camera.lookAt(0, -smoothScroll * 0.35, 0);
 
-      // Update floating cybersecurity DOM icons with smooth depth parallax
-      FLOATING_ICONS.forEach((item, idx) => {
-        const el = iconRefs.current[idx];
-        if (!el) return;
-        const dx = smoothMouse.x * item.depth;
-        const dy = smoothMouse.y * item.depth * 0.75 - smoothScroll * item.depth * 1.4;
-        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      });
-
       renderer.render(scene, camera);
     };
 
+    // Update floating cybersecurity DOM icons only when transform visibly changes
+    const lastIconTransforms = new Array<string>(FLOATING_ICONS.length).fill('');
+
+    // Track visibility & intersection so WebGL pauses when scrolled out of view or tab is hidden
+    let isVisible = true;
+    let isInViewport = true;
+    let tickFn: (() => void) | null = null;
+
+    const resumeIfActive = () => {
+      if (!alive || reducedMotion || !tickFn || rafId !== 0) return;
+      if (isVisible && isInViewport) {
+        clock.getDelta();
+        rafId = requestAnimationFrame(tickFn);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      isVisible = document.visibilityState === 'visible';
+      if (!isVisible && rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (isVisible) {
+        resumeIfActive();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isInViewport = entries.some((entry) => entry.isIntersecting);
+        if (!isInViewport && rafId !== 0) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else if (isInViewport) {
+          resumeIfActive();
+        }
+      },
+      { threshold: 0.02 },
+    );
+    intersectionObserver.observe(container);
+
+    const renderFrameWithIcons = (dt: number) => {
+      renderFrame(dt);
+    };
+
+    // Patch icon loop cleanly
+    const origIconUpdate = () => {
+      FLOATING_ICONS.forEach((item, idx) => {
+        const el = iconRefs.current[idx];
+        if (!el) return;
+        const dx = (smoothMouse.x * item.depth).toFixed(1);
+        const dy = (smoothMouse.y * item.depth * 0.75 - smoothScroll * item.depth * 1.4).toFixed(1);
+        const nextTransform = `translate3d(${dx}px, ${dy}px, 0)`;
+        if (lastIconTransforms[idx] !== nextTransform) {
+          lastIconTransforms[idx] = nextTransform;
+          el.style.transform = nextTransform;
+        }
+      });
+    };
+
     if (reducedMotion) {
-      renderFrame(0.016);
+      renderFrameWithIcons(0.016);
+      origIconUpdate();
     } else {
-      const tick = () => {
-        if (!alive) return;
+      tickFn = () => {
+        rafId = 0;
+        if (!alive || !isVisible || !isInViewport) return;
         const dt = Math.min(clock.getDelta(), 0.05);
-        renderFrame(dt);
+        renderFrameWithIcons(dt);
+        origIconUpdate();
         if (isSoftwareGl) {
-          afterDraw(tick);
+          afterDraw(tickFn!);
         } else {
-          rafId = requestAnimationFrame(tick);
+          rafId = requestAnimationFrame(tickFn!);
         }
       };
-      rafId = requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tickFn);
     }
 
     return () => {
       alive = false;
       cancelAnimationFrame(rafId);
+      rafId = 0;
       if (glFence && gl2 && typeof gl2.deleteSync === 'function') {
         gl2.deleteSync(glFence);
       }
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
 
@@ -900,7 +953,7 @@ export function CyberWorldCanvas({
       } else {
         floorGrid.material.dispose();
       }
-      envTarget.dispose();
+      if (envTarget) envTarget.dispose();
       renderer.dispose();
       if (canvasEl.parentNode === container) {
         container.removeChild(canvasEl);

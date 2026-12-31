@@ -4,7 +4,7 @@ import {
   WORLD_ACHIEVEMENT_BADGES,
   type CommandZoneId,
 } from '../data/trainingWorldData';
-import { ONBOARDING_PREFS_KEY } from '../components/WelcomeExperience';
+import { ONBOARDING_PREFS_KEY } from '../utils/welcomePrefs';
 import type { UserProfile } from '../types';
 
 export interface TrainingWorldStorageState {

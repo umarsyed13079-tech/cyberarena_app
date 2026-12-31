@@ -542,13 +542,23 @@ export function GrowthAnalyticsPage({
         )}
 
         {loading && !snapshot ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {Array.from({ length: 8 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-28 rounded-2xl border border-[#1d3356] bg-[#0b1424] animate-pulse"
-              />
-            ))}
+          <div className="space-y-8" aria-busy="true" aria-label="Loading analytics data">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {Array.from({ length: 8 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-28 rounded-2xl border border-[#1d3356] bg-[#0b1424] animate-pulse"
+                />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 h-80 rounded-3xl border border-[#1d3356] bg-[#0b1424] animate-pulse" />
+              <div className="lg:col-span-5 h-80 rounded-3xl border border-[#1d3356] bg-[#0b1424] animate-pulse" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-6 h-72 rounded-3xl border border-[#1d3356] bg-[#0b1424] animate-pulse" />
+              <div className="lg:col-span-6 h-72 rounded-3xl border border-[#1d3356] bg-[#0b1424] animate-pulse" />
+            </div>
           </div>
         ) : s ? (
           <>
@@ -967,7 +977,7 @@ export function GrowthAnalyticsPage({
                 {snapshot.popularPages.length === 0 ? (
                   <EmptyChartNotice message="No page views tracked yet." />
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="min-h-[240px] overflow-x-auto">
                     <table className="w-full text-left text-xs tabular-nums">
                       <thead className="border-b border-[#1d3356] text-slate-400">
                         <tr>
@@ -1008,11 +1018,11 @@ export function GrowthAnalyticsPage({
                     Learner focus tracks &amp; cumulative XP.
                   </p>
                   {snapshot.popularPaths.length === 0 ? (
-                    <p className="mt-4 text-xs text-slate-400">
+                    <p className="mt-4 min-h-[160px] text-xs text-slate-400">
                       No learner profiles found yet.
                     </p>
                   ) : (
-                    <div className="mt-4 h-40 w-full">
+                    <div className="mt-4 h-40 min-h-[160px] w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart
                           data={snapshot.popularPaths.map((p) => ({

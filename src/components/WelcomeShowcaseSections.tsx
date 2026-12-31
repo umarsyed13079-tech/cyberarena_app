@@ -30,10 +30,10 @@ interface WelcomeShowcaseSectionsProps {
 }
 
 const TRACK_IMAGES: Record<RoomPathId, string> = {
-  networking: '/src/assets/images/course_networking_1798441687446.jpg',
-  linux: '/src/assets/images/course_linux_1798441686565.jpg',
-  python: '/src/assets/images/course_python_1798441686754.jpg',
-  'web-security': '/src/assets/images/course_web_security_1798441686741.jpg',
+  networking: '/src/assets/images/course_networking_1798441687446.webp',
+  linux: '/src/assets/images/course_linux_1798441686565.webp',
+  python: '/src/assets/images/course_python_1798441686754.webp',
+  'web-security': '/src/assets/images/course_web_security_1798441686741.webp',
 };
 
 const TRACK_ACCENTS: Record<RoomPathId, { icon: typeof Network; glow: string; borderHover: string; text: string }> = {
@@ -338,6 +338,8 @@ export function WelcomeShowcaseSections({
                     <img
                       src={TRACK_IMAGES[path.id]}
                       alt={`${path.title} 3D cyber training illustration`}
+                      width={960}
+                      height={717}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"

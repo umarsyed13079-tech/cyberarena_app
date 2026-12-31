@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { Menu, X, LogOut, Settings, ChevronDown, LayoutDashboard, Sparkles, ShieldCheck } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { UserProfile } from '../types';
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { id: 'leaderboard', label: 'Leaderboard' },
 ];
 
-export function Navbar({
+export const Navbar = memo(function Navbar({
   activeSection,
   user,
   completedLessonsTotal,
@@ -406,4 +406,4 @@ export function Navbar({
       )}
     </header>
   );
-}
+});
