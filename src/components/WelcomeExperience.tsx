@@ -508,7 +508,7 @@ export function WelcomeExperience({
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 <span>Four training divisions</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span>Browser-isolated labs</span>
+                <span>Controlled, safe browser labs</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span>CTF arena &amp; progress tracking</span>
               </div>
@@ -538,12 +538,21 @@ export function WelcomeExperience({
                         ? 'Step 2 of 3 — Training Divisions'
                         : 'Step 3 of 3 — Ready to Launch'}
                   </span>
-                  <span
-                    className="tabular-nums text-slate-400"
-                    style={{ fontFamily: 'var(--font-mono)' }}
-                  >
-                    {onboardingProgress}%
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleSkip}
+                      className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                    >
+                      Skip setup
+                    </button>
+                    <span
+                      className="tabular-nums text-slate-400"
+                      style={{ fontFamily: 'var(--font-mono)' }}
+                    >
+                      {onboardingProgress}%
+                    </span>
+                  </div>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0c172a]">
                   <div
@@ -599,7 +608,7 @@ export function WelcomeExperience({
                               <CheckCircle2 className="h-5 w-5 text-cyan-300" />
                             ) : (
                               <span
-                                className="text-[11px] text-slate-500"
+                                className="text-[11px] text-slate-400"
                                 style={{ fontFamily: 'var(--font-mono)' }}
                               >
                                 {option.tier}

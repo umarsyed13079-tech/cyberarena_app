@@ -485,7 +485,7 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: 'Active Now',
     features: [
       'All 4 beginner courses (Networking, Linux, Python, Web Security)',
-      '20 guided TryHackMe-inspired training rooms',
+      '20 guided interactive training rooms',
       'Apprentice Web Security Academy labs & simulated browser tools',
       'Daily cybersecurity challenges, XP, ranks & learning streaks',
       'Community Q&A forum, teams & shareable starter certificates',

@@ -25,6 +25,7 @@ import {
   type RoomPathId,
 } from '../data/roomsData';
 import { CTF_ARENA_CHALLENGES } from '../data/ctfArenaData';
+import { ACADEMY_LABS } from '../data/academyData';
 
 const SOC_FACILITY_IMAGE = '/src/assets/images/academy_soc_facility_1798697032413.webp';
 
@@ -275,7 +276,7 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
     },
     {
       title: 'Web Security Academy',
-      meta: '25 defense labs',
+      meta: `${ACADEMY_LABS.length} defense labs`,
       description:
         'Study real-world HTTP security, authentication weaknesses, access controls, and modern mitigation patterns.',
       actionLabel: 'Open Web Academy',
@@ -435,7 +436,7 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
                   className="text-3xl sm:text-4xl font-bold text-indigo-300"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  25
+                  {ACADEMY_LABS.length}
                 </p>
                 <p className="mt-1.5 text-sm font-medium text-slate-200">Web Academy Labs</p>
                 <p className="mt-0.5 text-xs text-slate-400">Defensive application security drills</p>
@@ -711,7 +712,7 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {terminalHistory.length === 0 ? (
-                      <p className="text-slate-500">Console cleared. Select a command below.</p>
+                      <p className="text-slate-400">Console cleared. Select a command below.</p>
                     ) : (
                       terminalHistory.map((entry, idx) => (
                         <div key={`${entry.cmd}-${idx}`} className="space-y-1">
@@ -758,7 +759,7 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
                       onChange={(e) => setTerminalInput(e.target.value)}
                       placeholder="Type help, ls -la, or cat .lab_marker"
                       aria-label="Simulated terminal command input"
-                      className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                      className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
                       style={{ fontFamily: 'var(--font-mono)' }}
                     />
                     <button
@@ -793,7 +794,7 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
                       }}
                       placeholder="CYBERARENA{...}"
                       aria-label="Sample challenge flag input"
-                      className="flex-1 min-h-[44px] rounded-lg border border-white/[0.12] bg-[#050a14] px-4 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                      className="flex-1 min-h-[44px] rounded-lg border border-white/[0.12] bg-[#050a14] px-4 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
                       style={{ fontFamily: 'var(--font-mono)' }}
                     />
                     <button
@@ -864,6 +865,10 @@ export const WelcomeShowcaseSections = memo(function WelcomeShowcaseSections({
                 <span>Explore Training Paths</span>
               </button>
             </div>
+
+            <p className="mt-7 text-xs text-slate-400">
+              Controlled, authorized educational environment · Zero real-world targets · Free to start
+            </p>
           </AcademyReveal>
         </div>
       </section>

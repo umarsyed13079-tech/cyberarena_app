@@ -6,6 +6,7 @@ import {
   Flag,
   Globe,
   Play,
+  ShieldCheck,
   Trophy,
 } from 'lucide-react';
 import { DeferredCyberWorld } from './DeferredCyberWorld';
@@ -132,17 +133,14 @@ export const HeroSection = memo(function HeroSection({
       {/* Foreground Cinematic Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
         <div className="max-w-2xl cyber-hero-in">
-          {/* Status Indicator explicitly requested */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/35 bg-[#0b1424]/90 px-3.5 py-1.5 shadow-[0_0_24px_-8px_rgba(16,185,129,0.5)]">
-            <span className="relative flex h-2 w-2">
-              <span className="cyber-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
+          {/* Educational trust & safety badge */}
+          <div className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/30 bg-[#0b1424]/90 px-3.5 py-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
             <span
-              className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-300"
+              className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
-              CYBER TRAINING SYSTEM ONLINE
+              Safe, Authorized Learning Sandbox
             </span>
           </div>
 

@@ -157,6 +157,15 @@ export const Footer = memo(function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('appsec-lab')}
+                  className="hover:text-cyan-300 transition-colors cursor-pointer"
+                >
+                  AppSec Defense Lab
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('leaderboard')}
                   className="hover:text-cyan-300 transition-colors cursor-pointer"
                 >
@@ -286,9 +295,9 @@ export const Footer = memo(function Footer({
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {CURRENT_YEAR} CyberArena. All rights reserved.</p>
-          <p>Safe browser-based cybersecurity education.</p>
+          <p>Controlled, authorized cybersecurity education · All labs run in safe browser simulations.</p>
         </div>
       </div>
     </footer>

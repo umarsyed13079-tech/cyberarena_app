@@ -192,6 +192,7 @@ export const Navbar = memo(function Navbar({
                   <div className="pt-3 space-y-1.5">
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('dashboard');
@@ -203,6 +204,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('learn');
@@ -214,6 +216,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('skills');
@@ -225,6 +228,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('profile');
@@ -232,10 +236,11 @@ export const Navbar = memo(function Navbar({
                       className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-[#111f38] hover:text-white transition-colors cursor-pointer"
                     >
                       <LayoutDashboard className="h-3.5 w-3.5 text-emerald-300" />
-                      <span>Public Profile & Certificates</span>
+                      <span>Public Profile &amp; Certificates</span>
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('appsec-lab');
@@ -247,6 +252,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         handleLinkClick('analytics');
@@ -258,6 +264,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         onOpenSettings();
@@ -269,6 +276,7 @@ export const Navbar = memo(function Navbar({
                     </button>
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setAccountMenuOpen(false);
                         onSignOut();
@@ -360,11 +368,36 @@ export const Navbar = memo(function Navbar({
                   <div className="min-w-0">
                     <span className="font-semibold text-white block truncate">{user.name}</span>
                     <span className="block text-xs text-slate-400 tabular-nums">
-                      @{user.username} · {completedLessonsTotal}/{totalLessons} lessons
+                      @{user.username} · {completedLessonsTotal}/{totalLessons} lessons ·{' '}
+                      {user.isDemo
+                        ? 'Local demo'
+                        : cloudSyncStatus === 'synced'
+                          ? 'Cloud synced'
+                          : cloudSyncStatus === 'syncing'
+                            ? 'Syncing…'
+                            : cloudSyncStatus === 'error'
+                              ? 'Sync issue'
+                              : user.role}
                     </span>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleLinkClick('profile')}
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1d3356] bg-[#0b1424] px-3 text-xs font-medium text-slate-100 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                  >
+                    <LayoutDashboard className="h-3.5 w-3.5 text-emerald-300" />
+                    <span>Certificates</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleLinkClick('skills')}
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1d3356] bg-[#0b1424] px-3 text-xs font-medium text-slate-100 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+                    <span>Skill Tree</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => {

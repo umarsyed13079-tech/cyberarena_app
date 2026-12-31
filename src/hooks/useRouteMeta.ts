@@ -38,7 +38,7 @@ function getRouteMeta(route: RouteState): RouteMeta {
       return {
         title: 'Interactive Training Rooms | CyberArena',
         description:
-          'Practice hands-on cybersecurity skills in 20 guided TryHackMe-style training rooms featuring safe simulated terminals, hints, and quizzes.',
+          'Practice hands-on cybersecurity skills in 20 guided interactive training rooms featuring safe simulated terminals, hints, and quizzes.',
       };
     case 'room-detail': {
       const room = route.roomSlug ? getRoomBySlug(route.roomSlug) : null;

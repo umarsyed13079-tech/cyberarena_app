@@ -87,6 +87,15 @@ export function PublicProfilePage({
       month: 'long',
       day: 'numeric',
     });
+    const isCloudLearner = Boolean(user && !user.isDemo);
+    const certSubtitle = isCloudLearner
+      ? 'LEARNING ACHIEVEMENT RECORD'
+      : 'CERTIFICATE OF COMPLETION (LOCAL DEMO)';
+    const certFootnote = isCloudLearner
+      ? 'Self-paced educational record (not an industry certification)'
+      : 'Unverified local demo completion record';
+    const safeHandle = handle.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'learner';
+
     const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
   <defs>
@@ -105,24 +114,25 @@ export function PublicProfilePage({
   <rect x="34" y="34" width="1132" height="652" rx="24" fill="none" stroke="url(#accent)" stroke-width="3"/>
   <rect x="48" y="48" width="1104" height="624" rx="18" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
   <text x="600" y="130" text-anchor="middle" fill="#22d3ee" font-family="Arial, sans-serif" font-size="22" font-weight="bold" letter-spacing="6">CYBERARENA</text>
-  <text x="600" y="185" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="18" letter-spacing="4">CERTIFICATE OF COMPLETION (LOCAL DEMO)</text>
+  <text x="600" y="185" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="18" letter-spacing="4">${escapeXml(certSubtitle)}</text>
   <text x="600" y="295" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="58" font-weight="bold">${escapeXml(profileName)}</text>
   <line x1="320" y1="325" x2="880" y2="325" stroke="url(#accent)" stroke-width="2"/>
   <text x="600" y="390" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="22">has completed foundational hands-on training in</text>
   <text x="600" y="445" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-size="34" font-weight="bold">${escapeXml(certTitle)}</text>
   <text x="600" y="520" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="18">${totalXp.toLocaleString()} XP  •  Level ${levelInfo.level} (${escapeXml(levelInfo.title)})  •  ${roomsCompleted} Rooms  •  ${academyLabsCompleted} Web Labs</text>
   <text x="160" y="615" fill="#94a3b8" font-family="Arial, sans-serif" font-size="15">Issued: ${escapeXml(issuedDate)}</text>
-  <text x="1040" y="615" text-anchor="end" fill="#64748b" font-family="Arial, sans-serif" font-size="14">Unverified browser demo certificate • @${escapeXml(handle)}</text>
+  <text x="1040" y="615" text-anchor="end" fill="#64748b" font-family="Arial, sans-serif" font-size="14">${escapeXml(certFootnote)} • @${escapeXml(safeHandle)}</text>
 </svg>`;
     const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `cyberarena-certificate-${handle}.svg`;
+    link.download = `cyberarena-certificate-${safeHandle}.svg`;
+    link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     onNotify('Certificate downloaded as SVG.');
   };
 
