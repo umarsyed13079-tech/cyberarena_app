@@ -448,14 +448,16 @@ export function WelcomeExperience({
                 <span>Entrance</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-4 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <span>{mode === 'overlay' ? 'Skip to Site' : 'Back to Home'}</span>
-              <X className="h-3.5 w-3.5" />
-            </button>
+            {mode !== 'overlay' && (
+              <button
+                type="button"
+                onClick={handleSkip}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-4 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <span>Back to Home</span>
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </header>
 
