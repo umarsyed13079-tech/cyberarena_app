@@ -418,7 +418,7 @@ export default function App() {
   }, [route, user?.username, isAuthenticated]);
 
   const handleAcceptAnalytics = useCallback(() => {
-    setAnalyticsConsent('granted');
+    setAnalyticsConsent('granted', { immediate: true });
     setAnalyticsConsentState('granted');
     setConsentBannerOpen(false);
     if (user && !user.isDemo && user.id) {

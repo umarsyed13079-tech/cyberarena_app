@@ -2,7 +2,7 @@ import type { PostHog } from 'posthog-js';
 
 type PostHogClient = Pick<
   PostHog,
-  'capture' | 'identify' | 'reset' | 'opt_in_capturing' | 'opt_out_capturing'
+  'capture' | 'identify' | 'reset' | 'opt_in_capturing' | 'opt_out_capturing' | 'has_opted_out_capturing'
 >;
 
 export const POSTHOG_OPT_OUT_KEY = 'cyberarena_analytics_opt_out_v1';
@@ -37,6 +37,7 @@ interface QueuedEvent {
   name?: ProductEventName | '$pageview';
   properties?: Record<string, SafePropertyValue>;
   userId?: string;
+  sendInstantly?: boolean;
 }
 
 const SENSITIVE_KEYS = new Set([
@@ -74,9 +75,22 @@ function isPlaceholder(value: string): boolean {
   );
 }
 
-const rawKey = (import.meta.env.VITE_POSTHOG_KEY as string | undefined)?.trim() ?? '';
+function stripSurroundingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+const rawKey = stripSurroundingQuotes((import.meta.env.VITE_POSTHOG_KEY as string | undefined) ?? '');
 const rawHost =
-  (import.meta.env.VITE_POSTHOG_HOST as string | undefined)?.trim() || DEFAULT_POSTHOG_HOST;
+  stripSurroundingQuotes((import.meta.env.VITE_POSTHOG_HOST as string | undefined) ?? '') ||
+  DEFAULT_POSTHOG_HOST;
 
 function resolveValidHost(candidate: string): string {
   try {
@@ -88,6 +102,12 @@ function resolveValidHost(candidate: string): string {
   }
 }
 
+function resolveUiHost(apiOrigin: string): string | undefined {
+  if (apiOrigin === 'https://us.i.posthog.com') return 'https://us.posthog.com';
+  if (apiOrigin === 'https://eu.i.posthog.com') return 'https://eu.posthog.com';
+  return undefined;
+}
+
 function looksLikePersonalPostHogKey(value: string): boolean {
   return value.toLowerCase().startsWith('phx_');
 }
@@ -96,10 +116,16 @@ export const posthogHost = resolveValidHost(rawHost);
 export const isPostHogConfigured =
   rawKey.length > 8 && !isPlaceholder(rawKey) && !looksLikePersonalPostHogKey(rawKey);
 
-if (looksLikePersonalPostHogKey(rawKey) && typeof console !== 'undefined') {
-  console.warn(
-    '[CyberArena] Unsafe configuration blocked: VITE_POSTHOG_KEY appears to be a personal API key (phx_*). Use your public project key (phc_*) instead.',
-  );
+if (typeof console !== 'undefined') {
+  if (looksLikePersonalPostHogKey(rawKey)) {
+    console.warn(
+      '[CyberArena] Unsafe configuration blocked: VITE_POSTHOG_KEY appears to be a personal API key (phx_*). Use your public project key (phc_*) instead.',
+    );
+  } else if (rawKey.length > 0 && !isPlaceholder(rawKey) && !rawKey.startsWith('phc_')) {
+    console.warn(
+      '[CyberArena] PostHog configuration notice: VITE_POSTHOG_KEY does not start with "phc_". Verify you copied the Project API Key (not an ID or personal key).',
+    );
+  }
 }
 
 let client: PostHogClient | null = null;
@@ -149,7 +175,10 @@ export function shouldPromptForAnalyticsConsent(): boolean {
   return getAnalyticsConsent() === null;
 }
 
-export function setAnalyticsConsent(status: 'granted' | 'denied'): void {
+export function setAnalyticsConsent(
+  status: 'granted' | 'denied',
+  options?: { immediate?: boolean },
+): void {
   const local = getLocalStorageSafe();
   try {
     local?.setItem(POSTHOG_CONSENT_KEY, status);
@@ -165,16 +194,21 @@ export function setAnalyticsConsent(status: 'granted' | 'denied'): void {
     lastPageviewAt = 0;
     oncePerSessionKeys.clear();
     recentEventTimestamps.clear();
-    client?.opt_out_capturing();
+    // Always reset() BEFORE opt_out_capturing() because reset() clears stored consent state.
     client?.reset();
+    client?.opt_out_capturing();
     return;
   }
 
   if (browserSignalsOptOut()) return;
   if (client) {
-    client.opt_in_capturing();
+    client.opt_in_capturing({ captureEventName: false });
   } else if (isPostHogConfigured) {
-    schedulePostHogInit();
+    if (options?.immediate) {
+      void initializePostHogNow();
+    } else {
+      schedulePostHogInit();
+    }
   }
 }
 
@@ -219,15 +253,29 @@ function enqueue(item: QueuedEvent): void {
 }
 
 function flushQueue(instance: PostHogClient): void {
+  if (!isPostHogActive()) {
+    eventQueue.length = 0;
+    return;
+  }
+  if (instance.has_opted_out_capturing()) {
+    instance.opt_in_capturing({ captureEventName: false });
+  }
   while (eventQueue.length > 0) {
     const item = eventQueue.shift();
     if (!item) break;
     if (item.type === 'reset') {
       instance.reset();
+      if (isPostHogActive() && instance.has_opted_out_capturing()) {
+        instance.opt_in_capturing({ captureEventName: false });
+      }
     } else if (item.type === 'identify' && item.userId) {
       instance.identify(item.userId, item.properties);
     } else if (item.name) {
-      instance.capture(item.name, item.properties);
+      instance.capture(
+        item.name,
+        item.properties,
+        item.sendInstantly ? { send_instantly: true } : undefined,
+      );
     }
   }
 }
@@ -239,39 +287,64 @@ async function initializePostHogNow(): Promise<void> {
   initStarted = true;
   try {
     const mod = await import('posthog-js');
-    const posthog = mod.default;
+    const posthog = mod.default ?? mod.posthog;
+    if (!posthog || typeof posthog.init !== 'function') {
+      throw new Error('PostHog SDK default export did not expose init().');
+    }
     // Double-check consent/opt-out after async import resolves
     if (isPostHogOptedOut()) {
       eventQueue.length = 0;
       initStarted = false;
       return;
     }
+    const finalize = (instance: PostHogClient) => {
+      if (isPostHogOptedOut()) {
+        eventQueue.length = 0;
+        instance.reset();
+        instance.opt_out_capturing();
+        client = instance;
+        return;
+      }
+      // Sync PostHog's internal consent flag with explicit CyberArena opt-in
+      // so a prior Decline or legacy opt-out key never silently drops events.
+      if (instance.has_opted_out_capturing()) {
+        instance.opt_in_capturing({ captureEventName: false });
+      }
+      client = instance;
+      flushQueue(instance);
+    };
+    const uiHost = resolveUiHost(posthogHost);
     posthog.init(rawKey, {
       api_host: posthogHost,
+      ...(uiHost ? { ui_host: uiHost } : {}),
       person_profiles: 'identified_only',
       autocapture: false,
       capture_pageview: false,
       capture_pageleave: false,
       disable_session_recording: true,
       disable_surveys: true,
+      disable_external_dependency_loading: true,
       respect_dnt: true,
       persistence: 'localStorage+cookie',
       mask_all_text: true,
       mask_all_element_attributes: true,
       property_denylist: ['$ip'],
-      loaded: (instance) => {
-        client = instance;
-        flushQueue(instance);
-      },
+      request_queue_config: { flush_interval_ms: 1000 },
+      loaded: finalize,
     });
     // Fallback if loaded callback is synchronous or skipped
     if (!client) {
-      client = posthog;
-      flushQueue(posthog);
+      finalize(posthog);
     }
-  } catch {
+  } catch (err) {
     initFailed = true;
     eventQueue.length = 0;
+    if (typeof console !== 'undefined') {
+      console.warn(
+        '[CyberArena] PostHog failed to initialize:',
+        err instanceof Error ? err.message : 'Unknown error',
+      );
+    }
   }
 }
 
@@ -371,9 +444,12 @@ export function capturePostHogPageView(
   });
 
   if (client) {
-    client.capture('$pageview', safeProps);
+    if (client.has_opted_out_capturing()) {
+      client.opt_in_capturing({ captureEventName: false });
+    }
+    client.capture('$pageview', safeProps, { send_instantly: true });
   } else {
-    enqueue({ type: 'pageview', name: '$pageview', properties: safeProps });
+    enqueue({ type: 'pageview', name: '$pageview', properties: safeProps, sendInstantly: true });
     schedulePostHogInit();
   }
 }
