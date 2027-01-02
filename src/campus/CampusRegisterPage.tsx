@@ -152,8 +152,8 @@ export function CampusRegisterPage({
 
   if (submittedInfo) {
     return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-400/40 bg-[#0b1424] p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/12 text-emerald-300">
+      <div className="mx-auto max-w-2xl rounded-xl border -[#34D399]/40 bg-[#1A1A1A] p-8 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border -[#34D399]/40 -[#34D399]/12 text-[#34D399]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </span>
         <h1
@@ -164,7 +164,7 @@ export function CampusRegisterPage({
             ? 'Confirm Your Administrator Email'
             : 'Application Submitted — Pending Verification'}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+        <p className="mt-3 text-sm leading-relaxed text-[#A8A29E]">
           {submittedInfo.needsEmailConfirm
             ? `Your administrator account has been created. Please confirm your email address, sign in, and return to /campus/register to finish submitting "${submittedInfo.name}" for review.`
             : `"${submittedInfo.name}" is now queued for verification by a CyberArena super administrator. Management tools remain locked until approval is granted.`}
@@ -173,7 +173,7 @@ export function CampusRegisterPage({
           <button
             type="button"
             onClick={() => onNavigate(submittedInfo.needsEmailConfirm ? 'campus-landing' : 'campus-dashboard')}
-            className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-[#040812] cursor-pointer"
+            className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-sm font-semibold text-[#111111] cursor-pointer"
           >
             {submittedInfo.needsEmailConfirm ? 'Back to Campus Home' : 'View Application Status'}
           </button>
@@ -184,8 +184,8 @@ export function CampusRegisterPage({
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
-      <div className="rounded-3xl border border-[#1c2e4d] bg-[#0b1424] p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+      <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
           <Building2 className="h-4 w-4" aria-hidden="true" />
           <span>Institution Onboarding</span>
         </div>
@@ -195,22 +195,22 @@ export function CampusRegisterPage({
         >
           Register Your College or Training Institution
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Every application is assigned <strong className="text-amber-300">Pending Verification</strong>.
+        <p className="mt-2 text-sm text-[#A8A29E]">
+          Every application is assigned <strong className="text-[#FBBF24]">Pending Verification</strong>.
           Administrator management permissions are never automatically granted—a CyberArena super
           admin reviews and approves each institution manually.
         </p>
 
         {!isRealAuth && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/[0.06] px-4 py-3 text-xs text-slate-200">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#34D399]/30 bg-[#34D399]/[0.06] px-4 py-3 text-xs text-[#F5F5F4]">
             <span className="flex items-center gap-2">
-              <Lock className="h-4 w-4 text-cyan-300 shrink-0" aria-hidden="true" />
+              <Lock className="h-4 w-4 text-[#34D399] shrink-0" aria-hidden="true" />
               Already have a CyberArena account? Sign in to link this application to it.
             </span>
             <button
               type="button"
               onClick={onOpenLogin}
-              className="rounded-lg border border-cyan-400/50 bg-[#080e1b] px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:text-white cursor-pointer"
+              className="rounded-lg border border-[#34D399]/50 bg-[#111111] px-3 py-1.5 text-xs font-semibold text-[#34D399] hover:text-white cursor-pointer"
             >
               Sign In
             </button>
@@ -220,12 +220,12 @@ export function CampusRegisterPage({
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-6">
           {/* Institution Details */}
           <fieldset className="space-y-4">
-            <legend className="text-sm font-bold text-white border-b border-[#1c2e4d] pb-2 w-full">
+            <legend className="text-sm font-bold text-white border-b border-[#2E2E2E] pb-2 w-full">
               Institution Details
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="inst-name" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-name" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Institution Name *
                 </label>
                 <input
@@ -234,19 +234,19 @@ export function CampusRegisterPage({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. National Institute of Technology"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-type" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-type" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Institution Type *
                 </label>
                 <select
                   id="inst-type"
                   value={institutionType}
                   onChange={(e) => setInstitutionType(e.target.value as InstitutionType)}
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 >
                   {INSTITUTION_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -257,7 +257,7 @@ export function CampusRegisterPage({
               </div>
 
               <div>
-                <label htmlFor="inst-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-email" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Official Email *
                 </label>
                 <input
@@ -267,12 +267,12 @@ export function CampusRegisterPage({
                   value={officialEmail}
                   onChange={(e) => setOfficialEmail(e.target.value)}
                   placeholder="cyberdept@university.edu"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-phone" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-phone" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Contact Number
                 </label>
                 <input
@@ -280,12 +280,12 @@ export function CampusRegisterPage({
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
                   placeholder="+1 (555) 123-4567"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-country" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-country" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Country *
                 </label>
                 <input
@@ -294,12 +294,12 @@ export function CampusRegisterPage({
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   placeholder="United States"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-city" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-city" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   City *
                 </label>
                 <input
@@ -308,12 +308,12 @@ export function CampusRegisterPage({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Austin"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label htmlFor="inst-address" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-address" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Full Address
                 </label>
                 <input
@@ -321,12 +321,12 @@ export function CampusRegisterPage({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Street, Campus Building, Postal Code"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-website" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-website" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Website URL
                 </label>
                 <input
@@ -335,12 +335,12 @@ export function CampusRegisterPage({
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                   placeholder="https://www.university.edu"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="inst-logo" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-logo" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Institution Logo URL (https://)
                 </label>
                 <div className="flex items-center gap-2.5">
@@ -350,20 +350,20 @@ export function CampusRegisterPage({
                     value={logoUrl}
                     onChange={(e) => setLogoUrl(e.target.value)}
                     placeholder="https://university.edu/logo.png"
-                    className="flex-1 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                   />
                   {isSafeHttpUrl(logoUrl) && (
                     <img
                       src={logoUrl.trim()}
                       alt="Logo preview"
-                      className="h-10 w-10 rounded-lg border border-[#1c2e4d] object-cover bg-[#080e1b] shrink-0"
+                      className="h-10 w-10 rounded-lg border border-[#2E2E2E] object-cover bg-[#111111] shrink-0"
                     />
                   )}
                 </div>
               </div>
 
               <div className="md:col-span-2">
-                <label htmlFor="inst-desc" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="inst-desc" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Institution Description
                 </label>
                 <textarea
@@ -372,7 +372,7 @@ export function CampusRegisterPage({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Briefly describe your cybersecurity program, cohorts, and goals."
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
             </div>
@@ -380,12 +380,12 @@ export function CampusRegisterPage({
 
           {/* Administrator Account */}
           <fieldset className="space-y-4">
-            <legend className="text-sm font-bold text-white border-b border-[#1c2e4d] pb-2 w-full">
+            <legend className="text-sm font-bold text-white border-b border-[#2E2E2E] pb-2 w-full">
               Primary Administrator Account
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="admin-name" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="admin-name" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Administrator Full Name *
                 </label>
                 <input
@@ -394,12 +394,12 @@ export function CampusRegisterPage({
                   value={adminFullName}
                   onChange={(e) => setAdminFullName(e.target.value)}
                   placeholder="Dr. Sarah Chen"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="admin-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="admin-email" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                   Administrator Email *
                 </label>
                 <input
@@ -410,13 +410,13 @@ export function CampusRegisterPage({
                   value={isRealAuth ? (user?.email ?? '') : adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="admin@university.edu"
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white disabled:opacity-70 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white disabled:opacity-70 focus:border-[#34D399] focus:outline-none"
                 />
               </div>
 
               {!isRealAuth && (
                 <div className="md:col-span-2">
-                  <label htmlFor="admin-password" className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="admin-password" className="block text-xs font-medium text-[#A8A29E] mb-1.5">
                     Create Administrator Password (Supabase Auth) *
                   </label>
                   <input
@@ -428,9 +428,9 @@ export function CampusRegisterPage({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#34D399] focus:outline-none"
                   />
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[11px] text-[#A8A29E]">
                     Passwords are handled directly by Supabase Auth and never stored in database
                     tables.
                   </p>
@@ -442,21 +442,21 @@ export function CampusRegisterPage({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+              className="rounded-xl border -[#F87171]/40 -[#F87171]/10 px-4 py-3 text-xs text-[#F87171]"
             >
               {error}
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-              <ShieldCheck className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#A8A29E]">
+              <ShieldCheck className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
               Starts as Pending Verification until reviewed
             </span>
             <button
               type="submit"
               disabled={submitting}
-              className="cyber-glow-btn-primary rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-6 py-3 text-sm font-semibold text-[#040812] disabled:opacity-60 cursor-pointer"
+              className="cyber-glow-btn-primary rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-6 py-3 text-sm font-semibold text-[#111111] disabled:opacity-60 cursor-pointer"
             >
               {submitting ? 'Submitting Application…' : 'Submit for Verification'}
             </button>

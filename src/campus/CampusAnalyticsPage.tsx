@@ -44,7 +44,7 @@ export function CampusAnalyticsPage({ membership }: CampusAnalyticsPageProps) {
     <div className="space-y-6 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
             Performance Reports · {membership.institution.name}
           </p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
@@ -55,7 +55,7 @@ export function CampusAnalyticsPage({ membership }: CampusAnalyticsPageProps) {
           type="button"
           onClick={() => void load()}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#1c2e4d] bg-[#0b1424] px-3.5 py-2 text-xs font-medium text-slate-200 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-xs font-medium text-[#F5F5F4] cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -63,7 +63,7 @@ export function CampusAnalyticsPage({ membership }: CampusAnalyticsPageProps) {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-xl border -[#F87171]/40 -[#F87171]/10 px-4 py-3 text-xs text-[#F87171]">
           {error}
         </div>
       )}
@@ -120,16 +120,16 @@ export function CampusAnalyticsPage({ membership }: CampusAnalyticsPageProps) {
               ),
           },
         ].map((card) => (
-          <div key={card.title} className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 flex flex-col">
+          <div key={card.title} className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 flex flex-col">
             <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {card.title}
             </h2>
-            <p className="mt-1.5 text-xs text-slate-400 flex-1">{card.desc}</p>
+            <p className="mt-1.5 text-xs text-[#A8A29E] flex-1">{card.desc}</p>
             <button
               type="button"
               onClick={card.onExport}
               disabled={!data}
-              className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-200 hover:text-white disabled:opacity-50 cursor-pointer"
+              className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#34D399]/40 bg-[#34D399]/10 px-3 py-2 text-xs font-semibold text-[#34D399] hover:text-white disabled:opacity-50 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Export CSV
@@ -139,30 +139,30 @@ export function CampusAnalyticsPage({ membership }: CampusAnalyticsPageProps) {
       </section>
 
       {/* Department Performance Chart */}
-      <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+      <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-          <BarChart3 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+          <BarChart3 className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
           <span>Department Average XP</span>
         </h2>
         {(data?.departmentPerformance ?? []).length === 0 ? (
-          <p className="mt-4 text-xs text-slate-400">Add departments and enroll students to view department comparisons.</p>
+          <p className="mt-4 text-xs text-[#A8A29E]">Add departments and enroll students to view department comparisons.</p>
         ) : (
           <div className="mt-4 h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data?.departmentPerformance ?? []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1c2e4d" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E2E2E" />
                 <XAxis dataKey="department" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#080e1b',
-                    borderColor: '#1c2e4d',
+                    backgroundColor: '#111111',
+                    borderColor: '#2E2E2E',
                     borderRadius: 12,
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="avgXp" name="Avg XP" fill="#22d3ee" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="students" name="Students" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="avgXp" name="Avg XP" fill="#34D399" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="students" name="Students" fill="#34D399" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

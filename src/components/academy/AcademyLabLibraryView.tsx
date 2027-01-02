@@ -73,15 +73,15 @@ export function AcademyLabLibraryView({
   return (
     <div className="space-y-6">
       {/* Filters & Search Bar */}
-      <div className="rounded-2xl border border-cyan-500/20 bg-[#0b1424] p-4 sm:p-5 space-y-4">
+      <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-4 sm:p-5 space-y-4">
         <div className="relative">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search labs by name, code, or vulnerability..."
-            className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
           />
         </div>
 
@@ -89,7 +89,7 @@ export function AcademyLabLibraryView({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as 'all' | VulnCategory)}
-            className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-slate-200"
+            className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#F5F5F4]"
           >
             <option value="all">All Categories</option>
             {ALL_VULN_CATEGORIES.map((c) => (
@@ -102,7 +102,7 @@ export function AcademyLabLibraryView({
           <select
             value={tier}
             onChange={(e) => setTier(e.target.value as 'all' | AcademyTier)}
-            className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-slate-200"
+            className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#F5F5F4]"
           >
             <option value="all">All Difficulties</option>
             {ACADEMY_TIERS.map((t) => (
@@ -115,7 +115,7 @@ export function AcademyLabLibraryView({
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-slate-200"
+            className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#F5F5F4]"
           >
             <option value="all">All Status</option>
             <option value="unlocked">Unlocked</option>
@@ -127,7 +127,7 @@ export function AcademyLabLibraryView({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-slate-200"
+            className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#F5F5F4]"
           >
             <option value="newest">Sort: Newest</option>
             <option value="easiest">Sort: Easiest</option>
@@ -138,7 +138,7 @@ export function AcademyLabLibraryView({
       </div>
 
       {/* Results count */}
-      <p className="text-xs text-slate-400 tabular-nums">
+      <p className="text-xs text-[#A8A29E] tabular-nums">
         Showing <strong className="text-white">{filteredLabs.length}</strong> of {ACADEMY_LABS.length} interactive sandbox labs
       </p>
 
@@ -150,19 +150,19 @@ export function AcademyLabLibraryView({
           const unlocked = isLabUnlocked(lab, state.completedLabIds);
           const tierBadge =
             lab.tier === 'Apprentice'
-              ? 'text-cyan-300 border-cyan-400/35 bg-cyan-500/10'
+              ? 'text-[#34D399] border-[#34D399]/35 bg-[#34D399]/10'
               : lab.tier === 'Practitioner'
-                ? 'text-blue-300 border-blue-400/35 bg-blue-500/10'
-                : 'text-purple-300 border-purple-400/35 bg-purple-500/10';
+                ? 'text-[#34D399] border-[#34D399]/35 bg-[#34D399]/10'
+                : 'text-[#34D399] border-[#2E2E2E]/35 bg-[#34D399]/10';
 
           return (
             <div
               key={lab.id}
-              className={`flex flex-col justify-between rounded-2xl border p-5 transition-all ${
+              className={`flex flex-col justify-between rounded-xl border p-5 transition-all ${
                 done
-                  ? 'border-emerald-500/40 bg-[#07151b]'
+                  ? '-[#34D399]/40 bg-[#07151b]'
                   : unlocked
-                    ? 'border-cyan-500/20 bg-[#0b1424] hover:border-cyan-400/50'
+                    ? 'border-[#34D399]/20 bg-[#1A1A1A] hover:border-[#34D399]/50'
                     : 'border-[#1a2942] bg-[#070d18] opacity-80'
               }`}
             >
@@ -172,7 +172,7 @@ export function AcademyLabLibraryView({
                     <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase ${tierBadge}`}>
                       {lab.tier}
                     </span>
-                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-[#A8A29E]">
                       {lab.category}
                     </span>
                   </div>
@@ -180,7 +180,7 @@ export function AcademyLabLibraryView({
                     type="button"
                     onClick={() => onToggleBookmark(lab.id)}
                     aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark lab'}
-                    className={`cursor-pointer ${bookmarked ? 'text-amber-300' : 'text-slate-500 hover:text-amber-200'}`}
+                    className={`cursor-pointer ${bookmarked ? 'text-[#FBBF24]' : 'text-[#A8A29E] hover:-[#FBBF24]'}`}
                   >
                     <Bookmark className="h-4 w-4" fill={bookmarked ? 'currentColor' : 'none'} />
                   </button>
@@ -189,12 +189,12 @@ export function AcademyLabLibraryView({
                 <h3 className="mt-3 text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
                   {lab.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400 line-clamp-2">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A8A29E] line-clamp-2">
                   {lab.description}
                 </p>
 
                 {!unlocked && lab.prerequisites.length > 0 && (
-                  <p className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] text-amber-300">
+                  <p className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                     <Lock className="h-3 w-3" />
                     Requires: {lab.prerequisites.join(', ')}
                   </p>
@@ -202,8 +202,8 @@ export function AcademyLabLibraryView({
               </div>
 
               <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-[11px] text-slate-400 tabular-nums">
-                  <span className="inline-flex items-center gap-1 text-cyan-300 font-bold">
+                <div className="flex items-center gap-3 text-[11px] text-[#A8A29E] tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-[#34D399] font-bold">
                     <Zap className="h-3.5 w-3.5" /> {lab.xp} XP
                   </span>
                   <span className="inline-flex items-center gap-1">
@@ -216,10 +216,10 @@ export function AcademyLabLibraryView({
                   onClick={() => onStartLab(lab)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold cursor-pointer ${
                     done
-                      ? 'border border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                      ? 'border -[#34D399]/40 -[#34D399]/15 text-[#34D399]'
                       : unlocked
-                        ? 'bg-cyan-400 text-[#040812] hover:bg-cyan-300'
-                        : 'border border-slate-600 bg-slate-800 text-slate-300 hover:border-cyan-400/50'
+                        ? 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7]'
+                        : 'border border-[#404040] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/50'
                   }`}
                 >
                   {done ? (

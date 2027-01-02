@@ -90,21 +90,21 @@ export function CampusModule({
   };
 
   const renderRequiresAuth = (title: string) => (
-    <div className="mx-auto max-w-lg rounded-3xl border border-[#1c2e4d] bg-[#0b1424] p-8 text-center">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-300">
+    <div className="mx-auto max-w-lg rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-8 text-center">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#34D399]/35 bg-[#34D399]/10 text-[#34D399]">
         <Lock className="h-6 w-6" aria-hidden="true" />
       </span>
       <h1 className="mt-4 text-xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
         {title}
       </h1>
-      <p className="mt-2 text-xs leading-relaxed text-slate-400">
+      <p className="mt-2 text-xs leading-relaxed text-[#A8A29E]">
         CyberArena Campus requires a verified Supabase Auth account (Demo Cadet preview sessions
         cannot access institutional records).
       </p>
       <button
         type="button"
         onClick={onOpenLogin}
-        className="mt-5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-[#040812] cursor-pointer"
+        className="mt-5 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-sm font-semibold text-[#111111] cursor-pointer"
       >
         Sign In / Create Account
       </button>
@@ -112,14 +112,14 @@ export function CampusModule({
   );
 
   const renderNoInstitution = () => (
-    <div className="mx-auto max-w-lg rounded-3xl border border-[#1c2e4d] bg-[#0b1424] p-8 text-center space-y-4">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/10 text-amber-300">
+    <div className="mx-auto max-w-lg rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-8 text-center space-y-4">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border -[#FBBF24]/35 -[#FBBF24]/10 text-[#FBBF24]">
         <ShieldAlert className="h-6 w-6" aria-hidden="true" />
       </span>
       <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
         No Institution Linked Yet
       </h1>
-      <p className="text-xs leading-relaxed text-slate-400">
+      <p className="text-xs leading-relaxed text-[#A8A29E]">
         Register your college for verification or redeem an invitation code from your campus
         administrator.
       </p>
@@ -127,14 +127,14 @@ export function CampusModule({
         <button
           type="button"
           onClick={() => onNavigate('campus-register')}
-          className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-xs font-semibold text-[#040812] cursor-pointer"
+          className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-xs font-semibold text-[#111111] cursor-pointer"
         >
           Register Institution
         </button>
         <button
           type="button"
           onClick={() => onNavigate('campus-landing')}
-          className="rounded-xl border border-[#1c2e4d] px-5 py-2.5 text-xs font-semibold text-slate-200 cursor-pointer"
+          className="rounded-xl border border-[#2E2E2E] px-5 py-2.5 text-xs font-semibold text-[#F5F5F4] cursor-pointer"
         >
           Redeem Invite Code
         </button>
@@ -143,11 +143,11 @@ export function CampusModule({
   );
 
   const renderRoleDenied = (required: string) => (
-    <div className="mx-auto max-w-lg rounded-3xl border border-rose-500/35 bg-[#0b1424] p-8 text-center">
+    <div className="mx-auto max-w-lg rounded-xl border -[#F87171]/35 bg-[#1A1A1A] p-8 text-center">
       <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
         Restricted Area
       </h1>
-      <p className="mt-2 text-xs text-slate-400">
+      <p className="mt-2 text-xs text-[#A8A29E]">
         Only approved {required} accounts can access this management view.
       </p>
     </div>
@@ -185,7 +185,7 @@ export function CampusModule({
 
     if (loading && !context) {
       return (
-        <div className="py-16 text-center text-sm text-slate-400">
+        <div className="py-16 text-center text-sm text-[#A8A29E]">
           Loading CyberArena Campus workspace…
         </div>
       );
@@ -302,7 +302,7 @@ export function CampusModule({
       {contextError && (
         <div
           role="alert"
-          className="mb-6 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-100"
+          className="mb-6 rounded-xl border -[#FBBF24]/40 -[#FBBF24]/10 px-4 py-3 text-xs leading-relaxed text-[#F5F5F4]"
         >
           {contextError}
         </div>

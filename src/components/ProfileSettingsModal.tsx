@@ -315,7 +315,7 @@ export function ProfileSettingsModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl my-auto rounded-2xl border border-[#1c2e4d] bg-[#070e1b] p-6 sm:p-7 arena-panel-shadow"
+        className="w-full max-w-xl my-auto rounded-xl border border-[#2E2E2E] bg-[#111111] p-6 sm:p-7 arena-panel-shadow"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -334,7 +334,7 @@ export function ProfileSettingsModal({
               >
                 Account Settings
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#A8A29E]">
                 @{user.username} · {user.isDemo ? 'Demo guest session' : user.email}
               </p>
             </div>
@@ -343,21 +343,21 @@ export function ProfileSettingsModal({
             type="button"
             onClick={onClose}
             aria-label="Close account settings"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1c2e4d] text-slate-300 hover:text-white hover:border-[#22d3ee]/50 transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2E2E2E] text-[#A8A29E] hover:text-white hover:border-[#34D399]/50 transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div role="tablist" aria-label="Settings sections" className="mt-6 grid grid-cols-3 gap-1 rounded-lg border border-[#1c2e4d] bg-[#040812] p-1">
+        <div role="tablist" aria-label="Settings sections" className="mt-6 grid grid-cols-3 gap-1 rounded-lg border border-[#2E2E2E] bg-[#111111] p-1">
           <button
             type="button"
             role="tab"
             aria-selected={tab === 'profile'}
             onClick={() => setTab('profile')}
             className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-              tab === 'profile' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
+              tab === 'profile' ? 'bg-[#34D399] #111111]' : 'text-[#A8A29E] hover:text-white'
             }`}
           >
             <User className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -369,7 +369,7 @@ export function ProfileSettingsModal({
             aria-selected={tab === 'security'}
             onClick={() => setTab('security')}
             className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-              tab === 'security' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
+              tab === 'security' ? 'bg-[#34D399] #111111]' : 'text-[#A8A29E] hover:text-white'
             }`}
           >
             <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -381,7 +381,7 @@ export function ProfileSettingsModal({
             aria-selected={tab === 'data'}
             onClick={() => setTab('data')}
             className={`inline-flex items-center justify-center gap-1.5 rounded-md py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-              tab === 'data' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
+              tab === 'data' ? 'bg-[#34D399] #111111]' : 'text-[#A8A29E] hover:text-white'
             }`}
           >
             <Database className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -393,7 +393,7 @@ export function ProfileSettingsModal({
           <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label htmlFor="settings-name" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="settings-name" className="block text-xs font-medium text-[#A8A29E]">
                   Display name
                 </label>
                 <input
@@ -404,11 +404,11 @@ export function ProfileSettingsModal({
                     setName(event.target.value);
                     setProfileStatus(null);
                   }}
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 text-sm text-white focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 />
               </div>
               <div>
-                <label htmlFor="settings-username" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="settings-username" className="block text-xs font-medium text-[#A8A29E]">
                   Username
                 </label>
                 <input
@@ -419,14 +419,14 @@ export function ProfileSettingsModal({
                     setUsername(event.target.value.replace(/^@+/, ''));
                     setProfileStatus(null);
                   }}
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 text-sm text-white focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label htmlFor="settings-role" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="settings-role" className="block text-xs font-medium text-[#A8A29E]">
                   Learning role / goal
                 </label>
                 <input
@@ -438,21 +438,21 @@ export function ProfileSettingsModal({
                     setProfileStatus(null);
                   }}
                   placeholder="SOC Analyst Trainee"
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 />
               </div>
               <div>
-                <label htmlFor="settings-track" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="settings-track" className="block text-xs font-medium text-[#A8A29E]">
                   Primary track
                 </label>
                 <select
                   id="settings-track"
                   value={focusTrack}
                   onChange={(event) => setFocusTrack(event.target.value as CourseTopic)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3 text-sm text-white focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 text-sm text-white focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 >
                   {FOCUS_TRACK_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id} className="bg-[#080e1b]">
+                    <option key={opt.id} value={opt.id} className="bg-[#111111]">
                       {opt.label}
                     </option>
                   ))}
@@ -461,7 +461,7 @@ export function ProfileSettingsModal({
             </div>
 
             <div>
-              <label htmlFor="settings-bio" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="settings-bio" className="block text-xs font-medium text-[#A8A29E]">
                 Bio (optional)
               </label>
               <textarea
@@ -474,12 +474,12 @@ export function ProfileSettingsModal({
                   setProfileStatus(null);
                 }}
                 placeholder="Learning Linux hardening, packet analysis, and defensive scripting."
-                className="mt-1.5 w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                className="mt-1.5 w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
               />
             </div>
 
             <div>
-              <span className="block text-xs font-medium text-slate-300 mb-2">Avatar accent</span>
+              <span className="block text-xs font-medium text-[#A8A29E] mb-2">Avatar accent</span>
               <div className="flex flex-wrap items-center gap-2.5">
                 {ACCENT_KEYS.map((key) => {
                   const style = AVATAR_ACCENT_STYLES[key];
@@ -492,7 +492,7 @@ export function ProfileSettingsModal({
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         active
                           ? `${style.border} ${style.bg} text-white`
-                          : 'border-[#1c2e4d] bg-[#040812] text-slate-400 hover:text-white'
+                          : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] hover:text-white'
                       }`}
                     >
                       <span className={`h-2.5 w-2.5 rounded-full ${style.ring}`} />
@@ -508,14 +508,14 @@ export function ProfileSettingsModal({
                 role="status"
                 className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
                   profileStatus.type === 'success'
-                    ? 'border-[#22d3ee]/40 bg-[#22d3ee]/10 text-cyan-100'
-                    : 'border-amber-400/40 bg-amber-950/30 text-amber-100'
+                    ? 'border-[#34D399]/40 bg-[#34D399]/10 text-[#F5F5F4]'
+                    : '-[#FBBF24]/40 bg-[#1A1A1A]/30 text-[#F5F5F4]'
                 }`}
               >
                 {profileStatus.type === 'success' ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22d3ee]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                 )}
                 <span>{profileStatus.message}</span>
               </div>
@@ -524,20 +524,20 @@ export function ProfileSettingsModal({
             <button
               type="submit"
               disabled={busy}
-              className="min-h-[44px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-60 transition-colors cursor-pointer"
+              className="min-h-[44px] w-full rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {busy ? 'Saving Profile...' : 'Save Profile Changes'}
             </button>
           </form>
         ) : tab === 'data' ? (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#111111]/70 p-4">
               <h3 className="text-sm font-semibold text-white">JSON Progress Backup</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                 Export or restore your local XP, lessons, labs, streaks, and CTF flags as a validated JSON file. Imports are schema-checked before updating your browser state.
               </p>
               {progressSummaryLabel && (
-                <p className="mt-2.5 text-xs font-medium text-cyan-200 tabular-nums">
+                <p className="mt-2.5 text-xs font-medium text-[#34D399] tabular-nums">
                   Current: {progressSummaryLabel}
                 </p>
               )}
@@ -553,7 +553,7 @@ export function ProfileSettingsModal({
                       });
                     }
                   }}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#22d3ee] px-4 text-xs sm:text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#34D399] px-4 text-xs sm:text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Export JSON</span>
@@ -561,9 +561,9 @@ export function ProfileSettingsModal({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-4 text-xs sm:text-sm font-medium text-slate-100 hover:border-[#22d3ee]/60 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-xs sm:text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/60 transition-colors cursor-pointer"
                 >
-                  <Upload className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
+                  <Upload className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
                   <span>Import JSON</span>
                 </button>
                 <input
@@ -580,31 +580,31 @@ export function ProfileSettingsModal({
                   role={dataStatus.type === 'error' ? 'alert' : 'status'}
                   className={`mt-3 flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
                     dataStatus.type === 'success'
-                      ? 'border-[#22d3ee]/40 bg-[#22d3ee]/10 text-cyan-100'
-                      : 'border-rose-400/50 bg-rose-950/30 text-rose-100'
+                      ? 'border-[#34D399]/40 bg-[#34D399]/10 text-[#F5F5F4]'
+                      : '-[#F87171]/50 bg-[#1A1A1A]/30 text-[#F5F5F4]'
                   }`}
                 >
                   {dataStatus.type === 'success' ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22d3ee]" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" aria-hidden="true" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                    <AlertCircle className="h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
                   )}
                   <span>{dataStatus.message}</span>
                 </div>
               )}
             </div>
 
-            <div className="rounded-xl border border-rose-500/35 bg-rose-950/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border -[#F87171]/35 bg-[#1A1A1A]/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-sm font-semibold text-rose-200">Reset Local Progress</h3>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <h3 className="text-sm font-semibold text-[#F87171]">Reset Local Progress</h3>
+                <p className="mt-0.5 text-xs text-[#A8A29E]">
                   Clears your local XP, lessons, labs, streaks, daily missions, and CTF flags from this browser.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setResetModalOpen(true)}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-rose-400/45 bg-rose-500/10 px-3.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border -[#F87171]/45 -[#F87171]/10 px-3.5 text-xs font-semibold text-[#F87171] hover:-[#F87171]/20 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Progress</span>
@@ -614,19 +614,19 @@ export function ProfileSettingsModal({
         ) : (
           <div className="mt-5 space-y-5">
             {user.isDemo ? (
-              <div className="rounded-xl border border-[#1c2e4d] bg-[#0d1628] p-4 text-xs leading-relaxed text-slate-300">
+              <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 text-xs leading-relaxed text-[#A8A29E]">
                 You are currently exploring as <span className="font-semibold text-white">Demo Cadet</span> (local preview only — progress is not synced to Supabase cloud). Sign in or create a Supabase account from the Login screen to sync your progress across devices.
               </div>
             ) : (
               <>
-                <form onSubmit={handleSavePassword} className="space-y-3 rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4">
+                <form onSubmit={handleSavePassword} className="space-y-3 rounded-xl border border-[#2E2E2E] bg-[#111111]/70 p-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-white">Change Password</h3>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={handleGenerateNewPassword}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
                       >
                         {copiedGenerated ? (
                           <>
@@ -644,7 +644,7 @@ export function ProfileSettingsModal({
                         type="button"
                         onClick={() => setShowPasswords((prev) => !prev)}
                         aria-label={showPasswords ? 'Hide passwords' : 'Show passwords'}
-                        className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                        className="text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                       >
                         {showPasswords ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       </button>
@@ -658,7 +658,7 @@ export function ProfileSettingsModal({
                     onKeyUp={handleCapsLockCheck}
                     onKeyDown={handleCapsLockCheck}
                     placeholder="Current password"
-                    className="min-h-[40px] w-full rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                    className="min-h-[40px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 text-xs sm:text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -669,7 +669,7 @@ export function ProfileSettingsModal({
                       onKeyUp={handleCapsLockCheck}
                       onKeyDown={handleCapsLockCheck}
                       placeholder="New password"
-                      className="min-h-[40px] w-full rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      className="min-h-[40px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 text-xs sm:text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     />
                     <input
                       type={showPasswords ? 'text' : 'password'}
@@ -678,17 +678,17 @@ export function ProfileSettingsModal({
                       value={confirmPassword}
                       onChange={(event) => setConfirmPassword(event.target.value)}
                       placeholder="Confirm new password"
-                      className={`min-h-[40px] w-full rounded-lg border bg-[#080e1b] px-3 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                      className={`min-h-[40px] w-full rounded-lg border bg-[#111111] px-3 text-xs sm:text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                         passwordsMatch === false
-                          ? 'border-rose-400/70 focus:border-rose-400 focus:ring-rose-400/25'
+                          ? '-[#F87171]/70 focus:-[#F87171] focus:-[#F87171]/25'
                           : passwordsMatch === true
-                            ? 'border-[#22d3ee]/60 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                            : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                            ? 'border-[#34D399]/60 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                            : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                       }`}
                     />
                   </div>
                   {capsLockOn && (
-                    <p className="flex items-center gap-1.5 text-[11px] text-amber-300">
+                    <p className="flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                       <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                       <span>Caps Lock is turned on.</span>
                     </p>
@@ -699,41 +699,41 @@ export function ProfileSettingsModal({
                     compact
                   />
                   {passwordsMatch === false && (
-                    <p className="text-[11px] text-rose-300">New passwords do not match.</p>
+                    <p className="text-[11px] text-[#F87171]">New passwords do not match.</p>
                   )}
                   {passwordsMatch === true && (
-                    <p className="text-[11px] text-[#22d3ee]">New passwords match.</p>
+                    <p className="text-[11px] text-[#34D399]">New passwords match.</p>
                   )}
                   <button
                     type="submit"
                     disabled={busy}
-                    className="min-h-[38px] rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-50 transition-colors cursor-pointer"
+                    className="min-h-[38px] rounded-lg bg-[#34D399] #111111] hover:bg-[#34D399] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     Update Password
                   </button>
                 </form>
 
                 {isSupabaseMode ? (
-                  <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4">
+                  <div className="rounded-xl border border-[#2E2E2E] bg-[#111111]/70 p-4">
                     <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
-                      <KeyRound className="h-4 w-4 text-[#22d3ee]" />
+                      <KeyRound className="h-4 w-4 text-[#34D399]" />
                       <span>Email Password Recovery</span>
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                       This account uses Supabase Auth. If you ever forget your password, use the{' '}
-                      <span className="text-slate-200 font-medium">Forgot password?</span> link on the sign-in screen to receive a verified reset link at{' '}
-                      <span className="text-[#22d3ee]">{user.email}</span>.
+                      <span className="text-[#F5F5F4] font-medium">Forgot password?</span> link on the sign-in screen to receive a verified reset link at{' '}
+                      <span className="text-[#34D399]">{user.email}</span>.
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-[#1c2e4d] bg-[#040812]/70 p-4 space-y-3">
+                  <div className="rounded-xl border border-[#2E2E2E] bg-[#111111]/70 p-4 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
-                          <KeyRound className="h-4 w-4 text-[#22d3ee]" />
+                          <KeyRound className="h-4 w-4 text-[#34D399]" />
                           <span>Recovery Code</span>
                         </h3>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-[#A8A29E]">
                           Rotating your recovery code invalidates the previous code immediately.
                         </p>
                       </div>
@@ -741,15 +741,15 @@ export function ProfileSettingsModal({
                         type="button"
                         disabled={busy}
                         onClick={handleRegenerateCode}
-                        className="shrink-0 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-3 py-1.5 text-xs font-medium text-slate-100 hover:border-[#22d3ee]/60 disabled:opacity-50 transition-colors cursor-pointer"
+                        className="shrink-0 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/60 disabled:opacity-50 transition-colors cursor-pointer"
                       >
                         Generate New
                       </button>
                     </div>
                     {newRecoveryCode && (
-                      <div className="flex items-center justify-between gap-3 rounded-lg border border-[#22d3ee]/40 bg-[#080e1b] px-3.5 py-2.5">
+                      <div className="flex items-center justify-between gap-3 rounded-lg border border-[#34D399]/40 bg-[#111111] px-3.5 py-2.5">
                         <code
-                          className="text-xs sm:text-sm font-semibold tracking-wider text-[#22d3ee]"
+                          className="text-xs sm:text-sm font-semibold tracking-wider text-[#34D399]"
                           style={{ fontFamily: 'var(--font-mono)' }}
                         >
                           {newRecoveryCode}
@@ -757,9 +757,9 @@ export function ProfileSettingsModal({
                         <button
                           type="button"
                           onClick={handleCopyCode}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-[#22d3ee] cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F5F4] hover:text-[#34D399] cursor-pointer"
                         >
-                          {copiedCode ? <Check className="h-3.5 w-3.5 text-[#22d3ee]" /> : <Copy className="h-3.5 w-3.5" />}
+                          {copiedCode ? <Check className="h-3.5 w-3.5 text-[#34D399]" /> : <Copy className="h-3.5 w-3.5" />}
                           <span>{copiedCode ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
@@ -772,26 +772,26 @@ export function ProfileSettingsModal({
                     role="status"
                     className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
                       passwordStatus.type === 'success'
-                        ? 'border-[#22d3ee]/40 bg-[#22d3ee]/10 text-cyan-100'
-                        : 'border-amber-400/40 bg-amber-950/30 text-amber-100'
+                        ? 'border-[#34D399]/40 bg-[#34D399]/10 text-[#F5F5F4]'
+                        : '-[#FBBF24]/40 bg-[#1A1A1A]/30 text-[#F5F5F4]'
                     }`}
                   >
                     {passwordStatus.type === 'success' ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22d3ee]" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
                     ) : (
-                      <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                     )}
                     <span>{passwordStatus.message}</span>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-rose-500/30 bg-rose-950/15 p-4">
+                <div className="rounded-xl border -[#F87171]/30 bg-[#1A1A1A]/15 p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-rose-200">
+                      <h3 className="text-sm font-semibold text-[#F87171]">
                         {isSupabaseMode ? 'Cloud Account Deletion' : 'Delete Local Account'}
                       </h3>
-                      <p className="mt-0.5 text-xs text-slate-400">
+                      <p className="mt-0.5 text-xs text-[#A8A29E]">
                         {isSupabaseMode
                           ? 'Cloud account deletion requires a server-side admin endpoint (never exposed in browser code). Sign out safely anytime.'
                           : 'Removes this profile and its saved XP/lessons from this browser.'}
@@ -801,7 +801,7 @@ export function ProfileSettingsModal({
                       <button
                         type="button"
                         onClick={() => setDeleteOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/15 transition-colors shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border -[#F87171]/40 px-3 py-1.5 text-xs font-medium text-[#F87171] hover:-[#F87171]/15 transition-colors shrink-0 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>Delete</span>
@@ -815,18 +815,18 @@ export function ProfileSettingsModal({
                         value={deletePassword}
                         onChange={(event) => setDeletePassword(event.target.value)}
                         placeholder="Confirm password to delete"
-                        className="min-h-[38px] flex-1 rounded-lg border border-rose-400/40 bg-[#080e1b] px-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-400/30"
+                        className="min-h-[38px] flex-1 rounded-lg border -[#F87171]/40 bg-[#111111] px-3 text-xs text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 focus:-[#F87171]/30"
                       />
                       <button
                         type="submit"
                         disabled={busy}
-                        className="min-h-[38px] rounded-lg bg-rose-500 px-4 text-xs font-semibold text-white hover:bg-rose-400 disabled:opacity-50 cursor-pointer"
+                        className="min-h-[38px] rounded-lg -[#F87171] px-4 text-xs font-semibold text-white hover:-[#F87171] disabled:opacity-50 cursor-pointer"
                       >
                         Confirm Delete
                       </button>
                     </form>
                   )}
-                  {deleteError && <p className="mt-2 text-xs text-rose-300">{deleteError}</p>}
+                  {deleteError && <p className="mt-2 text-xs text-[#F87171]">{deleteError}</p>}
                 </div>
               </>
             )}

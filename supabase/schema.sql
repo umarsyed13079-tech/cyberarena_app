@@ -19,7 +19,7 @@ create table if not exists public.profiles (
 create table if not exists public.user_progress (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles (id) on delete cascade,
-  item_type text not null check (item_type in ('lesson', 'course_lab', 'room', 'academy_lab', 'ctf', 'daily_challenge')),
+  item_type text not null check (item_type in ('lesson', 'course_lab', 'room', 'academy_lab', 'ctf', 'daily_challenge', 'terminal_mission', 'appsec_challenge')),
   item_id text not null,
   xp_awarded integer not null default 0 check (xp_awarded >= 0),
   completed_at timestamptz not null default now(),
@@ -100,7 +100,7 @@ alter table public.growth_events enable row level security;
 
 -- Core Policies
 create policy "Public profiles are readable" on public.profiles for select using (true);
-create policy "Users update own profile" on public.profiles for update using (auth.uid() = id);
+create policy "Users update own profile" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 
 create policy "Users read own progress" on public.user_progress for select using (auth.uid() = user_id);
 create policy "Users insert own progress" on public.user_progress for insert with check (auth.uid() = user_id);
@@ -113,7 +113,7 @@ create policy "Authenticated users comment" on public.forum_comments for insert 
 create policy "Teams are readable" on public.teams for select using (true);
 create policy "Authenticated users create teams" on public.teams for insert with check (auth.uid() = created_by);
 create policy "Team memberships readable" on public.team_members for select using (true);
-create policy "Users manage own team membership" on public.team_members for all using (auth.uid() = user_id);
+create policy "Users manage own team membership" on public.team_members for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 create policy "Authenticated users report posts" on public.moderation_reports for insert with check (auth.uid() = reported_by);
 create policy "Moderators and admins review reports" on public.moderation_reports for select

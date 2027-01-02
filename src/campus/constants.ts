@@ -47,15 +47,15 @@ export const CAMPUS_PLANS: InstitutionPlan[] = [
 export const STATUS_BADGE_STYLES: Record<VerificationStatus, { label: string; className: string }> = {
   pending: {
     label: 'Pending Verification',
-    className: 'border-amber-400/40 bg-amber-500/12 text-amber-200',
+    className: '-[#FBBF24]/40 -[#FBBF24]/12 -[#FBBF24]',
   },
   approved: {
     label: 'Approved',
-    className: 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200',
+    className: '-[#34D399]/40 -[#34D399]/12 text-[#34D399]',
   },
   rejected: {
     label: 'Rejected',
-    className: 'border-rose-400/40 bg-rose-500/12 text-rose-200',
+    className: '-[#F87171]/40 -[#F87171]/12 text-[#F87171]',
   },
   suspended: {
     label: 'Suspended',

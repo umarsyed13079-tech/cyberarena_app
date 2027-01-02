@@ -25,7 +25,7 @@ const FLOATING_ICONS = [
     depth: 22,
     delay: '0s',
     duration: '5.2s',
-    tint: 'text-[#22d3ee] border-[#22d3ee]/45 shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]',
+    tint: 'text-[#34D399] border-[#34D399]/45 shadow-[0_0_24px_-6px_rgba(52, 211, 153,0.65)]',
   },
   {
     id: 'terminal',
@@ -35,7 +35,7 @@ const FLOATING_ICONS = [
     depth: 16,
     delay: '0.7s',
     duration: '6.1s',
-    tint: 'text-sky-300 border-sky-400/40 shadow-[0_0_22px_-6px_rgba(56,189,248,0.55)]',
+    tint: 'text-[#34D399] border-[#34D399]/40 shadow-[0_0_22px_-6px_rgba(52, 211, 153,0.55)]',
   },
   {
     id: 'code',
@@ -45,7 +45,7 @@ const FLOATING_ICONS = [
     depth: 26,
     delay: '1.2s',
     duration: '5.6s',
-    tint: 'text-indigo-300 border-indigo-400/45 shadow-[0_0_22px_-6px_rgba(129,140,248,0.55)]',
+    tint: 'text-[#34D399] border-[#34D399]/45 shadow-[0_0_22px_-6px_rgba(129,140,248,0.55)]',
   },
   {
     id: 'lock',
@@ -55,7 +55,7 @@ const FLOATING_ICONS = [
     depth: 18,
     delay: '0.4s',
     duration: '6.4s',
-    tint: 'text-cyan-200 border-cyan-400/40 shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]',
+    tint: 'text-[#34D399] border-[#34D399]/40 shadow-[0_0_20px_-6px_rgba(52, 211, 153,0.5)]',
   },
   {
     id: 'network',
@@ -65,7 +65,7 @@ const FLOATING_ICONS = [
     depth: 14,
     delay: '1.6s',
     duration: '5.8s',
-    tint: 'text-blue-300 border-blue-400/40 shadow-[0_0_22px_-6px_rgba(59,130,246,0.55)]',
+    tint: 'text-[#34D399] border-[#34D399]/40 shadow-[0_0_22px_-6px_rgba(52, 211, 153,0.55)]',
   },
   {
     id: 'bug',
@@ -75,7 +75,7 @@ const FLOATING_ICONS = [
     depth: 20,
     delay: '0.9s',
     duration: '6.7s',
-    tint: 'text-emerald-300 border-emerald-400/40 shadow-[0_0_20px_-6px_rgba(52,211,153,0.5)]',
+    tint: '-[#34D399] -[#34D399]/40 shadow-[0_0_20px_-6px_rgba(52,211,153,0.5)]',
   },
 ];
 
@@ -112,14 +112,14 @@ function createGlobeSurfaceTexture(): THREE.CanvasTexture {
   if (ctx) {
     // Deep ocean metallic base
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#071429');
+    grad.addColorStop(0, '#111111');
     grad.addColorStop(0.5, '#091b36');
     grad.addColorStop(1, '#061021');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
     // Crisp lat/lon digital grid
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.14)';
     ctx.lineWidth = 1;
     for (let x = 0; x <= w; x += 32) {
       ctx.beginPath();
@@ -168,9 +168,9 @@ function createGlobeSurfaceTexture(): THREE.CanvasTexture {
         cy * h,
         Math.max(rx * w, ry * h) * 1.45,
       );
-      aura.addColorStop(0, 'rgba(34, 211, 238, 0.26)');
-      aura.addColorStop(0.55, 'rgba(59, 130, 246, 0.10)');
-      aura.addColorStop(1, 'rgba(59, 130, 246, 0)');
+      aura.addColorStop(0, 'rgba(52, 211, 153, 0.26)');
+      aura.addColorStop(0.55, 'rgba(52, 211, 153, 0.10)');
+      aura.addColorStop(1, 'rgba(52, 211, 153, 0)');
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, w, h);
 
@@ -183,7 +183,7 @@ function createGlobeSurfaceTexture(): THREE.CanvasTexture {
         const r = 1.4 + rand() * 2.2;
         ctx.fillStyle =
           rand() > 0.28
-            ? `rgba(34, 211, 238, ${0.45 + rand() * 0.5})`
+            ? `rgba(52, 211, 153, ${0.45 + rand() * 0.5})`
             : `rgba(167, 139, 250, ${0.4 + rand() * 0.45})`;
         ctx.beginPath();
         ctx.arc(px, py, r, 0, Math.PI * 2);
@@ -193,9 +193,9 @@ function createGlobeSurfaceTexture(): THREE.CanvasTexture {
 
     // Bright equatorial data band
     const band = ctx.createLinearGradient(0, h * 0.48, 0, h * 0.52);
-    band.addColorStop(0, 'rgba(34, 211, 238, 0)');
-    band.addColorStop(0.5, 'rgba(34, 211, 238, 0.35)');
-    band.addColorStop(1, 'rgba(34, 211, 238, 0)');
+    band.addColorStop(0, 'rgba(52, 211, 153, 0)');
+    band.addColorStop(0.5, 'rgba(52, 211, 153, 0.35)');
+    band.addColorStop(1, 'rgba(52, 211, 153, 0)');
     ctx.fillStyle = band;
     ctx.fillRect(0, h * 0.48, w, h * 0.04);
   }
@@ -218,11 +218,11 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
     ctx.fillStyle = 'rgba(8, 20, 38, 0.78)';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.65)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
     ctx.lineWidth = 3;
     ctx.strokeRect(3, 3, w - 6, h - 6);
 
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.22)';
     ctx.lineWidth = 1;
     ctx.strokeRect(10, 10, w - 20, h - 20);
 
@@ -232,7 +232,7 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
       for (let r = 18; r <= 54; r += 18) {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
         ctx.stroke();
       }
       ctx.beginPath();
@@ -240,17 +240,17 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
       ctx.lineTo(cx + 58, cy);
       ctx.moveTo(cx, cy - 58);
       ctx.lineTo(cx, cy + 58);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.28)';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.arc(cx, cy, 54, -0.7, 0.15);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.22)';
       ctx.fill();
 
-      ctx.fillStyle = '#67e8f9';
+      ctx.fillStyle = '#6EE7B7';
       for (const [dx, dy] of [
         [20, -18],
         [-28, 12],
@@ -261,7 +261,7 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
         ctx.fill();
       }
     } else if (variant === 'wave') {
-      ctx.strokeStyle = '#22d3ee';
+      ctx.strokeStyle = '#34D399';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let x = 22; x < w - 22; x += 4) {
@@ -285,8 +285,8 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
       heights.forEach((bh, idx) => {
         const bx = 26 + idx * 23;
         const gradBar = ctx.createLinearGradient(0, h - 26 - bh, 0, h - 26);
-        gradBar.addColorStop(0, '#67e8f9');
-        gradBar.addColorStop(1, 'rgba(37, 99, 235, 0.4)');
+        gradBar.addColorStop(0, '#6EE7B7');
+        gradBar.addColorStop(1, 'rgba(52, 211, 153, 0.4)');
         ctx.fillStyle = gradBar;
         ctx.fillRect(bx, h - 26 - bh, 14, bh);
       });
@@ -300,7 +300,7 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
         [136, 98],
         [194, 114],
       ];
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.42)';
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
       ctx.lineWidth = 1.6;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
@@ -313,7 +313,7 @@ function createHoloPanelTexture(variant: 'radar' | 'wave' | 'bars' | 'grid'): TH
         }
       }
       for (const [px, py] of pts) {
-        ctx.fillStyle = '#67e8f9';
+        ctx.fillStyle = '#6EE7B7';
         ctx.beginPath();
         ctx.arc(px, py, 5, 0, Math.PI * 2);
         ctx.fill();
@@ -377,7 +377,7 @@ export function CyberWorldCanvas({
     container.appendChild(canvasEl);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#080e1b', 0.042);
+    scene.fog = new THREE.FogExp2('#111111', 0.042);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
     camera.position.set(0, 0.3, compact ? 9.2 : 8.6);
@@ -394,18 +394,18 @@ export function CyberWorldCanvas({
     }
 
     // Lighting — cinematic cyan / cobalt / indigo 3-point rig
-    const hemiLight = new THREE.HemisphereLight('#38bdf8', '#090f24', 0.95);
+    const hemiLight = new THREE.HemisphereLight('#34D399', '#090f24', 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#7dd3fc', 2.2);
+    const keyLight = new THREE.DirectionalLight('#6EE7B7', 2.2);
     keyLight.position.set(6, 5, 7);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#818cf8', 1.75);
+    const rimLight = new THREE.DirectionalLight('#34D399', 1.75);
     rimLight.position.set(-7, 2.5, -5);
     scene.add(rimLight);
 
-    const coreAccentLight = new THREE.PointLight('#22d3ee', 2.8, 16, 2);
+    const coreAccentLight = new THREE.PointLight('#34D399', 2.8, 16, 2);
     coreAccentLight.position.set(2.4, 1.2, 4.2);
     scene.add(coreAccentLight);
 
@@ -442,7 +442,7 @@ export function CyberWorldCanvas({
     const coreGeo = new THREE.SphereGeometry(R, 48, 36);
     const coreMat = new THREE.MeshPhysicalMaterial({
       map: globeTex,
-      color: '#d8f4ff',
+      color: '#F5F5F4',
       metalness: 0.62,
       roughness: 0.34,
       clearcoat: 0.65,
@@ -459,7 +459,7 @@ export function CyberWorldCanvas({
     const wireEdges = new THREE.WireframeGeometry(wireGeo);
     wireGeo.dispose();
     const wireMat = new THREE.LineBasicMaterial({
-      color: '#22d3ee',
+      color: '#34D399',
       transparent: true,
       opacity: 0.22,
     });
@@ -470,8 +470,8 @@ export function CyberWorldCanvas({
     const haloGeo = new THREE.SphereGeometry(R * 1.18, 40, 32);
     const haloMat = new THREE.ShaderMaterial({
       uniforms: {
-        glowColor: { value: new THREE.Color('#22d3ee') },
-        secondaryColor: { value: new THREE.Color('#6366f1') },
+        glowColor: { value: new THREE.Color('#34D399') },
+        secondaryColor: { value: new THREE.Color('#34D399') },
       },
       vertexShader: `
         varying vec3 vNormal;
@@ -504,9 +504,9 @@ export function CyberWorldCanvas({
 
     // 4. Orbital data rings
     const ringConfigs = [
-      { radius: R * 1.36, tube: 0.016, color: '#22d3ee', rx: 1.18, ry: 0.35, rz: 0.2, speed: 0.26 },
-      { radius: R * 1.56, tube: 0.011, color: '#3b82f6', rx: 0.85, ry: -0.62, rz: 0.4, speed: -0.18 },
-      { radius: R * 1.72, tube: 0.008, color: '#8b5cf6', rx: 1.48, ry: 0.14, rz: -0.5, speed: 0.13 },
+      { radius: R * 1.36, tube: 0.016, color: '#34D399', rx: 1.18, ry: 0.35, rz: 0.2, speed: 0.26 },
+      { radius: R * 1.56, tube: 0.011, color: '#34D399', rx: 0.85, ry: -0.62, rz: 0.4, speed: -0.18 },
+      { radius: R * 1.72, tube: 0.008, color: '#34D399', rx: 1.48, ry: 0.14, rz: -0.5, speed: 0.13 },
     ];
     const orbitalRings: Array<{ mesh: THREE.Mesh; speed: number }> = [];
     const ringMatDispose: THREE.Material[] = [];
@@ -535,7 +535,7 @@ export function CyberWorldCanvas({
     const nodeGeo = new THREE.OctahedronGeometry(0.052, 0);
     const nodeMat = new THREE.MeshStandardMaterial({
       color: '#ffffff',
-      emissive: '#22d3ee',
+      emissive: '#34D399',
       emissiveIntensity: 1.15,
       roughness: 0.2,
       metalness: 0.4,
@@ -547,9 +547,9 @@ export function CyberWorldCanvas({
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     const dummy = new THREE.Object3D();
-    const colorCyan = new THREE.Color('#22d3ee');
-    const colorBlue = new THREE.Color('#60a5fa');
-    const colorViolet = new THREE.Color('#a78bfa');
+    const colorCyan = new THREE.Color('#34D399');
+    const colorBlue = new THREE.Color('#34D399');
+    const colorViolet = new THREE.Color('#34D399');
     const colorEmerald = new THREE.Color('#34d399');
 
     for (let i = 0; i < nodeCount; i++) {
@@ -607,7 +607,7 @@ export function CyberWorldCanvas({
     const arcGeo = new THREE.BufferGeometry();
     arcGeo.setAttribute('position', new THREE.Float32BufferAttribute(arcVertices, 3));
     const arcMat = new THREE.LineBasicMaterial({
-      color: '#38bdf8',
+      color: '#34D399',
       transparent: true,
       opacity: 0.42,
       blending: THREE.AdditiveBlending,
@@ -670,7 +670,7 @@ export function CyberWorldCanvas({
       starPos[i * 3 + 1] = dist * Math.sin(phi) * Math.sin(theta);
       starPos[i * 3 + 2] = -Math.abs(dist * Math.cos(phi)) - 2;
       const tintPick = sRand();
-      const c = tintPick > 0.72 ? colorCyan : tintPick > 0.45 ? colorBlue : new THREE.Color('#e2e8f0');
+      const c = tintPick > 0.72 ? colorCyan : tintPick > 0.45 ? colorBlue : new THREE.Color('#F5F5F4');
       starCol[i * 3] = c.r;
       starCol[i * 3 + 1] = c.g;
       starCol[i * 3 + 2] = c.b;
@@ -702,7 +702,7 @@ export function CyberWorldCanvas({
     const streamGeo = new THREE.BufferGeometry();
     streamGeo.setAttribute('position', new THREE.BufferAttribute(streamPos, 3));
     const streamMat = new THREE.PointsMaterial({
-      color: '#67e8f9',
+      color: '#6EE7B7',
       size: 0.055,
       transparent: true,
       opacity: 0.85,
@@ -713,7 +713,7 @@ export function CyberWorldCanvas({
     worldGroup.add(streamPoints);
 
     // 9. Subtle receding digital cyber floor grid
-    const floorGrid = new THREE.GridHelper(34, 34, '#22d3ee', '#1e3a5f');
+    const floorGrid = new THREE.GridHelper(34, 34, '#34D399', '#1A1A1A');
     floorGrid.position.set(0, -3.65, -2.5);
     const gridMat = floorGrid.material as THREE.Material | THREE.Material[];
     if (Array.isArray(gridMat)) {
@@ -973,9 +973,9 @@ export function CyberWorldCanvas({
         /* Lightweight CSS 3D fallback globe when WebGL is unavailable */
         <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pr-[12%]">
           <div className="relative h-72 w-72 sm:h-96 sm:w-96" style={{ perspective: '1000px' }}>
-            <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#0b2545] via-[#091830] to-[#080e1b] border border-[#22d3ee]/45 shadow-[0_0_90px_-10px_rgba(34,211,238,0.55),inset_0_0_50px_rgba(34,211,238,0.25)]" />
-            <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border-2 border-[#22d3ee]/55 shadow-[0_0_24px_rgba(34,211,238,0.4)]" />
-            <div className="cyber-orbit-ring-2 absolute inset-4 rounded-full border border-indigo-400/50 shadow-[0_0_20px_rgba(129,140,248,0.35)]" />
+            <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#1A1A1A] via-[#091830] to-[#111111] border border-[#34D399]/45 shadow-[0_0_90px_-10px_rgba(52, 211, 153,0.55),inset_0_0_50px_rgba(52, 211, 153,0.25)]" />
+            <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border-2 border-[#34D399]/55 shadow-[0_0_24px_rgba(52, 211, 153,0.4)]" />
+            <div className="cyber-orbit-ring-2 absolute inset-4 rounded-full border border-[#34D399]/50 shadow-[0_0_20px_rgba(129,140,248,0.35)]" />
             <div className="arena-grid-bg absolute inset-8 rounded-full opacity-70" />
           </div>
         </div>
@@ -992,7 +992,7 @@ export function CyberWorldCanvas({
             className={`absolute ${positionClass} will-change-transform`}
           >
             <div
-              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border bg-[#0b1526]/82 ${tint}`}
+              className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border bg-[#111111]/82 ${tint}`}
               style={{
                 animation: `cyber-float ${duration} ease-in-out ${delay} infinite`,
               }}

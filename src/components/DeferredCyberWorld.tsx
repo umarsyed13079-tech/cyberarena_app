@@ -39,9 +39,9 @@ function StaticCyberGlobeFallback({ compact = false }: { compact?: boolean }) {
       aria-hidden="true"
     >
       <div className="relative h-72 w-72 sm:h-96 sm:w-96" style={{ perspective: '1000px' }}>
-        <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#0b2545] via-[#091830] to-[#080e1b] border border-[#22d3ee]/45 shadow-[0_0_90px_-10px_rgba(34,211,238,0.5),inset_0_0_50px_rgba(34,211,238,0.22)]" />
-        <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border-2 border-[#22d3ee]/45 shadow-[0_0_24px_rgba(34,211,238,0.32)]" />
-        <div className="cyber-orbit-ring-2 absolute inset-4 rounded-full border border-indigo-400/45 shadow-[0_0_20px_rgba(129,140,248,0.28)]" />
+        <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#1A1A1A] via-[#091830] to-[#111111] border border-[#34D399]/45" />
+        <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border-2 border-[#34D399]/45" />
+        <div className="cyber-orbit-ring-2 absolute inset-4 rounded-full border border-[#34D399]/45" />
         <div className="arena-grid-bg absolute inset-8 rounded-full opacity-65" />
       </div>
     </div>

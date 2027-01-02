@@ -54,9 +54,9 @@ export function CampusLandingPage({
   return (
     <div className="space-y-12 pb-12">
       {/* Hero */}
-      <section className="rounded-3xl border border-[#1c2e4d] bg-gradient-to-br from-[#0b1424] via-[#0e1b33] to-[#081224] p-7 sm:p-10 shadow-2xl shadow-black/40">
+      <section className="rounded-xl border border-[#2E2E2E] bg-gradient-to-br from-[#1A1A1A] via-[#0e1b33] to-[#111111] p-7 sm:p-10 shadow-2xl shadow-black/40">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
             <Building2 className="h-4 w-4" aria-hidden="true" />
             <span>CyberArena Campus · Institutional Edition</span>
           </div>
@@ -66,7 +66,7 @@ export function CampusLandingPage({
           >
             Run Your Institution’s Cybersecurity Cohorts on CyberArena
           </h1>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#A8A29E]">
             Manage colleges, departments, classes, instructors, and students inside one secure
             multi-tenant platform powered by Supabase Authentication and strict Row Level
             Security. Individual learners keep using CyberArena freely as always.
@@ -76,7 +76,7 @@ export function CampusLandingPage({
             <button
               type="button"
               onClick={() => onNavigate('campus-register')}
-              className="cyber-glow-btn-primary inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-5 py-3 text-sm font-semibold text-[#040812] cursor-pointer"
+              className="cyber-glow-btn-primary inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-3 text-sm font-semibold text-[#111111] cursor-pointer"
             >
               <span>Register Institution</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -86,7 +86,7 @@ export function CampusLandingPage({
               <button
                 type="button"
                 onClick={() => onNavigate('campus-dashboard')}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/12 px-5 py-3 text-sm font-semibold text-cyan-200 hover:border-cyan-300 hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#34D399]/45 bg-[#34D399]/12 px-5 py-3 text-sm font-semibold text-[#34D399] hover:border-[#34D399] hover:text-white transition-colors cursor-pointer"
               >
                 <span>Open Campus Dashboard</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function CampusLandingPage({
               <button
                 type="button"
                 onClick={() => onNavigate('campus-admin')}
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/45 bg-amber-500/12 px-5 py-3 text-sm font-semibold text-amber-200 hover:border-amber-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border -[#FBBF24]/45 -[#FBBF24]/12 px-5 py-3 text-sm font-semibold -[#FBBF24] hover:-[#FBBF24] transition-colors cursor-pointer"
               >
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Super Admin Console</span>
@@ -108,12 +108,12 @@ export function CampusLandingPage({
 
         {/* Active membership banner */}
         {activeMembership && (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#22395f] bg-[#080e1b]/85 px-5 py-4">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#2E2E2E] bg-[#111111]/85 px-5 py-4">
             <div>
-              <p className="text-xs text-slate-400">Your linked institution</p>
+              <p className="text-xs text-[#A8A29E]">Your linked institution</p>
               <p className="mt-0.5 text-sm font-bold text-white">
                 {activeMembership.institution.name}{' '}
-                <span className="font-normal text-slate-400">
+                <span className="font-normal text-[#A8A29E]">
                   · {activeMembership.role.replace('_', ' ')}
                 </span>
               </p>
@@ -130,17 +130,17 @@ export function CampusLandingPage({
       </section>
 
       {/* Join via Invitation Code */}
-      <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-6">
+      <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h2
               className="flex items-center gap-2 text-lg font-bold text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              <KeyRound className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+              <KeyRound className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
               <span>Have a student or teacher invitation code?</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-[#A8A29E]">
               Sign in with your CyberArena Supabase Auth account and redeem your unique college
               code to join your department and classes automatically.
             </p>
@@ -154,14 +154,14 @@ export function CampusLandingPage({
                   onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                   placeholder="STU-ABCD-1234"
                   aria-label="Institution invitation code"
-                  className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-4 py-2.5 text-sm text-cyan-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none uppercase sm:w-52"
+                  className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-4 py-2.5 text-sm text-[#F5F5F4] placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none uppercase sm:w-52"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 />
                 <button
                   type="button"
                   disabled={inviteBusy}
                   onClick={() => void handleJoin()}
-                  className="rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#040812] hover:brightness-110 disabled:opacity-60 transition cursor-pointer whitespace-nowrap"
+                  className="rounded-xl bg-[#34D399] px-5 py-2.5 text-sm font-semibold text-[#111111] hover:brightness-110 disabled:opacity-60 transition cursor-pointer whitespace-nowrap"
                 >
                   {inviteBusy ? 'Joining…' : 'Join Institution'}
                 </button>
@@ -170,7 +170,7 @@ export function CampusLandingPage({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="rounded-xl border border-cyan-400/45 bg-cyan-500/12 px-5 py-2.5 text-sm font-semibold text-cyan-200 hover:text-white cursor-pointer"
+                className="rounded-xl border border-[#34D399]/45 bg-[#34D399]/12 px-5 py-2.5 text-sm font-semibold text-[#34D399] hover:text-white cursor-pointer"
               >
                 Sign In to Redeem Code
               </button>
@@ -180,7 +180,7 @@ export function CampusLandingPage({
         {inviteStatus && (
           <p
             role="status"
-            className={`mt-3 text-xs ${inviteStatus.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+            className={`mt-3 text-xs ${inviteStatus.ok ? 'text-[#34D399]' : 'text-[#F87171]'}`}
           >
             {inviteStatus.text}
           </p>
@@ -232,9 +232,9 @@ export function CampusLandingPage({
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5"
+                className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#34D399]/30 bg-[#34D399]/10 text-[#34D399]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h3
@@ -243,7 +243,7 @@ export function CampusLandingPage({
                 >
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A8A29E]">{item.desc}</p>
               </div>
             );
           })}
@@ -260,7 +260,7 @@ export function CampusLandingPage({
             >
               Institutional Plans (Billing Ready)
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-[#A8A29E]">
               No payment processing is active yet. All newly verified institutions start on Free
               Campus while limits remain configurable by CyberArena administrators.
             </p>
@@ -271,10 +271,10 @@ export function CampusLandingPage({
           {CAMPUS_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-2xl border p-6 flex flex-col ${
+              className={`rounded-xl border p-6 flex flex-col ${
                 plan.id === 'campus_pro'
-                  ? 'border-cyan-400/55 bg-gradient-to-b from-[#0e1d36] to-[#0b1424]'
-                  : 'border-[#1c2e4d] bg-[#0b1424]'
+                  ? 'border-[#34D399]/55 bg-gradient-to-b from-[#0e1d36] to-[#1A1A1A]'
+                  : 'border-[#2E2E2E] bg-[#1A1A1A]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -284,30 +284,30 @@ export function CampusLandingPage({
                 >
                   {plan.name}
                 </h3>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
                   {plan.analyticsTier}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">{plan.description}</p>
-              <ul className="mt-5 space-y-2 text-xs text-slate-200 tabular-nums flex-1">
+              <p className="mt-2 text-xs leading-relaxed text-[#A8A29E]">{plan.description}</p>
+              <ul className="mt-5 space-y-2 text-xs text-[#F5F5F4] tabular-nums flex-1">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   Up to <strong>{plan.maxStudents.toLocaleString()}</strong> students
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   Up to <strong>{plan.maxTeachers.toLocaleString()}</strong> teachers
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   Up to <strong>{plan.maxClasses.toLocaleString()}</strong> classes
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   <strong>{(plan.storageMb / 1024).toFixed(1)} GB</strong> storage quota ready
                 </li>
               </ul>
-              <p className="mt-5 pt-4 border-t border-[#1c2e4d] text-xs font-semibold text-slate-300">
+              <p className="mt-5 pt-4 border-t border-[#2E2E2E] text-xs font-semibold text-[#A8A29E]">
                 {plan.id === 'free_campus'
                   ? '$0 / month — Default on approval'
                   : plan.id === 'campus_pro'

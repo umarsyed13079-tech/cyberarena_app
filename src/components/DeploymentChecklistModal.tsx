@@ -343,12 +343,12 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-cyan-500/30 bg-[#070f1f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
+      <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#34D399]/30 bg-[#111111]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-cyan-500/20 bg-[#050b16] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#34D399]/20 bg-[#111111] px-6 py-5">
           <div>
             <p
-              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#34D399]"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               <Rocket className="h-3.5 w-3.5" />
@@ -361,7 +361,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             >
               Deployment Readiness Checklist
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#A8A29E]">
               Combines live browser diagnostics with copyable local TypeScript &amp; Vite build checks.
             </p>
           </div>
@@ -369,28 +369,28 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             type="button"
             onClick={onClose}
             aria-label="Close deployment checklist"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1d3356] bg-[#0b1424] text-slate-300 hover:border-cyan-400/60 hover:text-white cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/60 hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Progress Bar */}
-        <div className="border-b border-white/[0.06] bg-[#081224] px-6 py-3.5">
+        <div className="border-b border-white/[0.06] bg-[#111111] px-6 py-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2 tabular-nums">
             <span className="font-semibold text-white">
-              Overall Readiness: <span className="text-cyan-300">{overallPercent}%</span>
+              Overall Readiness: <span className="text-[#34D399]">{overallPercent}%</span>
             </span>
-            <span className="text-slate-400">
+            <span className="text-[#A8A29E]">
               {autoPassCount}/{autoChecks.length} browser checks · {manualDoneCount}/{MANUAL_ITEMS.length} manual steps
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#13223b]">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
             <div
               className={`h-full rounded-full transition-transform duration-500 ease-out origin-left ${
                 overallPercent === 100
-                  ? 'bg-emerald-400'
-                  : 'bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500'
+                  ? '-[#34D399]'
+                  : 'bg-[#34D399] hover:bg-[#6EE7B7]'
               }`}
               style={{ transform: `scaleX(${Math.max(overallPercent / 100, 0.02)})` }}
             />
@@ -402,7 +402,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
           {/* Live Automated Browser Diagnostics */}
           <section>
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#34D399] flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4" />
                 Live Browser Diagnostics
               </h3>
@@ -410,7 +410,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
                 type="button"
                 onClick={runLiveBrowserChecks}
                 disabled={isScanning}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1d3356] bg-[#0b1424] px-3 py-1 text-[11px] font-semibold text-slate-200 hover:border-cyan-400/60 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1 text-[11px] font-semibold text-[#F5F5F4] hover:border-[#34D399]/60 disabled:opacity-50 cursor-pointer"
               >
                 <RefreshCw className={`h-3 w-3 ${isScanning ? 'animate-spin' : ''}`} />
                 Re-run
@@ -423,24 +423,24 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
                   key={check.id}
                   className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs ${
                     check.status === 'pass'
-                      ? 'border-emerald-500/35 bg-emerald-500/[0.07]'
+                      ? '-[#34D399]/35 -[#34D399]/[0.07]'
                       : check.status === 'fail'
-                        ? 'border-rose-500/40 bg-rose-500/[0.08]'
-                        : 'border-amber-500/30 bg-amber-500/[0.06]'
+                        ? '-[#F87171]/40 -[#F87171]/[0.08]'
+                        : '-[#FBBF24]/30 -[#FBBF24]/[0.06]'
                   }`}
                 >
                   {check.status === 'pass' ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-[#34D399] shrink-0 mt-0.5" />
                   ) : (
                     <AlertCircle
                       className={`h-4 w-4 shrink-0 mt-0.5 ${
-                        check.status === 'fail' ? 'text-rose-400' : 'text-amber-300'
+                        check.status === 'fail' ? 'text-[#F87171]' : 'text-[#FBBF24]'
                       }`}
                     />
                   )}
                   <div className="min-w-0">
                     <p className="font-semibold text-white">{check.label}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-300 leading-relaxed">{check.detail}</p>
+                    <p className="mt-0.5 text-[11px] text-[#A8A29E] leading-relaxed">{check.detail}</p>
                   </div>
                 </div>
               ))}
@@ -448,8 +448,8 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
           </section>
 
           {/* Honest CLI Note */}
-          <div className="rounded-xl border border-cyan-500/20 bg-[#0b1424] p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
-            <TerminalSquare className="h-4 w-4 text-cyan-300 shrink-0 mt-0.5" />
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-3.5 text-xs text-[#A8A29E] flex items-start gap-2.5">
+            <TerminalSquare className="h-4 w-4 text-[#34D399] shrink-0 mt-0.5" />
             <span>
               Browser apps cannot execute shell commands directly. Run the copyable CLI commands below
               in your terminal (or confirm they passed in AI Studio / Cloudflare build logs) and check each
@@ -462,7 +462,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             const items = MANUAL_ITEMS.filter((i) => i.group === group);
             return (
               <section key={group}>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#A8A29E] mb-2.5">
                   {GROUP_LABELS[group]}
                 </h3>
                 <div className="space-y-2">
@@ -473,8 +473,8 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
                         key={item.id}
                         className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border p-3.5 transition-colors ${
                           checked
-                            ? 'border-emerald-500/35 bg-emerald-500/[0.06]'
-                            : 'border-[#1d3356] bg-[#0b1424]'
+                            ? '-[#34D399]/35 -[#34D399]/[0.06]'
+                            : 'border-[#2E2E2E] bg-[#1A1A1A]'
                         }`}
                       >
                         <label className="flex items-start gap-3 flex-1 min-w-[200px] cursor-pointer">
@@ -482,17 +482,17 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleManual(item.id)}
-                            className="mt-0.5 h-4 w-4 rounded accent-cyan-400 cursor-pointer shrink-0"
+                            className="mt-0.5 h-4 w-4 rounded accent-[#34D399] cursor-pointer shrink-0"
                           />
                           <div>
                             <p
                               className={`text-xs font-bold ${
-                                checked ? 'text-emerald-200 line-through opacity-85' : 'text-white'
+                                checked ? 'text-[#34D399] line-through opacity-85' : 'text-white'
                               }`}
                             >
                               {item.title}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-slate-400 leading-relaxed">
+                            <p className="mt-0.5 text-[11px] text-[#A8A29E] leading-relaxed">
                               {item.description}
                             </p>
                           </div>
@@ -502,14 +502,14 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
                           <button
                             type="button"
                             onClick={() => copyText(item.id, item.command!)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-[#050b16] px-2.5 py-1.5 text-[11px] font-medium text-cyan-200 hover:border-cyan-300 cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#34D399]/30 bg-[#111111] px-2.5 py-1.5 text-[11px] font-medium text-[#34D399] hover:border-[#34D399] cursor-pointer shrink-0"
                             style={{ fontFamily: 'var(--font-mono)' }}
                           >
                             <span>{item.command}</span>
                             {copiedKey === item.id ? (
-                              <Check className="h-3 w-3 text-emerald-400" />
+                              <Check className="h-3 w-3 text-[#34D399]" />
                             ) : (
-                              <Copy className="h-3 w-3 text-slate-400" />
+                              <Copy className="h-3 w-3 text-[#A8A29E]" />
                             )}
                           </button>
                         )}
@@ -523,11 +523,11 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#050b16] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#111111] px-6 py-4">
           <button
             type="button"
             onClick={resetChecklist}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-xs font-semibold text-[#A8A29E] hover:text-white cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Checks
@@ -537,11 +537,11 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             <button
               type="button"
               onClick={copyMarkdownReport}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-4 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#34D399]/40 bg-[#34D399]/10 px-4 py-2 text-xs font-bold text-[#34D399] hover:bg-[#34D399]/20 cursor-pointer"
             >
               {copiedKey === 'report' ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-300" />
+                  <Check className="h-3.5 w-3.5 text-[#34D399]" />
                   Report Copied
                 </>
               ) : (
@@ -554,7 +554,7 @@ export function DeploymentChecklistModal({ open, onClose }: DeploymentChecklistM
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+              className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
             >
               Done
             </button>

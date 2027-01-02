@@ -318,6 +318,7 @@ create index if not exists idx_inst_activity_inst_created on public.institution_
 create or replace function public.campus_set_updated_at()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   new.updated_at := now();
@@ -1205,6 +1206,10 @@ begin
   end if;
 
   select email into v_email from auth.users where id = v_uid;
+
+  if v_email is null or lower(trim(v_email)) <> lower(trim(v_inv.email)) then
+    raise exception 'This invitation code was issued to a different email address.' using errcode = '42501';
+  end if;
 
   insert into public.institution_members (
     institution_id, user_id, role, status, department_id, student_code, email

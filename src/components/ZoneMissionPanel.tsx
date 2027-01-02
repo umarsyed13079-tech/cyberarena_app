@@ -102,7 +102,7 @@ export function ZoneMissionPanel({
   };
 
   return (
-    <div className="cyber-stage-in rounded-2xl border border-[#243d67] bg-[#081020]/94 p-5 sm:p-6 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85)]">
+    <div className="cyber-stage-in rounded-xl border border-[#243d67] bg-[#081020]/94 p-5 sm:p-6 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85)]">
       {/* Zone Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#1b2e4d] pb-5">
         <div className="min-w-0">
@@ -110,7 +110,7 @@ export function ZoneMissionPanel({
             <button
               type="button"
               onClick={onBackToOverview}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#22395f] bg-[#0d1729] px-3 text-xs font-medium text-slate-300 hover:border-[#22d3ee]/60 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 text-xs font-medium text-[#A8A29E] hover:border-[#34D399]/60 hover:text-white transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All Zones</span>
@@ -126,11 +126,11 @@ export function ZoneMissionPanel({
           >
             {zone.name}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-300 max-w-2xl">
+          <p className="mt-1.5 text-sm leading-relaxed text-[#A8A29E] max-w-2xl">
             {zone.description}
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A8A29E]">
             {zone.topics.map((topic, idx) => (
               <span key={topic} className="inline-flex items-center gap-2">
                 {idx > 0 && <span aria-hidden="true">·</span>}
@@ -141,8 +141,8 @@ export function ZoneMissionPanel({
         </div>
 
         {/* Zone Progress Summary */}
-        <div className="shrink-0 rounded-xl border border-[#1d3152] bg-[#0c1628] p-4 min-w-[210px]">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="shrink-0 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 min-w-[210px]">
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Zone Progress</span>
             <span className={`font-mono font-semibold tabular-nums ${zone.accentTextClass}`}>
               {zonePercent}%
@@ -157,7 +157,7 @@ export function ZoneMissionPanel({
               }}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-300 tabular-nums">
+          <p className="mt-2 text-xs text-[#A8A29E] tabular-nums">
             {completedCount} of {rooms.length} missions cleared
           </p>
         </div>
@@ -165,12 +165,12 @@ export function ZoneMissionPanel({
 
       {/* LOCKED STATE */}
       {!isUnlocked ? (
-        <div className="mt-6 rounded-2xl border border-amber-400/35 bg-[#101829] p-6 sm:p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/45 bg-amber-400/10 text-amber-300">
+        <div className="mt-6 rounded-xl border -[#FBBF24]/35 bg-[#101829] p-6 sm:p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border -[#FBBF24]/45 -[#FBBF24]/10 text-[#FBBF24]">
             <Lock className="h-7 w-7" />
           </div>
           <h3 className="mt-4 text-xl font-bold text-white">{zone.name} Is Locked</h3>
-          <p className="mt-2 text-sm text-slate-300 max-w-md mx-auto">
+          <p className="mt-2 text-sm text-[#A8A29E] max-w-md mx-auto">
             {zone.unlockRequirementLabel}. Complete missions in unlocked zones to earn XP, or unlock
             this zone now in open training mode.
           </p>
@@ -178,7 +178,7 @@ export function ZoneMissionPanel({
             <button
               type="button"
               onClick={() => onUnlockEarly(zone.id)}
-              className="cyber-glow-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#22d3ee] to-sky-400 px-6 text-sm font-bold text-[#080e1b] cursor-pointer"
+              className="cyber-glow-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-6 text-sm font-bold text-[#111111] cursor-pointer"
             >
               <Unlock className="h-4 w-4" />
               <span>Unlock Zone Now</span>
@@ -186,7 +186,7 @@ export function ZoneMissionPanel({
             <button
               type="button"
               onClick={onBackToOverview}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#28426e] bg-[#0a1324] px-5 text-sm font-medium text-white hover:border-[#22d3ee]/60 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-5 text-sm font-medium text-white hover:border-[#34D399]/60 cursor-pointer"
             >
               <span>Return to Command Hub</span>
             </button>
@@ -200,7 +200,7 @@ export function ZoneMissionPanel({
               <h3 className="text-sm font-semibold text-white">
                 Available Missions ({rooms.length})
               </h3>
-              <span className="text-xs text-slate-400">Click any card to launch full room</span>
+              <span className="text-xs text-[#A8A29E]">Click any card to launch full room</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -216,10 +216,10 @@ export function ZoneMissionPanel({
                 return (
                   <div
                     key={room.id}
-                    className={`flex flex-col rounded-2xl border p-4 transition-all ${
+                    className={`flex flex-col rounded-xl border p-4 transition-all ${
                       prog.completed
-                        ? 'border-emerald-400/45 bg-[#0b1925]'
-                        : 'border-[#1d3152] bg-[#0d1628] hover:border-[#22d3ee]/55'
+                        ? '-[#34D399]/45 bg-[#0b1925]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A] hover:border-[#34D399]/55'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
@@ -229,10 +229,10 @@ export function ZoneMissionPanel({
                       <span
                         className={
                           prog.completed
-                            ? 'font-semibold text-emerald-400'
+                            ? 'font-semibold text-[#34D399]'
                             : prog.doneTasks > 0
-                              ? 'text-[#22d3ee]'
-                              : 'text-slate-400'
+                              ? 'text-[#34D399]'
+                              : 'text-[#A8A29E]'
                         }
                       >
                         {statusLabel}
@@ -242,19 +242,19 @@ export function ZoneMissionPanel({
                     <h4 className="mt-2 text-base font-bold text-white leading-snug">
                       {room.title}
                     </h4>
-                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-400 line-clamp-2">
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#A8A29E] line-clamp-2">
                       {room.description}
                     </p>
 
-                    <div className="mt-3 flex items-center gap-3 text-[11px] text-slate-300 tabular-nums">
+                    <div className="mt-3 flex items-center gap-3 text-[11px] text-[#A8A29E] tabular-nums">
                       <span>{room.difficulty}</span>
-                      <span aria-hidden="true" className="text-slate-600">·</span>
+                      <span aria-hidden="true" className="text-[#A8A29E]">·</span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-slate-400" />
+                        <Clock className="h-3 w-3 text-[#A8A29E]" />
                         {room.estimatedMinutes}m
                       </span>
-                      <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span className="inline-flex items-center gap-1 text-[#22d3ee] font-semibold">
+                      <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+                      <span className="inline-flex items-center gap-1 text-[#34D399] font-semibold">
                         <Zap className="h-3 w-3" />
                         {roomXp} XP
                       </span>
@@ -276,8 +276,8 @@ export function ZoneMissionPanel({
                       onClick={() => onStartMission(room.slug)}
                       className={`mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl text-xs font-bold tracking-wide transition-colors cursor-pointer ${
                         prog.completed
-                          ? 'border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20'
-                          : 'bg-[#22d3ee] text-[#080e1b] hover:bg-cyan-300'
+                          ? 'border -[#34D399]/40 -[#34D399]/10 text-[#34D399] hover:-[#34D399]/20'
+                          : 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7]'
                       }`}
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
@@ -297,7 +297,7 @@ export function ZoneMissionPanel({
 
           {/* Right: Interactive Quick Zone Drill */}
           <div className="xl:col-span-5">
-            <div className={`rounded-2xl border ${zone.accentBorderClass} bg-[#0a1324] p-5 h-full flex flex-col`}>
+            <div className={`rounded-xl border ${zone.accentBorderClass} bg-[#111111] p-5 h-full flex flex-col`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className={`text-xs font-semibold ${zone.accentTextClass}`}>
@@ -307,28 +307,28 @@ export function ZoneMissionPanel({
                 </div>
                 <span
                   className={`font-mono text-xs font-bold tabular-nums ${
-                    isDrillCompleted ? 'text-emerald-400' : 'text-[#22d3ee]'
+                    isDrillCompleted ? 'text-[#34D399]' : 'text-[#34D399]'
                   }`}
                 >
                   {isDrillCompleted ? 'CLEARED' : `+${zone.drill.xpReward} XP`}
                 </span>
               </div>
 
-              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-300">
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#A8A29E]">
                 {zone.drill.prompt}
               </p>
 
               {/* Simulated Artifact / Terminal */}
-              <div className="mt-4 overflow-hidden rounded-xl border border-[#1d3152] bg-[#050b16]">
-                <div className="flex items-center justify-between border-b border-[#162742] bg-[#0c1628] px-3.5 py-2 text-[11px] font-mono text-slate-300">
+              <div className="mt-4 overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
+                <div className="flex items-center justify-between border-b border-[#162742] bg-[#1A1A1A] px-3.5 py-2 text-[11px] font-mono text-[#A8A29E]">
                   <span className="inline-flex items-center gap-1.5">
                     <TerminalSquare className={`h-3.5 w-3.5 ${zone.accentTextClass}`} />
                     {zone.drill.artifactLabel}
                   </span>
                 </div>
-                <div className="p-3.5 font-mono text-[11px] sm:text-xs text-slate-200 space-y-1 overflow-x-auto">
+                <div className="p-3.5 font-mono text-[11px] sm:text-xs text-[#F5F5F4] space-y-1 overflow-x-auto">
                   {zone.drill.artifactLines.map((line, i) => (
-                    <p key={i} className="whitespace-pre text-slate-300">
+                    <p key={i} className="whitespace-pre text-[#A8A29E]">
                       {line}
                     </p>
                   ))}
@@ -336,9 +336,9 @@ export function ZoneMissionPanel({
                   {zone.drill.mode === 'terminal' &&
                     shellHistory.map((entry, idx) => (
                       <div key={`${entry.cmd}-${idx}`} className="pt-2 border-t border-[#122038]">
-                        <p className="text-[#22d3ee]">$ {entry.cmd}</p>
+                        <p className="text-[#34D399]">$ {entry.cmd}</p>
                         {entry.out.map((o, oi) => (
-                          <p key={oi} className="pl-2 text-emerald-300">
+                          <p key={oi} className="pl-2 text-[#34D399]">
                             {o}
                           </p>
                         ))}
@@ -354,7 +354,7 @@ export function ZoneMissionPanel({
                           key={cmd}
                           type="button"
                           onClick={() => runShellCommand(cmd)}
-                          className="rounded-md border border-[#22395f] bg-[#0e192d] px-2 py-1 font-mono text-[10px] text-slate-200 hover:border-[#22d3ee] hover:text-[#22d3ee] cursor-pointer"
+                          className="rounded-md border border-[#2E2E2E] bg-[#0e192d] px-2 py-1 font-mono text-[10px] text-[#F5F5F4] hover:border-[#34D399] hover:text-[#34D399] cursor-pointer"
                         >
                           {cmd}
                         </button>
@@ -364,18 +364,18 @@ export function ZoneMissionPanel({
                       onSubmit={handleShellSubmit}
                       className="flex items-center gap-2 border-t border-[#162742] px-3 py-2"
                     >
-                      <span className="font-mono text-xs text-emerald-400">$</span>
+                      <span className="font-mono text-xs text-[#34D399]">$</span>
                       <input
                         type="text"
                         value={shellInput}
                         onChange={(e) => setShellInput(e.target.value)}
                         placeholder="Type simulated command"
                         aria-label="Simulated Linux drill terminal input"
-                        className="flex-1 bg-transparent font-mono text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                        className="flex-1 bg-transparent font-mono text-xs text-white placeholder:text-[#A8A29E] focus:outline-none"
                       />
                       <button
                         type="submit"
-                        className="text-xs font-semibold text-[#22d3ee] hover:text-cyan-200 cursor-pointer"
+                        className="text-xs font-semibold text-[#34D399] hover:text-[#34D399] cursor-pointer"
                       >
                         Run
                       </button>
@@ -392,7 +392,7 @@ export function ZoneMissionPanel({
                       key={choice}
                       type="button"
                       onClick={() => checkAnswer(choice)}
-                      className="min-h-[42px] rounded-xl border border-[#233b63] bg-[#0d1729] px-3 font-mono text-xs font-semibold text-white hover:border-[#22d3ee] hover:text-[#22d3ee] transition-colors cursor-pointer"
+                      className="min-h-[42px] rounded-xl border border-[#233b63] bg-[#1A1A1A] px-3 font-mono text-xs font-semibold text-white hover:border-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
                     >
                       {choice}
                     </button>
@@ -409,11 +409,11 @@ export function ZoneMissionPanel({
                     }}
                     placeholder="Enter answer..."
                     aria-label="Zone drill answer input"
-                    className="flex-1 min-h-[42px] rounded-xl border border-[#233b63] bg-[#050b16] px-3.5 font-mono text-xs text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none"
+                    className="flex-1 min-h-[42px] rounded-xl border border-[#233b63] bg-[#111111] px-3.5 font-mono text-xs text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="min-h-[42px] rounded-xl bg-[#22d3ee] px-4 text-xs font-bold text-[#080e1b] hover:bg-cyan-300 cursor-pointer"
+                    className="min-h-[42px] rounded-xl bg-[#34D399] px-4 text-xs font-bold text-[#111111] hover:bg-[#6EE7B7] cursor-pointer"
                   >
                     Verify
                   </button>
@@ -422,17 +422,17 @@ export function ZoneMissionPanel({
 
               {/* Feedback */}
               {drillFeedback === 'correct' && (
-                <div className="mt-4 rounded-xl border border-emerald-400/40 bg-emerald-400/10 p-3 text-xs text-emerald-200 space-y-1">
-                  <p className="flex items-center gap-1.5 font-semibold text-emerald-300">
+                <div className="mt-4 rounded-xl border -[#34D399]/40 -[#34D399]/10 p-3 text-xs text-[#34D399] space-y-1">
+                  <p className="flex items-center gap-1.5 font-semibold text-[#34D399]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>{zone.drill.successMessage}</span>
                   </p>
-                  <p className="text-slate-200 leading-relaxed">{zone.drill.explanation}</p>
+                  <p className="text-[#F5F5F4] leading-relaxed">{zone.drill.explanation}</p>
                 </div>
               )}
 
               {drillFeedback === 'wrong' && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-400/10 p-3 text-xs text-rose-300">
+                <div className="mt-4 flex items-center gap-2 rounded-xl border -[#F87171]/40 -[#F87171]/10 p-3 text-xs text-[#F87171]">
                   <XCircle className="h-4 w-4 shrink-0" />
                   <span>Not quite yet — check the simulated output or view the hint.</span>
                 </div>
@@ -443,7 +443,7 @@ export function ZoneMissionPanel({
                 <button
                   type="button"
                   onClick={() => setShowHint((h) => !h)}
-                  className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#22d3ee] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
                   <span>{showHint ? 'Hide Hint' : 'Need a hint?'}</span>
@@ -461,7 +461,7 @@ export function ZoneMissionPanel({
               </div>
 
               {showHint && (
-                <p className="mt-2 rounded-lg border border-[#1d3152] bg-[#0d1729] px-3 py-2 text-xs text-slate-300">
+                <p className="mt-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-xs text-[#A8A29E]">
                   Hint: {zone.drill.hint}
                 </p>
               )}

@@ -72,24 +72,24 @@ export function AcademyLabWorkspace({
   return (
     <div className="space-y-6">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-500/25 bg-[#0b1424] px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#34D399]/25 bg-[#1A1A1A] px-5 py-4">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs font-semibold text-[#F5F5F4] hover:border-[#34D399] cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back
           </button>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span className="text-cyan-300" style={{ fontFamily: 'var(--font-mono)' }}>
+              <span className="text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                 {isMystery ? 'MYSTERY LAB' : lab.code}
               </span>
-              <span className="text-slate-400">·</span>
-              <span className="text-purple-300">{hideCategory ? 'Category Hidden' : lab.category}</span>
-              <span className="text-slate-400">·</span>
-              <span className="text-slate-300">{lab.tier}</span>
+              <span className="text-[#A8A29E]">·</span>
+              <span className="text-[#34D399]">{hideCategory ? 'Category Hidden' : lab.category}</span>
+              <span className="text-[#A8A29E]">·</span>
+              <span className="text-[#A8A29E]">{lab.tier}</span>
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-white truncate" style={{ fontFamily: 'var(--font-display)' }}>
               {lab.title}
@@ -98,7 +98,7 @@ export function AcademyLabWorkspace({
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200 tabular-nums">
+          <span className="inline-flex items-center gap-1 rounded-lg border border-[#34D399]/35 bg-[#34D399]/10 px-3 py-1.5 text-xs font-bold text-[#34D399] tabular-nums">
             <Zap className="h-3.5 w-3.5" />
             {lab.xp} XP (+{lab.noHintBonusXp} bonus)
           </span>
@@ -108,8 +108,8 @@ export function AcademyLabWorkspace({
             aria-label="Toggle bookmark"
             className={`rounded-xl border p-2 cursor-pointer ${
               isBookmarked
-                ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
-                : 'border-[#1d3356] bg-[#060b16] text-slate-400'
+                ? '-[#FBBF24]/50 -[#FBBF24]/15 text-[#FBBF24]'
+                : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
             }`}
           >
             <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -121,15 +121,15 @@ export function AcademyLabWorkspace({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left: Mission Brief + Live Simulated Vulnerable App */}
         <div className="xl:col-span-7 space-y-5">
-          <div className="rounded-2xl border border-cyan-500/20 bg-[#0b1424] p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#34D399] mb-2">
               {isMystery ? 'Blind Mission Brief' : 'Mission Objective'}
             </p>
-            <p className="text-sm leading-relaxed text-slate-200">
+            <p className="text-sm leading-relaxed text-[#F5F5F4]">
               {isMystery && MYSTERY_MISSIONS[lab.id] ? MYSTERY_MISSIONS[lab.id] : lab.missionObjective}
             </p>
             {!isMystery && (
-              <p className="mt-2 text-xs text-slate-400">{lab.description}</p>
+              <p className="mt-2 text-xs text-[#A8A29E]">{lab.description}</p>
             )}
           </div>
 
@@ -145,14 +145,14 @@ export function AcademyLabWorkspace({
           {/* Submission Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-cyan-500/25 bg-[#0b1424] p-5 space-y-3"
+            className="rounded-xl border border-[#34D399]/25 bg-[#1A1A1A] p-5 space-y-3"
           >
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-wider text-white">
                 {lab.answerPrompt}
               </label>
               {isCompleted && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#34D399]">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Solved
                 </span>
               )}
@@ -163,12 +163,12 @@ export function AcademyLabWorkspace({
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
                 placeholder={lab.answerPlaceholder}
-                className="flex-1 rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="flex-1 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
                 style={{ fontFamily: 'var(--font-mono)' }}
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-xs font-bold text-[#040812] cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-xs font-bold text-[#111111] cursor-pointer shrink-0"
               >
                 <Send className="h-3.5 w-3.5" /> Verify
               </button>
@@ -177,8 +177,8 @@ export function AcademyLabWorkspace({
               <p
                 className={`rounded-xl border p-3 text-xs ${
                   feedback.ok
-                    ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                    : 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                    ? '-[#34D399]/40 -[#34D399]/10 text-[#34D399]'
+                    : '-[#F87171]/40 -[#F87171]/10 text-[#F87171]'
                 }`}
               >
                 {feedback.text}
@@ -187,14 +187,14 @@ export function AcademyLabWorkspace({
           </form>
 
           {/* Progressive Hint System */}
-          <div className="rounded-2xl border border-amber-500/25 bg-[#0b1424] p-5 space-y-3">
+          <div className="rounded-xl border -[#FBBF24]/25 bg-[#1A1A1A] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FBBF24] flex items-center gap-1.5">
                 <Lightbulb className="h-4 w-4" />
                 Progressive Hints ({hintsRevealedCount}/3)
               </h3>
               {hintsRevealedCount === 0 && !isCompleted && (
-                <span className="text-[10px] font-semibold text-emerald-300">
+                <span className="text-[10px] font-semibold text-[#34D399]">
                   +{lab.noHintBonusXp} XP intact
                 </span>
               )}
@@ -204,16 +204,16 @@ export function AcademyLabWorkspace({
               (label, idx) => {
                 const revealed = hintsRevealedCount > idx;
                 return (
-                  <div key={label} className="rounded-xl border border-white/[0.06] bg-[#070f1f] p-3">
-                    <p className="text-[11px] font-bold text-slate-300">{label}</p>
+                  <div key={label} className="rounded-xl border border-white/[0.06] bg-[#111111] p-3">
+                    <p className="text-[11px] font-bold text-[#A8A29E]">{label}</p>
                     {revealed ? (
-                      <p className="mt-1 text-xs text-amber-100 leading-relaxed">{lab.hints[idx]}</p>
+                      <p className="mt-1 text-xs text-[#F5F5F4] leading-relaxed">{lab.hints[idx]}</p>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onRevealHint(lab.id)}
                         disabled={idx > hintsRevealedCount}
-                        className="mt-1.5 rounded-lg border border-amber-400/35 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-200 disabled:opacity-40 cursor-pointer"
+                        className="mt-1.5 rounded-lg border -[#FBBF24]/35 -[#FBBF24]/10 px-3 py-1 text-[11px] font-semibold -[#FBBF24] disabled:opacity-40 cursor-pointer"
                       >
                         Reveal Hint {idx + 1}
                       </button>
@@ -225,16 +225,16 @@ export function AcademyLabWorkspace({
           </div>
 
           {/* Final Educational Explanation */}
-          <div className="rounded-2xl border border-purple-500/25 bg-[#0b1424] p-5 space-y-3">
+          <div className="rounded-xl border border-[#2E2E2E]/25 bg-[#1A1A1A] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-purple-200 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#34D399] flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4" /> Solution & Defense Breakdown
               </h3>
               {!showSolution && (
                 <button
                   type="button"
                   onClick={() => setShowSolution(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-300 hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#34D399] hover:text-white cursor-pointer"
                 >
                   <Eye className="h-3 w-3" /> Show
                 </button>
@@ -242,17 +242,17 @@ export function AcademyLabWorkspace({
             </div>
 
             {showSolution ? (
-              <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
+              <div className="space-y-3 text-xs text-[#A8A29E] leading-relaxed">
                 <p><strong className="text-white">What happened:</strong> {lab.solutionExplanation.whatHappened}</p>
                 <p><strong className="text-white">Why it happened:</strong> {lab.solutionExplanation.whyItHappened}</p>
-                <p><strong className="text-emerald-300">How to prevent:</strong> {lab.solutionExplanation.howToPrevent}</p>
-                <pre className="overflow-x-auto rounded-xl border border-emerald-500/25 bg-[#040812] p-3 text-[11px] text-emerald-200" style={{ fontFamily: 'var(--font-mono)' }}>
+                <p><strong className="text-[#34D399]">How to prevent:</strong> {lab.solutionExplanation.howToPrevent}</p>
+                <pre className="overflow-x-auto rounded-xl border -[#34D399]/25 bg-[#111111] p-3 text-[11px] text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                   {lab.solutionExplanation.secureCodeExample}
                 </pre>
               </div>
             ) : (
-              <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-purple-300" />
+              <p className="text-xs text-[#A8A29E] flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#34D399]" />
                 Solve the lab to unlock the complete defensive analysis automatically.
               </p>
             )}

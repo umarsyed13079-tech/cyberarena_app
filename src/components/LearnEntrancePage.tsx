@@ -154,19 +154,19 @@ export function LearnEntrancePage({
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] bg-[#060b16] text-slate-100">
+    <div className="relative min-h-[calc(100vh-4rem)] bg-[#111111] text-[#F5F5F4]">
       {/* MISSION COMPLETION CELEBRATION TOAST */}
       {celebration && (
         <div
           role="status"
-          className="fixed bottom-6 right-5 z-50 arena-toast-in flex items-center gap-3 rounded-2xl border border-emerald-400/60 bg-[#081a1c]/96 px-5 py-3.5 shadow-[0_18px_48px_-12px_rgba(16,185,129,0.55)]"
+          className="fixed bottom-6 right-5 z-50 arena-toast-in flex items-center gap-3 rounded-xl border -[#34D399]/60 bg-[#081a1c]/96 px-5 py-3.5"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/50 bg-emerald-400/15 text-emerald-300">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border -[#34D399]/50 -[#34D399]/15 text-[#34D399]">
             <CheckCircle2 className="h-5 w-5" />
           </span>
           <div>
             <p className="text-sm font-bold text-white">{celebration.label}</p>
-            <p className="font-mono text-xs font-semibold text-emerald-300">
+            <p className="font-mono text-xs font-semibold text-[#34D399]">
               +{celebration.xp} XP added to your profile
             </p>
           </div>
@@ -174,7 +174,7 @@ export function LearnEntrancePage({
             type="button"
             onClick={() => setCelebration(null)}
             aria-label="Dismiss notification"
-            className="ml-2 text-slate-400 hover:text-white cursor-pointer"
+            className="ml-2 text-[#A8A29E] hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -187,7 +187,7 @@ export function LearnEntrancePage({
           {/* Identity + Command Hub Title */}
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#22d3ee]/45 bg-[#0e1b30] shadow-[0_0_20px_-6px_rgba(34,211,238,0.65)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#34D399]/45 bg-[#0e1b30]">
                 <BrandMark className="h-5 w-5" />
               </span>
               <div className="min-w-0 leading-tight">
@@ -197,14 +197,14 @@ export function LearnEntrancePage({
                 >
                   3D Training World
                 </h1>
-                <p className="text-[11px] text-slate-400 truncate">
+                <p className="text-[11px] text-[#A8A29E] truncate">
                   {user ? `${user.name} · @${user.username}` : (
                     <>
                       Guest Command ·{' '}
                       <button
                         type="button"
                         onClick={onOpenLogin}
-                        className="text-[#22d3ee] hover:underline cursor-pointer"
+                        className="text-[#34D399] hover:underline cursor-pointer"
                       >
                         Sign in
                       </button>
@@ -217,9 +217,9 @@ export function LearnEntrancePage({
             <button
               type="button"
               onClick={() => setShowBadgesDrawer((v) => !v)}
-              className="lg:hidden inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#22395f] bg-[#0d1729] px-3 text-xs font-medium text-slate-200 cursor-pointer"
+              className="lg:hidden inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 text-xs font-medium text-[#F5F5F4] cursor-pointer"
             >
-              <Award className="h-3.5 w-3.5 text-[#22d3ee]" />
+              <Award className="h-3.5 w-3.5 text-[#34D399]" />
               <span className="tabular-nums">
                 {unlockedBadgesCount}/{worldBadges.length}
               </span>
@@ -229,49 +229,49 @@ export function LearnEntrancePage({
           {/* Live Gamification Strip */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs tabular-nums">
             <div className="flex items-center gap-2 min-w-[140px]">
-              <Trophy className="h-4 w-4 text-[#22d3ee] shrink-0" />
+              <Trophy className="h-4 w-4 text-[#34D399] shrink-0" />
               <div className="flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-white">Lv {levelInfo.level}</span>
-                  <span className="font-mono text-[#22d3ee]">{totalXp} XP</span>
+                  <span className="font-mono text-[#34D399]">{totalXp} XP</span>
                 </div>
-                <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-[#13223b]">
+                <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-[#2E2E2E]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#22d3ee] to-indigo-400 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#34D399] transition-all duration-500"
                     style={{ width: `${levelProgressPct}%` }}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-slate-200">
-              <Flame className="h-4 w-4 text-emerald-400" />
+            <div className="flex items-center gap-1.5 text-[#F5F5F4]">
+              <Flame className="h-4 w-4 text-[#34D399]" />
               <span className="font-semibold">{streak}d</span>
-              <span className="text-slate-400">streak</span>
+              <span className="text-[#A8A29E]">streak</span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-slate-200">
-              <Globe className="h-4 w-4 text-sky-300" />
+            <div className="flex items-center gap-1.5 text-[#F5F5F4]">
+              <Globe className="h-4 w-4 text-[#34D399]" />
               <span className="font-semibold">
                 {unlockedZonesCount}/{TRAINING_ZONES.length}
               </span>
-              <span className="text-slate-400">zones</span>
+              <span className="text-[#A8A29E]">zones</span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-slate-200">
+            <div className="flex items-center gap-1.5 text-[#F5F5F4]">
               <Layers className="h-4 w-4 text-violet-300" />
               <span className="font-semibold">
                 {completedRoomsCount}/{TRAINING_ROOMS.length}
               </span>
-              <span className="text-slate-400">rooms</span>
+              <span className="text-[#A8A29E]">rooms</span>
             </div>
 
             <button
               type="button"
               onClick={() => setShowBadgesDrawer((v) => !v)}
-              className="hidden lg:inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#243c64] bg-[#0e1a2e] px-3 font-medium text-slate-200 hover:border-[#22d3ee]/60 hover:text-white transition-colors cursor-pointer"
+              className="hidden lg:inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#243c64] bg-[#0e1a2e] px-3 font-medium text-[#F5F5F4] hover:border-[#34D399]/60 hover:text-white transition-colors cursor-pointer"
             >
-              <Award className="h-3.5 w-3.5 text-[#22d3ee]" />
+              <Award className="h-3.5 w-3.5 text-[#34D399]" />
               <span>
                 Badges ({unlockedBadgesCount}/{worldBadges.length})
               </span>
@@ -280,15 +280,15 @@ export function LearnEntrancePage({
         </div>
 
         {/* Zone Quick-Switch Bar */}
-        <div className="border-t border-[#13223b] bg-[#070d1b]">
+        <div className="border-t border-[#2E2E2E] bg-[#070d1b]">
           <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8 py-2.5">
             <button
               type="button"
               onClick={() => setActiveZone(null)}
               className={`min-h-[36px] shrink-0 rounded-lg border px-3.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 activeZone === null
-                  ? 'border-[#22d3ee] bg-[#22d3ee]/16 text-[#22d3ee]'
-                  : 'border-[#1d3152] bg-[#0d1628] text-slate-300 hover:border-[#22d3ee]/50 hover:text-white'
+                  ? 'border-[#34D399] bg-[#34D399]/16 text-[#34D399]'
+                  : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/50 hover:text-white'
               }`}
             >
               Command Hub
@@ -308,18 +308,18 @@ export function LearnEntrancePage({
                     isSelected
                       ? `${zone.accentBorderClass} ${zone.accentBgClass} text-white`
                       : isUnlocked
-                        ? 'border-[#1d3152] bg-[#0d1628] text-slate-300 hover:border-[#22d3ee]/45 hover:text-white'
-                        : 'border-[#1d2d45] bg-[#0a1220] text-slate-400 hover:border-amber-400/50'
+                        ? 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/45 hover:text-white'
+                        : 'border-[#1d2d45] bg-[#0a1220] text-[#A8A29E] hover:-[#FBBF24]/50'
                   }`}
                 >
                   {isUnlocked ? (
                     <Icon className={`h-3.5 w-3.5 ${isSelected ? zone.accentTextClass : ''}`} />
                   ) : (
-                    <Lock className="h-3.5 w-3.5 text-amber-400" />
+                    <Lock className="h-3.5 w-3.5 text-[#FBBF24]" />
                   )}
                   <span>{zone.shortName}</span>
                   {isDone && (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
                   )}
                 </button>
               );
@@ -329,7 +329,7 @@ export function LearnEntrancePage({
               <button
                 type="button"
                 onClick={onUnlockAllZones}
-                className="ml-auto inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 text-xs font-medium text-amber-300 hover:bg-amber-400/20 transition-colors whitespace-nowrap cursor-pointer"
+                className="ml-auto inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border -[#FBBF24]/40 -[#FBBF24]/10 px-3 text-xs font-medium text-[#FBBF24] hover:-[#FBBF24]/20 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Unlock className="h-3.5 w-3.5" />
                 <span>Unlock All Zones</span>
@@ -341,14 +341,14 @@ export function LearnEntrancePage({
 
       {/* ACHIEVEMENT BADGES DRAWER */}
       {showBadgesDrawer && (
-        <div className="border-b border-[#1d3152] bg-[#0a1426]">
+        <div className="border-b border-[#2E2E2E] bg-[#0a1426]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-bold text-white">Training World Badges</h2>
               <button
                 type="button"
                 onClick={() => setShowBadgesDrawer(false)}
-                className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                className="text-xs text-[#A8A29E] hover:text-white cursor-pointer"
               >
                 Close
               </button>
@@ -359,27 +359,27 @@ export function LearnEntrancePage({
                   key={badge.id}
                   className={`rounded-xl border p-4 ${
                     badge.unlocked
-                      ? 'border-emerald-400/45 bg-emerald-400/8'
-                      : 'border-[#1d3152] bg-[#0d1729] opacity-80'
+                      ? '-[#34D399]/45 -[#34D399]/8'
+                      : 'border-[#2E2E2E] bg-[#1A1A1A] opacity-80'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <Award
                       className={`h-5 w-5 ${
-                        badge.unlocked ? 'text-emerald-300' : 'text-slate-500'
+                        badge.unlocked ? 'text-[#34D399]' : 'text-[#A8A29E]'
                       }`}
                     />
                     <span
                       className={`text-[10px] font-semibold ${
-                        badge.unlocked ? 'text-emerald-300' : 'text-slate-400'
+                        badge.unlocked ? 'text-[#34D399]' : 'text-[#A8A29E]'
                       }`}
                     >
                       {badge.unlocked ? 'Unlocked' : 'Locked'}
                     </span>
                   </div>
                   <p className="mt-2.5 text-sm font-bold text-white">{badge.title}</p>
-                  <p className="mt-1 text-xs text-slate-400">{badge.description}</p>
-                  <p className="mt-2 font-mono text-[10px] text-[#22d3ee]">
+                  <p className="mt-1 text-xs text-[#A8A29E]">{badge.description}</p>
+                  <p className="mt-2 font-mono text-[10px] text-[#34D399]">
                     {badge.requirementLabel}
                   </p>
                 </div>
@@ -399,13 +399,13 @@ export function LearnEntrancePage({
         />
 
         {/* Subtle bottom-left floating instruction badge (zero backdrop-blur over WebGL) */}
-        <div className="pointer-events-none absolute bottom-4 left-4 sm:left-6 lg:left-8 max-w-md rounded-xl border border-[#22d3ee]/28 bg-[#071020]/88 px-4 py-2.5">
+        <div className="pointer-events-none absolute bottom-4 left-4 sm:left-6 lg:left-8 max-w-md rounded-xl border border-[#34D399]/28 bg-[#071020]/88 px-4 py-2.5">
           <p className="text-xs font-semibold text-white">
             {selectedZoneConfig
               ? `${selectedZoneConfig.code} · ${selectedZoneConfig.name}`
               : 'Select a glowing zone to zoom in'}
           </p>
-          <p className="text-[11px] text-slate-300">
+          <p className="text-[11px] text-[#A8A29E]">
             {selectedZoneConfig
               ? selectedZoneConfig.tagline
               : 'Click any 3D hub in the command deck or use the zone tabs above.'}
@@ -431,7 +431,7 @@ export function LearnEntrancePage({
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#22d3ee]">
+                <p className="text-xs font-semibold tracking-wide text-[#34D399]">
                   Command Overview
                 </p>
                 <h2
@@ -441,7 +441,7 @@ export function LearnEntrancePage({
                   Choose Your Training Zone
                 </h2>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#A8A29E]">
                 All zones run in safe, browser-only simulations.
               </p>
             </div>
@@ -460,10 +460,10 @@ export function LearnEntrancePage({
                     onClick={() => handleSelectZone(zone.id)}
                     glowColor={zone.glowRgba}
                     maxTilt={8}
-                    className={`flex flex-col rounded-2xl border p-5 ${
+                    className={`flex flex-col rounded-xl border p-5 ${
                       isUnlocked
-                        ? 'border-[#1e3357] bg-gradient-to-b from-[#0e1a2e] to-[#0a1220] hover:border-[#22d3ee]/60'
-                        : 'border-[#1d2d45] bg-[#0a1120] hover:border-amber-400/50'
+                        ? 'border-[#1e3357] bg-gradient-to-b from-[#0e1a2e] to-[#0a1220] hover:border-[#34D399]/60'
+                        : 'border-[#1d2d45] bg-[#0a1120] hover:-[#FBBF24]/50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -471,16 +471,16 @@ export function LearnEntrancePage({
                         className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
                           isUnlocked
                             ? `${zone.accentBorderClass} ${zone.accentBgClass} ${zone.accentTextClass}`
-                            : 'border-slate-700 bg-slate-900 text-slate-400'
+                            : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
                         }`}
                       >
                         {isUnlocked ? (
                           <Icon className="h-5 w-5" />
                         ) : (
-                          <Lock className="h-5 w-5 text-amber-400" />
+                          <Lock className="h-5 w-5 text-[#FBBF24]" />
                         )}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-[#A8A29E] tabular-nums">
                         {stats.completedRooms}/{stats.totalRooms} rooms
                       </span>
                     </div>
@@ -489,7 +489,7 @@ export function LearnEntrancePage({
                     <p className={`mt-0.5 text-xs font-medium ${zone.accentTextClass}`}>
                       {zone.tagline}
                     </p>
-                    <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[#A8A29E]">
                       {isUnlocked ? zone.description : zone.unlockRequirementLabel}
                     </p>
 
@@ -498,7 +498,7 @@ export function LearnEntrancePage({
                         className="h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${stats.percent}%`,
-                          backgroundColor: isUnlocked ? zone.accentHex : '#475569',
+                          backgroundColor: isUnlocked ? zone.accentHex : '#2E2E2E',
                         }}
                       />
                     </div>
@@ -506,16 +506,16 @@ export function LearnEntrancePage({
                     <div className="mt-3 flex items-center justify-between text-xs">
                       <span
                         className={`font-semibold ${
-                          isUnlocked ? zone.accentTextClass : 'text-amber-300'
+                          isUnlocked ? zone.accentTextClass : 'text-[#FBBF24]'
                         }`}
                       >
                         {isUnlocked ? 'Enter Zone' : 'Preview / Unlock'}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[#A8A29E]">
                         {isDone && (
-                          <span className="text-emerald-400 font-medium">Drill OK ·</span>
+                          <span className="text-[#34D399] font-medium">Drill OK ·</span>
                         )}
-                        <Zap className="h-3 w-3 text-[#22d3ee]" />
+                        <Zap className="h-3 w-3 text-[#34D399]" />
                         <span className="tabular-nums">+{zone.drill.xpReward}</span>
                       </span>
                     </div>
@@ -531,45 +531,45 @@ export function LearnEntrancePage({
           <button
             type="button"
             onClick={onStartLearning}
-            className="arena-card-interactive flex items-center justify-between rounded-2xl border border-[#1d3152] bg-[#0d1628] p-5 text-left cursor-pointer"
+            className="arena-card-interactive flex items-center justify-between rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 text-left cursor-pointer"
           >
             <div>
               <p className="text-sm font-bold text-white">All Training Rooms</p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#A8A29E]">
                 Browse all {TRAINING_ROOMS.length} interactive rooms
               </p>
             </div>
-            <ArrowRight className="h-4 w-4 text-[#22d3ee] shrink-0" />
+            <ArrowRight className="h-4 w-4 text-[#34D399] shrink-0" />
           </button>
 
           <button
             type="button"
             onClick={onExplorePaths}
-            className="arena-card-interactive flex items-center justify-between rounded-2xl border border-[#1d3152] bg-[#0d1628] p-5 text-left cursor-pointer"
+            className="arena-card-interactive flex items-center justify-between rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <Compass className="h-5 w-5 text-[#22d3ee] shrink-0" />
+              <Compass className="h-5 w-5 text-[#34D399] shrink-0" />
               <div>
                 <p className="text-sm font-bold text-white">Learning Paths</p>
-                <p className="mt-1 text-xs text-slate-400">Structured 4-track curriculum</p>
+                <p className="mt-1 text-xs text-[#A8A29E]">Structured 4-track curriculum</p>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-[#22d3ee] shrink-0" />
+            <ArrowRight className="h-4 w-4 text-[#34D399] shrink-0" />
           </button>
 
           <button
             type="button"
             onClick={onEnterTrainingArena}
-            className="arena-card-interactive flex items-center justify-between rounded-2xl border border-emerald-400/35 bg-[#0a1a22] p-5 text-left cursor-pointer"
+            className="arena-card-interactive flex items-center justify-between rounded-xl border -[#34D399]/35 bg-[#0a1a22] p-5 text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <Flag className="h-5 w-5 text-emerald-400 shrink-0" />
+              <Flag className="h-5 w-5 text-[#34D399] shrink-0" />
               <div>
                 <p className="text-sm font-bold text-white">CTF Challenge Arena</p>
-                <p className="mt-1 text-xs text-slate-400">Capture flags across 5 categories</p>
+                <p className="mt-1 text-xs text-[#A8A29E]">Capture flags across 5 categories</p>
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-emerald-400 shrink-0" />
+            <ArrowRight className="h-4 w-4 text-[#34D399] shrink-0" />
           </button>
         </div>
       </div>

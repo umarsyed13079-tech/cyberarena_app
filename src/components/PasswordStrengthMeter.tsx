@@ -12,10 +12,10 @@ const SCORE_STYLES: Record<
   { bar: string; text: string; border: string; bg: string }
 > = {
   0: {
-    bar: 'bg-rose-500',
-    text: 'text-rose-300',
-    border: 'border-rose-500/35',
-    bg: 'bg-rose-950/20',
+    bar: '-[#F87171]',
+    text: 'text-[#F87171]',
+    border: '-[#F87171]/35',
+    bg: 'bg-[#1A1A1A]/20',
   },
   1: {
     bar: 'bg-orange-400',
@@ -24,22 +24,22 @@ const SCORE_STYLES: Record<
     bg: 'bg-orange-950/20',
   },
   2: {
-    bar: 'bg-amber-400',
-    text: 'text-amber-300',
-    border: 'border-amber-400/35',
-    bg: 'bg-amber-950/20',
+    bar: '-[#FBBF24]',
+    text: 'text-[#FBBF24]',
+    border: '-[#FBBF24]/35',
+    bg: 'bg-[#1A1A1A]/20',
   },
   3: {
-    bar: 'bg-blue-400',
-    text: 'text-blue-300',
-    border: 'border-blue-400/35',
-    bg: 'bg-blue-950/20',
+    bar: 'bg-[#34D399]',
+    text: 'text-[#34D399]',
+    border: 'border-[#34D399]/35',
+    bg: '-[#1A1A1A]/20',
   },
   4: {
-    bar: 'bg-[#22d3ee]',
-    text: 'text-[#22d3ee]',
-    border: 'border-[#22d3ee]/40',
-    bg: 'bg-[#22d3ee]/10',
+    bar: 'bg-[#34D399]',
+    text: 'text-[#34D399]',
+    border: 'border-[#34D399]/40',
+    bg: 'bg-[#34D399]/10',
   },
 };
 
@@ -98,9 +98,9 @@ export function PasswordStrengthMeter({
           <span className={tone.text}>{strength.label}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-slate-300 tabular-nums">
+        <div className="flex items-center gap-2 text-[11px] text-[#A8A29E] tabular-nums">
           <span>{strength.entropyBits} bits</span>
-          <span aria-hidden="true" className="text-slate-600">·</span>
+          <span aria-hidden="true" className="text-[#A8A29E]">·</span>
           <span>Est. crack: {strength.crackTimeLabel}</span>
         </div>
       </div>
@@ -118,7 +118,7 @@ export function PasswordStrengthMeter({
         {[0, 1, 2, 3, 4].map((index) => (
           <div
             key={index}
-            className="h-1.5 overflow-hidden rounded-full bg-[#080e1b]/80 border border-[#1c2e4d]/60"
+            className="h-1.5 overflow-hidden rounded-full bg-[#111111]/80 border border-[#2E2E2E]/60"
           >
             <div
               className={`h-full rounded-full transition-all duration-200 ${
@@ -137,18 +137,18 @@ export function PasswordStrengthMeter({
               key={item.label}
               className={`flex items-center gap-1.5 ${
                 item.met
-                  ? 'text-cyan-100'
+                  ? 'text-[#F5F5F4]'
                   : item.warn
-                    ? 'text-amber-300'
-                    : 'text-slate-400'
+                    ? 'text-[#FBBF24]'
+                    : 'text-[#A8A29E]'
               }`}
             >
               {item.met ? (
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#22d3ee]" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
               ) : item.warn ? (
-                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" />
               ) : (
-                <Circle className="h-3 w-3 shrink-0 text-slate-600" />
+                <Circle className="h-3 w-3 shrink-0 text-[#A8A29E]" />
               )}
               <span>{item.label}</span>
             </li>
@@ -158,10 +158,10 @@ export function PasswordStrengthMeter({
 
       {/* Real-time warnings */}
       {strength.warnings.length > 0 && (
-        <ul className="mt-2 space-y-1 border-t border-white/10 pt-2 text-[11px] text-amber-200">
+        <ul className="mt-2 space-y-1 border-t border-white/10 pt-2 text-[11px] -[#FBBF24]">
           {strength.warnings.map((warning) => (
             <li key={warning} className="flex items-start gap-1.5">
-              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-300" />
+              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-[#FBBF24]" />
               <span>{warning}</span>
             </li>
           ))}
@@ -169,7 +169,7 @@ export function PasswordStrengthMeter({
       )}
 
       {/* Actionable next tip */}
-      <p className="mt-2 text-[11px] text-slate-300">{strength.suggestion}</p>
+      <p className="mt-2 text-[11px] text-[#A8A29E]">{strength.suggestion}</p>
     </div>
   );
 }

@@ -89,18 +89,18 @@ export function PracticePage({
   };
 
   return (
-    <div className="bg-[#080e1b] min-h-[calc(100vh-4rem)]">
+    <div className="bg-[#111111] min-h-[calc(100vh-4rem)]">
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-[#1c2e4d] bg-gradient-to-b from-[#0b152a] to-[#080e1b]">
+      <section className="relative overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-b from-[#1A1A1A] to-[#111111]">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#22d3ee]/10 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#34D399]/10 hidden"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-12 sm:pt-14 sm:pb-14">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium tracking-wide text-[#22d3ee]">
+              <p className="text-sm font-medium tracking-wide text-[#34D399]">
                 Safe Simulated Labs
               </p>
               <h1
@@ -109,41 +109,41 @@ export function PracticePage({
               >
                 Practice Arena
               </h1>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-300">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#A8A29E]">
                 Solve CTF-style defensive challenges, validate flags for XP, and practice
                 Linux commands safely inside a browser-only simulated shell.
               </p>
             </div>
 
-            <dl className="grid grid-cols-3 gap-6 border-t border-[#1c2e4d] pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 tabular-nums shrink-0">
+            <dl className="grid grid-cols-3 gap-6 border-t border-[#2E2E2E] pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 tabular-nums shrink-0">
               <div>
-                <dt className="text-xs text-slate-400">Flags solved</dt>
+                <dt className="text-xs text-[#A8A29E]">Flags solved</dt>
                 <dd
                   className="mt-1 text-2xl font-semibold text-white"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {solvedChallenges.length}
-                  <span className="text-sm font-normal text-slate-500">
+                  <span className="text-sm font-normal text-[#A8A29E]">
                     /{CTF_CHALLENGES.length}
                   </span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-400">Terminal tasks</dt>
+                <dt className="text-xs text-[#A8A29E]">Terminal tasks</dt>
                 <dd
                   className="mt-1 text-2xl font-semibold text-white"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {completedTerminalMissions.length}
-                  <span className="text-sm font-normal text-slate-500">
+                  <span className="text-sm font-normal text-[#A8A29E]">
                     /{TERMINAL_MISSIONS.length}
                   </span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-400">Total XP</dt>
+                <dt className="text-xs text-[#A8A29E]">Total XP</dt>
                 <dd
-                  className="mt-1 text-2xl font-semibold text-[#22d3ee]"
+                  className="mt-1 text-2xl font-semibold text-[#34D399]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {totalXp}
@@ -153,14 +153,14 @@ export function PracticePage({
           </div>
 
           {/* Mode Tabs */}
-          <div className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#1c2e4d] bg-[#040812] p-1">
+          <div className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#111111] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('ctf')}
               className={`inline-flex min-h-[40px] items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'ctf'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-[#0d1628]'
+                  ? 'bg-[#34D399] #111111]'
+                  : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
               }`}
             >
               <Flag className="h-4 w-4" />
@@ -171,8 +171,8 @@ export function PracticePage({
               onClick={() => setActiveTab('terminal')}
               className={`inline-flex min-h-[40px] items-center gap-2 rounded-md px-4 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'terminal'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-[#0d1628]'
+                  ? 'bg-[#34D399] #111111]'
+                  : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
               }`}
             >
               <TerminalSquare className="h-4 w-4" />
@@ -189,7 +189,7 @@ export function PracticePage({
               <div
                 role="tablist"
                 aria-label="Filter challenges by difficulty"
-                className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#1c2e4d] bg-[#0d1628] p-1 self-start"
+                className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1 self-start"
               >
                 {DIFFICULTY_FILTERS.map((filter) => {
                   const isActive = difficultyFilter === filter.id;
@@ -202,8 +202,8 @@ export function PracticePage({
                       onClick={() => setDifficultyFilter(filter.id)}
                       className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          ? 'bg-[#34D399] text-[#111111] font-semibold'
+                          : 'text-[#A8A29E] hover:text-white'
                       }`}
                     >
                       {filter.label}
@@ -212,8 +212,8 @@ export function PracticePage({
                 })}
               </div>
 
-              <p className="inline-flex items-center gap-2 text-xs text-slate-400">
-                <Shield className="h-3.5 w-3.5 text-[#22d3ee]" />
+              <p className="inline-flex items-center gap-2 text-xs text-[#A8A29E]">
+                <Shield className="h-3.5 w-3.5 text-[#34D399]" />
                 <span>All scenarios are safe simulations for authorized training only.</span>
               </p>
             </div>
@@ -227,15 +227,15 @@ export function PracticePage({
                 return (
                   <article
                     key={challenge.id}
-                    className={`arena-card-interactive flex flex-col rounded-2xl border p-6 transition-colors ${
+                    className={`arena-card-interactive flex flex-col rounded-xl border p-6 transition-colors ${
                       isSolved
-                        ? 'border-[#22d3ee]/45 bg-[#0d1a2e]'
-                        : 'border-[#1c2e4d] bg-[#0d1628]'
+                        ? 'border-[#34D399]/45 bg-[#0d1a2e]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-                        <span className="font-semibold text-[#22d3ee]">
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+                        <span className="font-semibold text-[#34D399]">
                           {challenge.difficulty}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -244,7 +244,7 @@ export function PracticePage({
                         <span>+{challenge.xp} XP</span>
                       </div>
                       {isSolved && (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#22d3ee]">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
                           <CheckCircle2 className="h-4 w-4" />
                           <span>Solved</span>
                         </span>
@@ -258,18 +258,20 @@ export function PracticePage({
                       {challenge.title}
                     </h2>
 
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A8A29E]">
                       {challenge.scenario}
                     </p>
 
-                    <div className="mt-4 overflow-hidden rounded-xl border border-[#1c2e4d] bg-[#040812]">
-                      <div className="border-b border-[#1c2e4d] px-3.5 py-2 text-xs text-slate-400">
+                    <div className="mt-4 overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
+                      <div className="border-b border-[#2E2E2E] px-3.5 py-2 text-xs text-[#A8A29E]">
                         <span style={{ fontFamily: 'var(--font-mono)' }}>
                           {challenge.artifactLabel}
                         </span>
                       </div>
                       <pre
-                        className="overflow-x-auto p-3.5 text-xs leading-relaxed text-cyan-100"
+                        tabIndex={0}
+                        aria-label={challenge.artifactLabel}
+                        className="overflow-x-auto p-3.5 text-xs leading-relaxed text-[#F5F5F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
                         style={{ fontFamily: 'var(--font-mono)' }}
                       >
                         {challenge.artifactCode}
@@ -282,7 +284,7 @@ export function PracticePage({
                     >
                       <label
                         htmlFor={`flag-${challenge.id}`}
-                        className="block text-xs font-medium text-slate-200"
+                        className="block text-xs font-medium text-[#F5F5F4]"
                       >
                         {challenge.prompt}
                       </label>
@@ -312,13 +314,13 @@ export function PracticePage({
                           placeholder={challenge.flagPlaceholder}
                           autoComplete="off"
                           spellCheck={false}
-                          className="min-h-[42px] flex-1 rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-xs sm:text-sm text-white placeholder:text-slate-500 disabled:text-cyan-200 disabled:border-[#22d3ee]/40 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                          className="min-h-[42px] min-w-0 flex-1 rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 text-xs sm:text-sm text-white placeholder:text-[#A8A29E] disabled:text-[#34D399] disabled:border-[#34D399]/40 focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                           style={{ fontFamily: 'var(--font-mono)' }}
                         />
                         <button
                           type="submit"
                           disabled={isSolved}
-                          className="min-h-[42px] rounded-lg bg-[#22d3ee] px-5 text-xs sm:text-sm font-semibold text-[#080e1b] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-default transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="min-h-[42px] rounded-lg bg-[#34D399] px-5 text-xs sm:text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-50 disabled:cursor-default transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           {isSolved ? 'Verified' : 'Submit Flag'}
                         </button>
@@ -334,13 +336,13 @@ export function PracticePage({
                             [challenge.id]: !prev[challenge.id],
                           }))
                         }
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[#22d3ee] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
                       >
                         <HelpCircle className="h-3.5 w-3.5" />
                         <span>{hintOpen ? 'Hide hint' : 'Show hint'}</span>
                       </button>
                       {hintOpen && (
-                        <p className="mt-2 rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-xs leading-relaxed text-slate-300">
+                        <p className="mt-2 rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs leading-relaxed text-[#A8A29E]">
                           {challenge.hint}
                         </p>
                       )}
@@ -349,16 +351,16 @@ export function PracticePage({
                     {entryFeedback?.type === 'error' && !isSolved && (
                       <div
                         role="status"
-                        className="mt-4 flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
+                        className="mt-4 flex items-center gap-2 rounded-lg border -[#FBBF24]/40 bg-[#1A1A1A]/30 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                       >
-                        <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
+                        <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                         <span>{entryFeedback.message}</span>
                       </div>
                     )}
 
                     {isSolved && (
-                      <div className="mt-4 rounded-lg border border-[#22d3ee]/35 bg-[#081529] px-3.5 py-3 text-xs leading-relaxed text-cyan-100">
-                        <span className="font-semibold text-[#22d3ee]">Explanation: </span>
+                      <div className="mt-4 rounded-lg border border-[#34D399]/35 bg-[#081529] px-3.5 py-3 text-xs leading-relaxed text-[#F5F5F4]">
+                        <span className="font-semibold text-[#34D399]">Explanation: </span>
                         {challenge.explanation}
                       </div>
                     )}

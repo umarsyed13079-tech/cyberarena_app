@@ -57,28 +57,28 @@ function createTerminalScreenTexture(): THREE.CanvasTexture {
     ctx.fillStyle = '#04111f';
     ctx.fillRect(0, 0, 512, 320);
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
     ctx.lineWidth = 6;
     ctx.strokeRect(4, 4, 504, 312);
 
-    ctx.fillStyle = '#0b223a';
+    ctx.fillStyle = '#1A1A1A';
     ctx.fillRect(8, 8, 496, 36);
 
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#34D399';
     ctx.font = 'bold 18px monospace';
     ctx.fillText('cadet@linux-zone: ~/missions', 22, 32);
 
     const lines: Array<[string, string]> = [
-      ['$ whoami', '#22d3ee'],
-      ['cadet-sandbox', '#e2e8f0'],
-      ['$ ls -la /lab', '#22d3ee'],
+      ['$ whoami', '#34D399'],
+      ['cadet-sandbox', '#F5F5F4'],
+      ['$ ls -la /lab', '#34D399'],
       ['-rw-------  .directive', '#34d399'],
-      ['-rw-r--r--  readme.txt', '#94a3b8'],
-      ['$ chmod 600 .directive', '#22d3ee'],
+      ['-rw-r--r--  readme.txt', '#A8A29E'],
+      ['$ chmod 600 .directive', '#34D399'],
       ['permissions secured [ok]', '#34d399'],
-      ['$ ps aux | head -n 3', '#22d3ee'],
-      ['101  sim-shell  active', '#bae6fd'],
-      ['_', '#38bdf8'],
+      ['$ ps aux | head -n 3', '#34D399'],
+      ['101  sim-shell  active', '#F5F5F4'],
+      ['_', '#34D399'],
     ];
 
     ctx.font = '18px monospace';
@@ -98,34 +98,34 @@ function createPythonEditorTexture(): THREE.CanvasTexture {
   canvas.height = 320;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#0c0b22';
+    ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, 512, 320);
 
     ctx.strokeStyle = 'rgba(167, 139, 250, 0.72)';
     ctx.lineWidth = 6;
     ctx.strokeRect(4, 4, 504, 312);
 
-    ctx.fillStyle = '#19153a';
+    ctx.fillStyle = '#111111';
     ctx.fillRect(8, 8, 496, 36);
-    ctx.fillStyle = '#c4b5fd';
+    ctx.fillStyle = '#6EE7B7';
     ctx.font = 'bold 18px monospace';
     ctx.fillText('auth_triage.py', 24, 32);
 
     const codeRows: Array<[string, string]> = [
-      ['def count_alerts(events):', '#a78bfa'],
-      ['    hits = 0', '#e2e8f0'],
-      ['    for entry in events:', '#38bdf8'],
-      ['        if entry == "FAIL":', '#f472b6'],
+      ['def count_alerts(events):', '#34D399'],
+      ['    hits = 0', '#F5F5F4'],
+      ['    for entry in events:', '#34D399'],
+      ['        if entry == "FAIL":', '#FBBF24'],
       ['            hits += 1', '#34d399'],
-      ['    return hits', '#a78bfa'],
+      ['    return hits', '#34D399'],
       ['', '#fff'],
-      ['logs = ["OK", "FAIL", "FAIL"]', '#94a3b8'],
-      ['print("Alerts:", count_alerts(logs))', '#67e8f9'],
+      ['logs = ["OK", "FAIL", "FAIL"]', '#A8A29E'],
+      ['print("Alerts:", count_alerts(logs))', '#6EE7B7'],
     ];
 
     ctx.font = '18px monospace';
     codeRows.forEach(([txt, color], idx) => {
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#2E2E2E';
       ctx.fillText(String(idx + 1), 20, 82 + idx * 25);
       ctx.fillStyle = color;
       ctx.fillText(txt, 54, 82 + idx * 25);
@@ -142,10 +142,10 @@ function createCentralHoloTexture(): THREE.CanvasTexture {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#071429';
+    ctx.fillStyle = '#111111';
     ctx.fillRect(0, 0, 512, 256);
 
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.16)';
     ctx.lineWidth = 1;
     for (let x = 0; x <= 512; x += 24) {
       ctx.beginPath();
@@ -172,7 +172,7 @@ function createCentralHoloTexture(): THREE.CanvasTexture {
       const r = 1 + rand() * 2.2;
       ctx.fillStyle =
         rand() > 0.35
-          ? `rgba(34, 211, 238, ${0.4 + rand() * 0.55})`
+          ? `rgba(52, 211, 153, ${0.4 + rand() * 0.55})`
           : `rgba(167, 139, 250, ${0.4 + rand() * 0.5})`;
       ctx.beginPath();
       ctx.arc(px, py, r, 0, Math.PI * 2);
@@ -254,7 +254,7 @@ export function CyberCommandCenter3D({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
-    renderer.setClearColor(0x060b16, 1);
+    renderer.setClearColor(0x111111, 1);
 
     const canvasEl = renderer.domElement;
     canvasEl.style.display = 'block';
@@ -263,8 +263,8 @@ export function CyberCommandCenter3D({
     container.appendChild(canvasEl);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#060b16');
-    scene.fog = new THREE.FogExp2('#060b16', 0.032);
+    scene.background = new THREE.Color('#111111');
+    scene.fog = new THREE.FogExp2('#111111', 0.032);
 
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 140);
     // Cinematic entrance starting position (pulls in smoothly on load)
@@ -279,17 +279,17 @@ export function CyberCommandCenter3D({
     pmrem.dispose();
 
     // Lighting rig — neon cyan, blue, and violet accents
-    scene.add(new THREE.HemisphereLight('#38bdf8', '#0a0f26', 0.95));
+    scene.add(new THREE.HemisphereLight('#34D399', '#0a0f26', 0.95));
 
-    const keyLight = new THREE.DirectionalLight('#7dd3fc', 2.0);
+    const keyLight = new THREE.DirectionalLight('#6EE7B7', 2.0);
     keyLight.position.set(8, 12, 10);
     scene.add(keyLight);
 
-    const rimPurple = new THREE.DirectionalLight('#8b5cf6', 1.65);
+    const rimPurple = new THREE.DirectionalLight('#34D399', 1.65);
     rimPurple.position.set(-10, 6, -10);
     scene.add(rimPurple);
 
-    const centerGlow = new THREE.PointLight('#22d3ee', 4.2, 18, 1.8);
+    const centerGlow = new THREE.PointLight('#34D399', 4.2, 18, 1.8);
     centerGlow.position.set(0, 2.2, 0);
     scene.add(centerGlow);
 
@@ -311,7 +311,7 @@ export function CyberCommandCenter3D({
     };
 
     // Animated Grid Floor
-    const floorGrid = new THREE.GridHelper(48, 48, '#22d3ee', '#152a4a');
+    const floorGrid = new THREE.GridHelper(48, 48, '#34D399', '#1A1A1A');
     floorGrid.position.y = -1.65;
     if (Array.isArray(floorGrid.material)) {
       floorGrid.material.forEach((m) => {
@@ -347,7 +347,7 @@ export function CyberCommandCenter3D({
     const pulseRingGeo = trackGeo(new THREE.RingGeometry(1.9, 2.04, 64));
     const pulseRingMat = trackMat(
       new THREE.MeshBasicMaterial({
-        color: '#22d3ee',
+        color: '#34D399',
         transparent: true,
         opacity: 0.55,
         side: THREE.DoubleSide,
@@ -370,7 +370,7 @@ export function CyberCommandCenter3D({
     const pedGeo = trackGeo(new THREE.CylinderGeometry(1.45, 2.1, 0.45, 32));
     const pedMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#0b1830',
+        color: '#1A1A1A',
         metalness: 0.72,
         roughness: 0.3,
         emissive: '#072b45',
@@ -387,7 +387,7 @@ export function CyberCommandCenter3D({
     const centralGlobeMat = trackMat(
       new THREE.MeshPhysicalMaterial({
         map: centralTex,
-        color: '#ccf4ff',
+        color: '#F5F5F4',
         metalness: 0.5,
         roughness: 0.25,
         clearcoat: 0.7,
@@ -405,7 +405,7 @@ export function CyberCommandCenter3D({
     const centralWireGeo = trackGeo(new THREE.WireframeGeometry(centralWireBase));
     centralWireBase.dispose();
     const centralWireMat = trackMat(
-      new THREE.LineBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.38 }),
+      new THREE.LineBasicMaterial({ color: '#34D399', transparent: true, opacity: 0.38 }),
     );
     const centralWire = new THREE.LineSegments(centralWireGeo, centralWireMat);
     centerGroup.add(centralWire);
@@ -414,8 +414,8 @@ export function CyberCommandCenter3D({
       trackGeo(new THREE.TorusGeometry(2.35, 0.025, 10, 88)),
       trackMat(
         new THREE.MeshStandardMaterial({
-          color: '#22d3ee',
-          emissive: '#22d3ee',
+          color: '#34D399',
+          emissive: '#34D399',
           emissiveIntensity: 1.2,
         }),
       ),
@@ -427,8 +427,8 @@ export function CyberCommandCenter3D({
       trackGeo(new THREE.TorusGeometry(2.68, 0.018, 10, 88)),
       trackMat(
         new THREE.MeshStandardMaterial({
-          color: '#a78bfa',
-          emissive: '#8b5cf6',
+          color: '#34D399',
+          emissive: '#34D399',
           emissiveIntensity: 1.0,
         }),
       ),
@@ -458,7 +458,7 @@ export function CyberCommandCenter3D({
     const padGeo = trackGeo(new THREE.CylinderGeometry(1.55, 1.85, 0.28, 8));
     const padMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#0b1629',
+        color: '#111111',
         metalness: 0.72,
         roughness: 0.28,
       }),
@@ -511,8 +511,8 @@ export function CyberCommandCenter3D({
           trackGeo(new THREE.SphereGeometry(0.76, 24, 20)),
           trackMat(
             new THREE.MeshStandardMaterial({
-              color: '#0b2540',
-              emissive: '#22d3ee',
+              color: '#1A1A1A',
+              emissive: '#34D399',
               emissiveIntensity: 0.45,
               metalness: 0.6,
               roughness: 0.28,
@@ -524,7 +524,7 @@ export function CyberCommandCenter3D({
         const miniWireBase = new THREE.IcosahedronGeometry(0.84, 1);
         const miniWire = new THREE.LineSegments(
           trackGeo(new THREE.WireframeGeometry(miniWireBase)),
-          trackMat(new THREE.LineBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.7 })),
+          trackMat(new THREE.LineBasicMaterial({ color: '#34D399', transparent: true, opacity: 0.7 })),
         );
         miniWireBase.dispose();
         netHub.add(miniWire);
@@ -533,8 +533,8 @@ export function CyberCommandCenter3D({
         const pcBodyGeo = trackGeo(new THREE.BoxGeometry(0.32, 0.22, 0.14));
         const pcScreenMat = trackMat(
           new THREE.MeshStandardMaterial({
-            color: '#67e8f9',
-            emissive: '#22d3ee',
+            color: '#6EE7B7',
+            emissive: '#34D399',
             emissiveIntensity: 0.8,
           }),
         );
@@ -554,7 +554,7 @@ export function CyberCommandCenter3D({
         linkGeo.setAttribute('position', new THREE.Float32BufferAttribute(linkVerts, 3));
         const links = new THREE.LineSegments(
           linkGeo,
-          trackMat(new THREE.LineBasicMaterial({ color: '#67e8f9', transparent: true, opacity: 0.75 })),
+          trackMat(new THREE.LineBasicMaterial({ color: '#6EE7B7', transparent: true, opacity: 0.75 })),
         );
         netHub.add(links);
         spinner = netHub;
@@ -568,7 +568,7 @@ export function CyberCommandCenter3D({
           trackGeo(new THREE.BoxGeometry(2.45, 1.56, 0.12)),
           trackMat(
             new THREE.MeshStandardMaterial({
-              color: '#0b182c',
+              color: '#1A1A1A',
               metalness: 0.75,
               roughness: 0.25,
             }),
@@ -621,15 +621,15 @@ export function CyberCommandCenter3D({
 
         const frameEdge = new THREE.LineSegments(
           trackGeo(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.48, 1.58, 0.14))),
-          trackMat(new THREE.LineBasicMaterial({ color: '#a78bfa' })),
+          trackMat(new THREE.LineBasicMaterial({ color: '#34D399' })),
         );
         pyGroup.add(frameEdge);
 
         const blockGeo = trackGeo(new THREE.OctahedronGeometry(0.16, 0));
         const blockMat = trackMat(
           new THREE.MeshStandardMaterial({
-            color: '#c4b5fd',
-            emissive: '#8b5cf6',
+            color: '#6EE7B7',
+            emissive: '#34D399',
             emissiveIntensity: 0.95,
           }),
         );
@@ -668,7 +668,7 @@ export function CyberCommandCenter3D({
           shieldGeo,
           trackMat(
             new THREE.MeshPhysicalMaterial({
-              color: '#10b981',
+              color: '#34D399',
               emissive: '#065f46',
               emissiveIntensity: 0.85,
               metalness: 0.55,
@@ -688,8 +688,8 @@ export function CyberCommandCenter3D({
             trackGeo(new THREE.TorusGeometry(r, 0.022, 6, 8)),
             trackMat(
               new THREE.MeshStandardMaterial({
-                color: li === 1 ? '#22d3ee' : '#34d399',
-                emissive: li === 1 ? '#22d3ee' : '#10b981',
+                color: li === 1 ? '#34D399' : '#34d399',
+                emissive: li === 1 ? '#34D399' : '#34D399',
                 emissiveIntensity: 0.9,
               }),
             ),
@@ -756,9 +756,9 @@ export function CyberCommandCenter3D({
     const particleCount = 520;
     const pPos = new Float32Array(particleCount * 3);
     const pCol = new Float32Array(particleCount * 3);
-    const c1 = new THREE.Color('#22d3ee');
-    const c2 = new THREE.Color('#3b82f6');
-    const c3 = new THREE.Color('#a78bfa');
+    const c1 = new THREE.Color('#34D399');
+    const c2 = new THREE.Color('#34D399');
+    const c3 = new THREE.Color('#34D399');
     let pSeed = 5432;
     const pRand = () => {
       pSeed = (pSeed * 48271) % 2147483647;
@@ -1029,7 +1029,7 @@ export function CyberCommandCenter3D({
   }, []);
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-[#060b16] ${className}`}>
+    <div className={`relative w-full h-full overflow-hidden bg-[#111111] ${className}`}>
       {!fallbackMode ? (
         <>
           <div ref={containerRef} className="absolute inset-0 h-full w-full" />
@@ -1049,19 +1049,19 @@ export function CyberCommandCenter3D({
                   }}
                   type="button"
                   onClick={() => onSelectZone(zone.id)}
-                  className={`absolute left-0 top-0 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-[border-color,background-color] duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] ${
+                  className={`absolute left-0 top-0 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-[border-color,background-color] duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                     isSelected
-                      ? `${zone.accentBorderClass} bg-[#081224]/95 text-white shadow-[0_0_24px_-4px_rgba(34,211,238,0.65)]`
+                      ? `${zone.accentBorderClass} bg-[#111111]/95 text-white shadow-[0_0_24px_-4px_rgba(52, 211, 153,0.65)]`
                       : isUnlocked
-                        ? 'border-white/20 bg-[#081224]/88 text-slate-100 hover:border-[#22d3ee]/60'
-                        : 'border-slate-700 bg-[#0a1220]/86 text-slate-400 hover:border-amber-400/50'
+                        ? 'border-white/20 bg-[#111111]/88 text-[#F5F5F4] hover:border-[#34D399]/60'
+                        : 'border-[#2E2E2E] bg-[#0a1220]/86 text-[#A8A29E] hover:-[#FBBF24]/50'
                   }`}
                   style={{ opacity: 0 }}
                 >
-                  {!isUnlocked && <Lock className="h-3 w-3 text-amber-400" />}
+                  {!isUnlocked && <Lock className="h-3 w-3 -[#FBBF24]" />}
                   <span>{zone.shortName}</span>
                   {isDone && (
-                    <span className="font-mono text-[10px] text-emerald-400">OK</span>
+                    <span className="font-mono text-[10px] -[#34D399]">OK</span>
                   )}
                 </button>
               );
@@ -1072,14 +1072,14 @@ export function CyberCommandCenter3D({
         /* Graceful CSS 3D fallback command hub when WebGL is unavailable */
         <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
           <div className="relative h-48 w-48 mb-6">
-            <div className="absolute inset-6 rounded-full border border-[#22d3ee]/50 bg-gradient-to-br from-[#0b2545] to-[#080e1b] shadow-[0_0_60px_-10px_rgba(34,211,238,0.6)]" />
-            <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border border-[#22d3ee]/60" />
+            <div className="absolute inset-6 rounded-full border border-[#34D399]/50 bg-gradient-to-br from-[#1A1A1A] to-[#111111] shadow-[0_0_60px_-10px_rgba(52, 211, 153,0.6)]" />
+            <div className="cyber-orbit-ring-1 absolute inset-0 rounded-full border border-[#34D399]/60" />
             <div className="cyber-orbit-ring-2 absolute inset-3 rounded-full border border-violet-400/55" />
           </div>
-          <p className="text-sm font-semibold text-[#22d3ee]">
+          <p className="text-sm font-semibold text-[#34D399]">
             Interactive 2D Command Mode Active
           </p>
-          <p className="mt-1 text-xs text-slate-400 max-w-sm">
+          <p className="mt-1 text-xs text-[#A8A29E] max-w-sm">
             WebGL is unavailable on this device. Select any mission zone below to explore rooms and
             complete challenges.
           </p>

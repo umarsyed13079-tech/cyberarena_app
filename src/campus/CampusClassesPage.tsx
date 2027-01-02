@@ -115,7 +115,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
           {membership.institution.name}
         </p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
@@ -124,7 +124,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
       </div>
 
       {msg && (
-        <div role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-xl border -[#F87171]/40 -[#F87171]/10 px-4 py-3 text-xs text-[#F87171]">
           {msg}
         </div>
       )}
@@ -132,9 +132,9 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
       {isAdmin && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Departments */}
-          <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 space-y-4">
+          <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 space-y-4">
             <h2 className="flex items-center gap-2 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-              <Building2 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+              <Building2 className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
               <span>Departments</span>
             </h2>
             <form onSubmit={(e) => void handleAddDept(e)} className="flex flex-wrap gap-2">
@@ -143,17 +143,17 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
                 value={deptName}
                 onChange={(e) => setDeptName(e.target.value)}
                 placeholder="Computer Science"
-                className="flex-1 min-w-[140px] rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="flex-1 min-w-[140px] rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               />
               <input
                 value={deptCode}
                 onChange={(e) => setDeptCode(e.target.value)}
                 placeholder="CS"
-                className="w-20 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white uppercase"
+                className="w-20 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white uppercase"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-xl bg-cyan-400 px-3.5 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#34D399] px-3.5 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" /> Add
               </button>
@@ -162,10 +162,10 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
               {departments.map((d) => (
                 <li
                   key={d.id}
-                  className="flex items-center justify-between rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2 text-xs"
                 >
                   <span className="text-white font-medium">
-                    {d.name} {d.code ? <span className="text-cyan-300">({d.code})</span> : null}
+                    {d.name} {d.code ? <span className="text-[#34D399]">({d.code})</span> : null}
                   </span>
                   <button
                     type="button"
@@ -173,7 +173,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
                       await deleteDepartment(d.id);
                       await loadAll();
                     }}
-                    className="text-slate-400 hover:text-rose-300 cursor-pointer"
+                    className="text-[#A8A29E] hover:text-[#F87171] cursor-pointer"
                     aria-label={`Delete ${d.name}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -184,9 +184,9 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
           </section>
 
           {/* Academic Years */}
-          <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 space-y-4">
+          <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 space-y-4">
             <h2 className="flex items-center gap-2 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-              <Calendar className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+              <Calendar className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
               <span>Academic Years</span>
             </h2>
             <form onSubmit={(e) => void handleAddYear(e)} className="flex gap-2">
@@ -195,11 +195,11 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
                 value={yearLabel}
                 onChange={(e) => setYearLabel(e.target.value)}
                 placeholder="2026-2027"
-                className="flex-1 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="flex-1 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-xl bg-cyan-400 px-3.5 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#34D399] px-3.5 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" /> Add
               </button>
@@ -208,11 +208,11 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
               {years.map((y) => (
                 <li
                   key={y.id}
-                  className="flex items-center justify-between rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2 text-xs"
                 >
                   <span className="text-white font-medium">{y.label}</span>
                   {y.isCurrent && (
-                    <span className="text-[11px] font-semibold text-emerald-300">Current</span>
+                    <span className="text-[11px] font-semibold text-[#34D399]">Current</span>
                   )}
                 </li>
               ))}
@@ -223,7 +223,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
 
       {/* Create Class Form */}
       {isAdmin && (
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             Create Class / Section / Group
           </h2>
@@ -233,24 +233,24 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
               value={className}
               onChange={(e) => setClassName(e.target.value)}
               placeholder="Network Defense 101"
-              className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <input
               value={classSection}
               onChange={(e) => setClassSection(e.target.value)}
               placeholder="Section A"
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <input
               value={classGroup}
               onChange={(e) => setClassGroup(e.target.value)}
               placeholder="Group (opt)"
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <select
               value={classDeptId}
               onChange={(e) => setClassDeptId(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               <option value="">Department</option>
               {departments.map((d) => (
@@ -260,7 +260,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
             <select
               value={classYearId}
               onChange={(e) => setClassYearId(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               <option value="">Academic Year</option>
               {years.map((y) => (
@@ -269,7 +269,7 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
             </select>
             <button
               type="submit"
-              className="md:col-span-6 justify-self-start rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+              className="md:col-span-6 justify-self-start rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
             >
               Create Class
             </button>
@@ -280,29 +280,29 @@ export function CampusClassesPage({ membership }: CampusClassesPageProps) {
       {/* Class Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {classes.length === 0 ? (
-          <p className="text-xs text-slate-400">No classes created or assigned yet.</p>
+          <p className="text-xs text-[#A8A29E]">No classes created or assigned yet.</p>
         ) : (
           classes.map((cls) => (
-            <div key={cls.id} className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 space-y-3">
+            <div key={cls.id} className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
                     {cls.name}
                   </h3>
-                  <p className="text-xs text-cyan-300">
+                  <p className="text-xs text-[#34D399]">
                     Section {cls.section}{cls.groupLabel ? ` · ${cls.groupLabel}` : ''}
                   </p>
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#A8A29E]">
                   {cls.academicYearId ? (yearById.get(cls.academicYearId) ?? '') : ''}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
-                Department: <strong className="text-slate-200">{cls.departmentId ? (deptById.get(cls.departmentId) ?? '—') : 'General'}</strong>
+              <p className="text-xs text-[#A8A29E]">
+                Department: <strong className="text-[#F5F5F4]">{cls.departmentId ? (deptById.get(cls.departmentId) ?? '—') : 'General'}</strong>
               </p>
-              <div className="flex items-center gap-4 pt-2 border-t border-[#1c2e4d] text-xs text-slate-300 tabular-nums">
+              <div className="flex items-center gap-4 pt-2 border-t border-[#2E2E2E] text-xs text-[#A8A29E] tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                  <Users className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   {cls.studentIds.length} students
                 </span>
                 <span>{cls.teacherIds.length} teachers</span>

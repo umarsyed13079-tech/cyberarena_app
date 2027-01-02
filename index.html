@@ -9,7 +9,7 @@
       content="Master cybersecurity hands-on with CyberArena. Explore browser-based labs, CTF challenges, streaks, and courses in Networking, Linux, Python, and Web Security."
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#080e1b" />
+    <meta name="theme-color" content="#111111" />
     <meta property="og:title" content="CyberArena — Learn. Practice. Defend." />
     <meta
       property="og:description"
@@ -22,11 +22,11 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://cyberarena-pages.pages.dev/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1376" />
-    <meta property="og:image:height" content="768" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="CyberArena glowing cyan shield over a dark midnight cyber grid horizon"
+      content="CyberArena emerald shield over a dark charcoal cyber grid horizon"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CyberArena — Learn. Practice. Defend." />
@@ -37,7 +37,7 @@
     <meta name="twitter:image" content="https://cyberarena-pages.pages.dev/og-image.jpg" />
     <meta
       name="twitter:image:alt"
-      content="CyberArena glowing cyan shield over a dark midnight cyber grid horizon"
+      content="CyberArena emerald shield over a dark charcoal cyber grid horizon"
     />
     <script type="application/ld+json">
       {
@@ -59,11 +59,11 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <link
       id="cyberarena-fonts-css"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
       media="print"
     />
@@ -78,13 +78,124 @@
     </script>
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
   </head>
-  <body class="bg-[#040812] text-slate-100 antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
-    <div id="root"></div>
+  <body class="bg-[#111111] text-[#F5F5F4] antialiased selection:bg-[#34D399]/25 selection:text-[#F5F5F4]">
+    <div id="root">
+      <div class="min-h-screen bg-[#111111] text-[#F5F5F4]">
+        <header class="border-b border-[#2E2E2E] bg-[#111111]">
+          <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
+            <a
+              href="/"
+              class="flex items-center gap-2 text-lg font-bold tracking-tight text-[#F5F5F4]"
+            >
+              <span>Cyber<span class="text-[#34D399]">Arena</span></span>
+            </a>
+            <nav aria-label="Primary" class="hidden sm:flex items-center gap-6 text-sm text-[#A8A29E]">
+              <a href="/courses" class="hover:text-[#F5F5F4]">Courses</a>
+              <a href="/learn/paths" class="hover:text-[#F5F5F4]">Learning Paths</a>
+              <a href="/rooms" class="hover:text-[#F5F5F4]">Rooms</a>
+              <a href="/ctf" class="hover:text-[#F5F5F4]">CTF Arena</a>
+            </nav>
+          </div>
+        </header>
+
+        <main class="mx-auto max-w-7xl px-4 sm:px-8 py-16 sm:py-24">
+          <div class="max-w-2xl">
+            <p class="text-sm font-medium text-[#34D399]">
+              Safe, authorized browser learning sandbox
+            </p>
+            <h1 class="mt-4 text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] tracking-tight text-[#F5F5F4]">
+              Learn Cybersecurity Hands-On.
+            </h1>
+            <p class="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#A8A29E]">
+              Free browser-based labs, guided paths, CTF challenges, and progress tracking — no local VM setup required.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/learn/paths"
+                class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#34D399] px-6 py-3 text-sm font-semibold text-[#111111]"
+              >
+                Start learning
+              </a>
+            </div>
+            <p
+              role="status"
+              aria-live="polite"
+              class="mt-6 text-xs text-[#A8A29E]"
+            >
+              Loading interactive labs and workspace…
+            </p>
+          </div>
+
+          <section aria-labelledby="static-courses-heading" class="mt-16 border-t border-[#2E2E2E] pt-12">
+            <h2 id="static-courses-heading" class="text-2xl font-bold text-[#F5F5F4]">
+              Recommended Beginner Path
+            </h2>
+            <p class="mt-2 text-sm text-[#A8A29E]">
+              Suggested order: Networking → Linux → Python → Web Security
+            </p>
+            <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <li class="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
+                <p class="text-xs font-medium text-[#34D399]">
+                  Step 1 · Start here
+                </p>
+                <h3 class="mt-2 text-base font-semibold text-[#F5F5F4]">
+                  <a href="/courses/networking" class="hover:text-[#34D399]">Networking Fundamentals</a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A8A29E]">
+                  Learn computer networks, IP addresses, DNS, TCP and UDP.
+                </p>
+              </li>
+              <li class="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
+                <p class="text-xs font-medium text-[#34D399]">
+                  Step 2
+                </p>
+                <h3 class="mt-2 text-base font-semibold text-[#F5F5F4]">
+                  <a href="/courses/linux" class="hover:text-[#34D399]">Linux Fundamentals</a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A8A29E]">
+                  Learn Linux commands, file systems, users and permissions.
+                </p>
+              </li>
+              <li class="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
+                <p class="text-xs font-medium text-[#34D399]">
+                  Step 3
+                </p>
+                <h3 class="mt-2 text-base font-semibold text-[#F5F5F4]">
+                  <a href="/courses/python" class="hover:text-[#34D399]">Python for Cybersecurity</a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A8A29E]">
+                  Learn Python programming for security automation and analysis.
+                </p>
+              </li>
+              <li class="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
+                <p class="text-xs font-medium text-[#34D399]">
+                  Step 4
+                </p>
+                <h3 class="mt-2 text-base font-semibold text-[#F5F5F4]">
+                  <a href="/courses/web-security" class="hover:text-[#34D399]">Web Security Fundamentals</a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A8A29E]">
+                  Understand websites, HTTP, common vulnerabilities and web security.
+                </p>
+              </li>
+            </ul>
+          </section>
+
+          <noscript>
+            <div class="mt-8 rounded-xl border border-[#FBBF24]/40 bg-[#1A1A1A] px-6 py-4 text-sm text-[#F5F5F4]">
+              JavaScript is currently disabled in your browser. Enable JavaScript to use
+              CyberArena’s interactive browser labs, 3D training world, CTF challenges, sign-in,
+              and progress tracking.
+            </div>
+          </noscript>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

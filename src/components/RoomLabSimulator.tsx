@@ -239,10 +239,10 @@ function MiniLinuxTerminal({ hint }: { hint?: string }) {
   ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#1e2f4d] bg-[#040812]">
-      <div className="flex items-center justify-between border-b border-[#1e2f4d] bg-[#0d1628] px-4 py-2.5 text-xs">
-        <span className="inline-flex items-center gap-2 text-slate-200 font-medium" style={{ fontFamily: 'var(--font-mono)' }}>
-          <TerminalSquare className="h-4 w-4 text-[#22d3ee]" />
+    <div className="overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
+      <div className="flex items-center justify-between border-b border-[#2E2E2E] bg-[#1A1A1A] px-4 py-2.5 text-xs">
+        <span className="inline-flex items-center gap-2 text-[#F5F5F4] font-medium" style={{ fontFamily: 'var(--font-mono)' }}>
+          <TerminalSquare className="h-4 w-4 text-[#34D399]" />
           <span>analyst@arena-lab (Simulated Terminal)</span>
         </span>
         <button
@@ -252,7 +252,7 @@ function MiniLinuxTerminal({ hint }: { hint?: string }) {
             setSshMode('-rw-r--r--');
             setLines([{ id: nextIdRef.current++, kind: 'out', text: 'Shell reset. Type "help" to start.' }]);
           }}
-          className="inline-flex items-center gap-1 text-slate-400 hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1 text-[#A8A29E] hover:text-white cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
@@ -260,59 +260,58 @@ function MiniLinuxTerminal({ hint }: { hint?: string }) {
       </div>
 
       {hint && (
-        <div className="border-b border-[#1e2f4d] bg-[#0a1324] px-4 py-2 text-xs text-slate-300">
-          Suggested try: <span className="text-[#22d3ee]" style={{ fontFamily: 'var(--font-mono)' }}>{hint}</span>
+        <div className="border-b border-[#2E2E2E] bg-[#111111] px-4 py-2 text-xs text-[#A8A29E]">
+          Suggested try: <span className="text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>{hint}</span>
         </div>
       )}
 
       <div
-        className="h-56 overflow-y-auto p-4 space-y-2 text-xs leading-relaxed"
+        tabIndex={0}
+        role="region"
+        aria-label="Room terminal output"
+        className="h-56 overflow-y-auto p-3 sm:p-4 space-y-2 text-xs leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
         style={{ fontFamily: 'var(--font-mono)' }}
       >
         {lines.map((line) => (
           <pre
             key={line.id}
-            className={`whitespace-pre-wrap break-words ${line.kind === 'cmd' ? 'text-[#22d3ee] font-medium' : 'text-slate-200'}`}
+            className={`whitespace-pre-wrap break-words ${line.kind === 'cmd' ? 'text-[#34D399] font-medium' : 'text-[#F5F5F4]'}`}
           >
             {line.text}
           </pre>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-[#1e2f4d] bg-[#080e1b] px-4 py-2.5">
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#22d3ee] shrink-0" style={{ fontFamily: 'var(--font-mono)' }}>
+      <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-[#2E2E2E] bg-[#111111] px-3 sm:px-4 py-2.5">
+        <span className="inline-flex items-center text-xs font-semibold text-[#34D399] shrink-0" style={{ fontFamily: 'var(--font-mono)' }}>
           <span>{cwd === '/home/analyst' ? '~' : cwd}$</span>
-          <span
-            aria-hidden="true"
-            className="inline-block h-3.5 w-1.5 bg-[#22d3ee] terminal-cursor-blink"
-          />
         </span>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type command (e.g. help, ls -la, ipconfig, ping 10.24.1.10)"
+          placeholder="Type command (e.g. help, ls -la)"
           aria-label="Room simulated terminal input"
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none"
+          className="min-h-[38px] min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-[#A8A29E] focus:outline-none"
           style={{ fontFamily: 'var(--font-mono)' }}
         />
         <button
           type="submit"
-          className="rounded-md bg-[#22d3ee] px-3 py-1.5 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+          className="min-h-[38px] shrink-0 rounded-md bg-[#34D399] px-3.5 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
         >
           Run
         </button>
       </form>
 
-      <div className="flex flex-wrap gap-1.5 border-t border-[#1e2f4d] bg-[#060c18] px-4 py-2">
+      <div className="flex flex-wrap gap-1.5 border-t border-[#2E2E2E] bg-[#111111] px-3 sm:px-4 py-2">
         {quickCommands.map((cmd) => (
           <button
             key={cmd}
             type="button"
             onClick={() => runCmd(cmd)}
-            className="rounded border border-[#1e2f4d] bg-[#101a2b] px-2 py-1 text-[11px] text-slate-300 hover:border-[#22d3ee]/50 hover:text-cyan-200 transition-colors cursor-pointer"
+            className="min-h-[32px] max-w-full rounded border border-[#2E2E2E] bg-[#1A1A1A] px-2 py-1 text-[11px] break-all text-[#A8A29E] hover:border-[#34D399]/50 hover:text-[#34D399] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             {cmd}
@@ -365,13 +364,13 @@ function DnsLookupSimulator({ defaultDomain = 'academy.arena.local' }: { default
   };
 
   return (
-    <div className="rounded-xl border border-[#1e2f4d] bg-[#040812] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="inline-flex items-center gap-2 font-semibold text-white">
-          <Globe className="h-4 w-4 text-[#22d3ee]" />
+          <Globe className="h-4 w-4 text-[#34D399]" />
           <span>Simulated DNS Resolver (fictional .local zones only)</span>
         </span>
-        <span className="text-slate-400">Zero external queries</span>
+        <span className="text-[#A8A29E]">Zero external queries</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -379,7 +378,7 @@ function DnsLookupSimulator({ defaultDomain = 'academy.arena.local' }: { default
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
           aria-label="Select fictional domain"
-          className="sm:col-span-6 rounded-lg border border-[#1e2f4d] bg-[#101a2b] px-3 py-2 text-xs text-white focus:border-[#22d3ee] focus:outline-none"
+          className="sm:col-span-6 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-[#34D399] focus:outline-none"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           {Object.keys(FICTIONAL_DNS_ZONES).map((d) => (
@@ -393,7 +392,7 @@ function DnsLookupSimulator({ defaultDomain = 'academy.arena.local' }: { default
           value={recordType}
           onChange={(e) => setRecordType(e.target.value as typeof recordType)}
           aria-label="Select DNS record type"
-          className="sm:col-span-3 rounded-lg border border-[#1e2f4d] bg-[#101a2b] px-3 py-2 text-xs text-white focus:border-[#22d3ee] focus:outline-none"
+          className="sm:col-span-3 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-xs text-white focus:border-[#34D399] focus:outline-none"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           {['A', 'AAAA', 'CNAME', 'MX', 'TXT'].map((rt) => (
@@ -406,31 +405,31 @@ function DnsLookupSimulator({ defaultDomain = 'academy.arena.local' }: { default
         <button
           type="button"
           onClick={runQuery}
-          className="sm:col-span-3 rounded-lg bg-[#22d3ee] px-4 py-2 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+          className="sm:col-span-3 rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
         >
           Run Query
         </button>
       </div>
 
       <div
-        className="rounded-lg border border-[#1e2f4d] bg-[#0a1222] p-3.5 text-xs leading-relaxed min-h-[84px]"
+        className="rounded-lg border border-[#2E2E2E] bg-[#111111] p-3.5 text-xs leading-relaxed min-h-[84px]"
         style={{ fontFamily: 'var(--font-mono)' }}
       >
         {lastResult ? (
           <>
-            <p className="text-slate-400">
+            <p className="text-[#A8A29E]">
               ;; SIMULATED QUERY: {lastResult.domain} IN {lastResult.type}
             </p>
-            <div className="mt-2 space-y-1 text-[#22d3ee]">
+            <div className="mt-2 space-y-1 text-[#34D399]">
               {lastResult.values.map((val, idx) => (
                 <p key={idx}>
-                  {lastResult.domain}.  IN  {lastResult.type}  <span className="text-slate-100">{val}</span>
+                  {lastResult.domain}.  IN  {lastResult.type}  <span className="text-[#F5F5F4]">{val}</span>
                 </p>
               ))}
             </div>
           </>
         ) : (
-          <p className="text-slate-400">
+          <p className="text-[#A8A29E]">
             Select a fictional domain and record type, then click <span className="text-white">Run Query</span> to inspect DNS records.
           </p>
         )}
@@ -486,13 +485,13 @@ function IpExerciseSimulator() {
   const current = SAMPLE_SUBNETS[selectedIdx];
 
   return (
-    <div className="rounded-xl border border-[#1e2f4d] bg-[#040812] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="inline-flex items-center gap-2 font-semibold text-white">
-          <Network className="h-4 w-4 text-[#22d3ee]" />
+          <Network className="h-4 w-4 text-[#34D399]" />
           <span>IPv4 Address & Subnet Inspector</span>
         </span>
-        <span className="text-slate-400">Safe RFC 1918 & RFC 5737 blocks</span>
+        <span className="text-[#A8A29E]">Safe RFC 1918 & RFC 5737 blocks</span>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -503,8 +502,8 @@ function IpExerciseSimulator() {
             onClick={() => setSelectedIdx(idx)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               idx === selectedIdx
-                ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                : 'border border-[#1e2f4d] bg-[#101a2b] text-slate-300 hover:border-[#22d3ee]/50 hover:text-white'
+                ? 'bg-[#34D399] text-[#111111] font-semibold'
+                : 'border border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/50 hover:text-white'
             }`}
             style={{ fontFamily: 'var(--font-mono)' }}
           >
@@ -514,31 +513,31 @@ function IpExerciseSimulator() {
       </div>
 
       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs tabular-nums">
-        <div className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-3">
-          <dt className="text-slate-400">Classification</dt>
-          <dd className="mt-1 font-semibold text-[#22d3ee]">{current.classification}</dd>
+        <div className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3">
+          <dt className="text-[#A8A29E]">Classification</dt>
+          <dd className="mt-1 font-semibold text-[#34D399]">{current.classification}</dd>
         </div>
-        <div className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-3">
-          <dt className="text-slate-400">Subnet Mask</dt>
+        <div className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3">
+          <dt className="text-[#A8A29E]">Subnet Mask</dt>
           <dd className="mt-1 font-semibold text-white" style={{ fontFamily: 'var(--font-mono)' }}>
             {current.mask}
           </dd>
         </div>
-        <div className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-3">
-          <dt className="text-slate-400">Usable Host Range</dt>
+        <div className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3">
+          <dt className="text-[#A8A29E]">Usable Host Range</dt>
           <dd className="mt-1 font-semibold text-white" style={{ fontFamily: 'var(--font-mono)' }}>
             {current.range}
           </dd>
         </div>
-        <div className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-3">
-          <dt className="text-slate-400">Usable Host Count</dt>
-          <dd className="mt-1 font-semibold text-[#22c55e]">
+        <div className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3">
+          <dt className="text-[#A8A29E]">Usable Host Count</dt>
+          <dd className="mt-1 font-semibold text-[#34D399]">
             {current.usableHosts.toLocaleString()} hosts
           </dd>
         </div>
       </dl>
 
-      <p className="text-xs leading-relaxed text-slate-300">{current.note}</p>
+      <p className="text-xs leading-relaxed text-[#A8A29E]">{current.note}</p>
     </div>
   );
 }
@@ -562,20 +561,20 @@ function NetworkSimulator({ initialTab = 'tcp' }: { initialTab?: string }) {
   const [handshakeStep, setHandshakeStep] = useState(1);
 
   return (
-    <div className="rounded-xl border border-[#1e2f4d] bg-[#040812] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 text-xs font-semibold text-white">
-          <Network className="h-4 w-4 text-[#22d3ee]" />
+          <Network className="h-4 w-4 text-[#34D399]" />
           <span>Networking Protocol & Port Simulator</span>
         </span>
-        <div className="inline-flex items-center gap-1 rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-0.5">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-0.5">
           {(['tcp', 'udp', 'ports'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
-                tab === t ? 'bg-[#22d3ee] text-[#080e1b] font-semibold' : 'text-slate-300 hover:text-white'
+                tab === t ? 'bg-[#34D399] text-[#111111] font-semibold' : 'text-[#A8A29E] hover:text-white'
               }`}
             >
               {t === 'tcp' ? 'TCP' : t === 'udp' ? 'UDP' : 'Ports'}
@@ -598,38 +597,38 @@ function NetworkSimulator({ initialTab = 'tcp' }: { initialTab?: string }) {
                 onClick={() => setHandshakeStep(s.step)}
                 className={`rounded-lg border p-3 transition-colors cursor-pointer ${
                   handshakeStep >= s.step
-                    ? 'border-[#22c55e]/60 bg-[#22c55e]/10 text-white'
-                    : 'border-[#1e2f4d] bg-[#101a2b] text-slate-400'
+                    ? 'border-[#34D399]/60 bg-[#34D399]/10 text-white'
+                    : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
                 }`}
               >
                 <p className="font-semibold" style={{ fontFamily: 'var(--font-mono)' }}>
                   {s.label}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-300">{s.desc}</p>
+                <p className="mt-1 text-[11px] text-[#A8A29E]">{s.desc}</p>
               </button>
             ))}
           </div>
-          <p className="text-xs text-slate-300">
-            Active stage: <span className="text-[#22d3ee] font-semibold">Step {handshakeStep} of 3</span>. Click each packet stage to walk through the TCP handshake.
+          <p className="text-xs text-[#A8A29E]">
+            Active stage: <span className="text-[#34D399] font-semibold">Step {handshakeStep} of 3</span>. Click each packet stage to walk through the TCP handshake.
           </p>
         </div>
       )}
 
       {tab === 'udp' && (
-        <div className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-4 space-y-2 text-xs">
+        <div className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2 text-xs">
           <p className="font-semibold text-white" style={{ fontFamily: 'var(--font-mono)' }}>
             Client  ----[ DNS / Voice Datagram ]----&gt;  Server
           </p>
-          <p className="text-slate-300 leading-relaxed">
+          <p className="text-[#A8A29E] leading-relaxed">
             No handshake, no delivery acknowledgments, and smaller headers. Perfect for real-time audio/video streaming and fast DNS lookups.
           </p>
         </div>
       )}
 
       {tab === 'ports' && (
-        <div className="overflow-x-auto rounded-lg border border-[#1e2f4d]">
+        <div className="overflow-x-auto rounded-lg border border-[#2E2E2E]">
           <table className="w-full text-left text-xs tabular-nums">
-            <thead className="border-b border-[#1e2f4d] bg-[#101a2b] text-slate-400">
+            <thead className="border-b border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]">
               <tr>
                 <th className="py-2 px-3 font-medium">Port</th>
                 <th className="py-2 px-3 font-medium">Service</th>
@@ -637,21 +636,21 @@ function NetworkSimulator({ initialTab = 'tcp' }: { initialTab?: string }) {
                 <th className="py-2 px-3 font-medium">Risk</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1e2f4d] bg-[#080e1b]">
+            <tbody className="divide-y divide-[#2E2E2E] bg-[#111111]">
               {SIM_PORTS.map((row) => (
                 <tr key={row.port} title={row.note}>
-                  <td className="py-2 px-3 font-semibold text-[#22d3ee]" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <td className="py-2 px-3 font-semibold text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                     {row.port}
                   </td>
                   <td className="py-2 px-3 text-white">{row.service}</td>
-                  <td className="py-2 px-3 text-slate-300">{row.status}</td>
+                  <td className="py-2 px-3 text-[#A8A29E]">{row.status}</td>
                   <td
                     className={`py-2 px-3 font-semibold ${
                       row.risk === 'High Risk'
-                        ? 'text-rose-400'
+                        ? 'text-[#F87171]'
                         : row.risk === 'Medium'
-                          ? 'text-amber-300'
-                          : 'text-[#22c55e]'
+                          ? 'text-[#FBBF24]'
+                          : 'text-[#34D399]'
                     }`}
                   >
                     {row.risk}
@@ -689,20 +688,20 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
   const isCookieHardened = httpOnly && secure && sameSite;
 
   return (
-    <div className="rounded-xl border border-[#1e2f4d] bg-[#040812] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 text-xs font-semibold text-white">
-          <Globe className="h-4 w-4 text-[#22d3ee]" />
+          <Globe className="h-4 w-4 text-[#34D399]" />
           <span>Web Sandbox — https://notes.cyberlab.local</span>
         </span>
-        <div className="inline-flex items-center gap-1 rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-0.5">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-0.5">
           {(['lifecycle', 'headers', 'defenses'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
-                tab === t ? 'bg-[#22d3ee] text-[#080e1b] font-semibold' : 'text-slate-300 hover:text-white'
+                tab === t ? 'bg-[#34D399] text-[#111111] font-semibold' : 'text-[#A8A29E] hover:text-white'
               }`}
             >
               {t === 'lifecycle' ? 'Lifecycle' : t === 'headers' ? 'Cookies' : 'Defenses'}
@@ -719,10 +718,10 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
             { n: '3', t: 'HTTP Request', d: 'GET /dashboard + cookies' },
             { n: '4', t: 'Server Auth', d: 'Checks session before data' },
           ].map((step) => (
-            <div key={step.n} className="rounded-lg border border-[#1e2f4d] bg-[#101a2b] p-3">
-              <span className="text-[#22d3ee] font-bold">Step {step.n}</span>
+            <div key={step.n} className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-3">
+              <span className="text-[#34D399] font-bold">Step {step.n}</span>
               <p className="mt-1 font-semibold text-white">{step.t}</p>
-              <p className="mt-1 text-[11px] text-slate-400">{step.d}</p>
+              <p className="mt-1 text-[11px] text-[#A8A29E]">{step.d}</p>
             </div>
           ))}
         </div>
@@ -742,8 +741,8 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
                 onClick={flag.toggle}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-medium cursor-pointer transition-colors ${
                   flag.value
-                    ? 'border-[#22c55e]/60 bg-[#22c55e]/15 text-[#22c55e]'
-                    : 'border-[#1e2f4d] bg-[#101a2b] text-slate-300 hover:border-[#22d3ee]/50'
+                    ? 'border-[#34D399]/60 bg-[#34D399]/15 text-[#34D399]'
+                    : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/50'
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -753,13 +752,15 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
           </div>
 
           <pre
-            className="rounded-lg border border-[#1e2f4d] bg-[#0a1222] p-3 text-xs text-cyan-200 overflow-x-auto"
+            tabIndex={0}
+            aria-label="Simulated Set-Cookie header"
+            className="rounded-lg border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-[#34D399] overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             {`Set-Cookie: session_id=demo_8a9f2; ${cookieFlags}`}
           </pre>
 
-          <p className={`inline-flex items-center gap-1.5 text-xs font-medium ${isCookieHardened ? 'text-[#22c55e]' : 'text-amber-300'}`}>
+          <p className={`inline-flex items-center gap-1.5 text-xs font-medium ${isCookieHardened ? 'text-[#34D399]' : 'text-[#FBBF24]'}`}>
             {isCookieHardened ? <ShieldCheck className="h-4 w-4" /> : <ShieldAlert className="h-4 w-4" />}
             <span>
               {isCookieHardened
@@ -778,8 +779,8 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
               onClick={() => setParamQueries((v) => !v)}
               className={`rounded-lg border px-3 py-1.5 font-medium cursor-pointer transition-colors ${
                 paramQueries
-                  ? 'border-[#22c55e]/60 bg-[#22c55e]/15 text-[#22c55e]'
-                  : 'border-[#1e2f4d] bg-[#101a2b] text-slate-300'
+                  ? 'border-[#34D399]/60 bg-[#34D399]/15 text-[#34D399]'
+                  : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
               }`}
             >
               Parameterized Queries: {paramQueries ? 'ON' : 'OFF'}
@@ -789,15 +790,17 @@ function WebSecuritySandbox({ initialTab = 'headers' }: { initialTab?: string })
               onClick={() => setCspEnabled((v) => !v)}
               className={`rounded-lg border px-3 py-1.5 font-medium cursor-pointer transition-colors ${
                 cspEnabled
-                  ? 'border-[#22c55e]/60 bg-[#22c55e]/15 text-[#22c55e]'
-                  : 'border-[#1e2f4d] bg-[#101a2b] text-slate-300'
+                  ? 'border-[#34D399]/60 bg-[#34D399]/15 text-[#34D399]'
+                  : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
               }`}
             >
               Content-Security-Policy (CSP): {cspEnabled ? 'ON' : 'OFF'}
             </button>
           </div>
           <pre
-            className="rounded-lg border border-[#1e2f4d] bg-[#0a1222] p-3 text-slate-200 overflow-x-auto leading-relaxed"
+            tabIndex={0}
+            aria-label="Simulated SQL query and CSP header"
+            className="rounded-lg border border-[#2E2E2E] bg-[#111111] p-3 text-[#F5F5F4] overflow-x-auto leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             {paramQueries

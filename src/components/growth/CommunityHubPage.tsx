@@ -126,13 +126,13 @@ export function CommunityHubPage({
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#060b16] text-slate-100 pb-20">
-      <section className="relative overflow-hidden border-b border-cyan-500/15 bg-gradient-to-b from-[#0b162c] via-[#071022] to-[#060b16]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#111111] text-[#F5F5F4] pb-20">
+      <section className="relative overflow-hidden border-b border-[#34D399]/15 bg-gradient-to-b from-[#1A1A1A] via-[#111111] to-[#111111]">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none opacity-55" />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 py-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#34D399]">
                 Beginner Learning Community
               </p>
               <h1
@@ -141,7 +141,7 @@ export function CommunityHubPage({
               >
                 Forum, Teams & Weekly Challenges
               </h1>
-              <p className="mt-2 max-w-2xl text-sm text-slate-300">
+              <p className="mt-2 max-w-2xl text-sm text-[#A8A29E]">
                 Ask questions, team up for weekly CTFs, invite classmates, and moderate posts safely.
                 All posts shown here are real entries saved locally in this browser (zero fake users).
               </p>
@@ -149,7 +149,7 @@ export function CommunityHubPage({
             <button
               type="button"
               onClick={onOpenProfile}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/12 px-4 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer shrink-0"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#34D399]/40 bg-[#34D399]/12 px-4 text-xs font-bold text-[#34D399] hover:bg-[#34D399]/20 transition-colors cursor-pointer shrink-0"
             >
               <Trophy className="h-4 w-4" />
               <span>View Profile & Certificates</span>
@@ -179,8 +179,8 @@ export function CommunityHubPage({
                   onClick={() => setTab(item.id)}
                   className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-cyan-400 text-[#040812]'
-                      : 'border border-[#1d3356] bg-[#0b1424] text-slate-300 hover:border-cyan-400/50 hover:text-white'
+                      ? 'bg-[#34D399] text-[#111111]'
+                      : 'border border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:border-[#34D399]/50 hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -198,7 +198,7 @@ export function CommunityHubPage({
             {/* Compose Thread */}
             <form
               onSubmit={handleCreatePost}
-              className="lg:col-span-4 rounded-3xl border border-[#1d3356] bg-[#0b1424] p-6 space-y-4"
+              className="lg:col-span-4 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 space-y-4"
             >
               <h2
                 className="text-lg font-bold text-white"
@@ -207,11 +207,11 @@ export function CommunityHubPage({
                 Start a Discussion
               </h2>
               <div className="space-y-2">
-                <label className="block text-xs text-slate-400">Category</label>
+                <label className="block text-xs text-[#A8A29E]">Category</label>
                 <select
                   value={postCat}
                   onChange={(e) => setPostCat(e.target.value as ForumCategory)}
-                  className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2.5 text-xs text-white focus:border-[#34D399] focus:outline-none"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -221,32 +221,32 @@ export function CommunityHubPage({
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="block text-xs text-slate-400">Title</label>
+                <label className="block text-xs text-[#A8A29E]">Title</label>
                 <input
                   value={postTitle}
                   onChange={(e) => setPostTitle(e.target.value)}
                   placeholder="e.g. Stuck on DNS port check in Room 2"
-                  className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
                 />
               </div>
               <div className="space-y-2">
-                <label className="block text-xs text-slate-400">Details</label>
+                <label className="block text-xs text-[#A8A29E]">Details</label>
                 <textarea
                   rows={4}
                   value={postBody}
                   onChange={(e) => setPostBody(e.target.value)}
                   placeholder="Share what you tried and what confused you..."
-                  className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none resize-none"
                 />
               </div>
               <button
                 type="submit"
-                className="flex min-h-[42px] w-full items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-xs font-bold text-[#040812] hover:brightness-110 transition-all cursor-pointer"
+                className="flex min-h-[42px] w-full items-center justify-center rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] text-xs font-bold text-[#111111] hover:brightness-110 transition-all cursor-pointer"
               >
                 Post to Forum
               </button>
-              <p className="text-[11px] text-slate-500">
-                Posting as <strong className="text-slate-300">@{actorKey}</strong> · stored locally.
+              <p className="text-[11px] text-[#A8A29E]">
+                Posting as <strong className="text-[#A8A29E]">@{actorKey}</strong> · stored locally.
               </p>
             </form>
 
@@ -261,8 +261,8 @@ export function CommunityHubPage({
                       onClick={() => setCatFilter(cat)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                         catFilter === cat
-                          ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-200'
-                          : 'border border-white/[0.08] bg-[#0b1424] text-slate-400 hover:text-white'
+                          ? 'bg-[#34D399]/20 border border-[#34D399]/50 text-[#34D399]'
+                          : 'border border-white/[0.08] bg-[#1A1A1A] text-[#A8A29E] hover:text-white'
                       }`}
                     >
                       {cat}
@@ -270,12 +270,12 @@ export function CommunityHubPage({
                   ))}
                 </div>
                 <div className="relative w-full sm:w-52">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#A8A29E]" />
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search threads..."
-                    className="w-full rounded-lg border border-[#1d3356] bg-[#0b1424] pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
                   />
                 </div>
               </div>
@@ -286,24 +286,24 @@ export function CommunityHubPage({
                 return (
                   <article
                     key={post.id}
-                    className={`rounded-3xl border p-6 space-y-4 ${
+                    className={`rounded-xl border p-6 space-y-4 ${
                       post.pinnedOfficial
-                        ? 'border-cyan-400/40 bg-gradient-to-br from-[#0b1a33] to-[#0b1424]'
-                        : 'border-[#1d3356] bg-[#0b1424]'
+                        ? 'border-[#34D399]/40 bg-gradient-to-br from-[#0b1a33] to-[#1A1A1A]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-cyan-500/15 border border-cyan-400/35 px-2 py-0.5 font-semibold text-cyan-200">
+                        <span className="rounded-md bg-[#34D399]/15 border border-[#34D399]/35 px-2 py-0.5 font-semibold text-[#34D399]">
                           {post.category}
                         </span>
                         {post.pinnedOfficial && (
-                          <span className="rounded-md bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 font-semibold text-amber-200">
+                          <span className="rounded-md -[#FBBF24]/15 border -[#FBBF24]/35 px-2 py-0.5 font-semibold -[#FBBF24]">
                             Official Starter Guide
                           </span>
                         )}
                       </div>
-                      <span className="text-slate-400">
+                      <span className="text-[#A8A29E]">
                         {post.authorName} · @{post.authorUsername}
                       </span>
                     </div>
@@ -315,7 +315,7 @@ export function CommunityHubPage({
                       >
                         {post.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{post.body}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#A8A29E]">{post.body}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
@@ -325,8 +325,8 @@ export function CommunityHubPage({
                           onClick={() => onToggleReaction(post.id, 'upvote')}
                           className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                             upvoted
-                              ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
-                              : 'border-[#1d3356] bg-[#060b16] text-slate-300 hover:border-cyan-400/40'
+                              ? 'border-[#34D399]/60 bg-[#34D399]/20 text-[#34D399]'
+                              : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] hover:border-[#34D399]/40'
                           }`}
                         >
                           <ThumbsUp className="h-3.5 w-3.5" />
@@ -337,8 +337,8 @@ export function CommunityHubPage({
                           onClick={() => onToggleReaction(post.id, 'helpful')}
                           className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                             helpful
-                              ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
-                              : 'border-[#1d3356] bg-[#060b16] text-slate-300 hover:border-amber-400/40'
+                              ? '-[#FBBF24]/60 -[#FBBF24]/20 -[#FBBF24]'
+                              : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] hover:-[#FBBF24]/40'
                           }`}
                         >
                           <Flame className="h-3.5 w-3.5" />
@@ -351,7 +351,7 @@ export function CommunityHubPage({
                           setReportTargetId(reportTargetId === post.id ? null : post.id);
                           setReportReason('');
                         }}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-300 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs text-[#A8A29E] hover:text-[#F87171] cursor-pointer"
                       >
                         <Flag className="h-3.5 w-3.5" />
                         <span>Report</span>
@@ -359,12 +359,12 @@ export function CommunityHubPage({
                     </div>
 
                     {reportTargetId === post.id && (
-                      <div className="flex flex-col sm:flex-row gap-2 rounded-xl border border-rose-400/35 bg-rose-500/10 p-3">
+                      <div className="flex flex-col sm:flex-row gap-2 rounded-xl border -[#F87171]/35 -[#F87171]/10 p-3">
                         <input
                           value={reportReason}
                           onChange={(e) => setReportReason(e.target.value)}
                           placeholder="Reason for reporting (spam, abuse, unsafe content)..."
-                          className="flex-1 rounded-lg border border-rose-400/30 bg-[#060b16] px-3 py-1.5 text-xs text-white outline-none"
+                          className="flex-1 rounded-lg border -[#F87171]/30 bg-[#111111] px-3 py-1.5 text-xs text-white outline-none"
                         />
                         <button
                           type="button"
@@ -374,7 +374,7 @@ export function CommunityHubPage({
                               setReportReason('');
                             }
                           }}
-                          className="rounded-lg bg-rose-400 px-3.5 py-1.5 text-xs font-bold text-[#040812] cursor-pointer"
+                          className="rounded-lg -[#F87171] px-3.5 py-1.5 text-xs font-bold text-[#111111] cursor-pointer"
                         >
                           Submit Report
                         </button>
@@ -386,13 +386,13 @@ export function CommunityHubPage({
                       {post.comments.map((cmt) => (
                         <div
                           key={cmt.id}
-                          className="rounded-xl border border-white/[0.06] bg-[#060b16] px-4 py-2.5 text-xs"
+                          className="rounded-xl border border-white/[0.06] bg-[#111111] px-4 py-2.5 text-xs"
                         >
-                          <p className="font-semibold text-cyan-200">
+                          <p className="font-semibold text-[#34D399]">
                             {cmt.authorName}{' '}
-                            <span className="font-normal text-slate-500">@{cmt.authorUsername}</span>
+                            <span className="font-normal text-[#A8A29E]">@{cmt.authorUsername}</span>
                           </p>
-                          <p className="mt-1 text-slate-300">{cmt.body}</p>
+                          <p className="mt-1 text-[#A8A29E]">{cmt.body}</p>
                         </div>
                       ))}
                       <div className="flex gap-2">
@@ -402,7 +402,7 @@ export function CommunityHubPage({
                             setCommentDrafts((prev) => ({ ...prev, [post.id]: e.target.value }))
                           }
                           placeholder="Write a helpful reply..."
-                          className="flex-1 rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                          className="flex-1 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -412,7 +412,7 @@ export function CommunityHubPage({
                               setCommentDrafts((prev) => ({ ...prev, [post.id]: '' }));
                             }
                           }}
-                          className="rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 cursor-pointer"
+                          className="rounded-xl border border-[#34D399]/40 bg-[#34D399]/15 px-4 text-xs font-semibold text-[#34D399] hover:bg-[#34D399]/25 cursor-pointer"
                         >
                           Reply
                         </button>
@@ -429,7 +429,7 @@ export function CommunityHubPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleCreateTeam}
-              className="lg:col-span-4 rounded-3xl border border-[#1d3356] bg-[#0b1424] p-6 space-y-4"
+              className="lg:col-span-4 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 space-y-4"
             >
               <h2
                 className="text-lg font-bold text-white"
@@ -441,23 +441,23 @@ export function CommunityHubPage({
                 value={teamName}
                 onChange={(e) => setTeamName(e.target.value)}
                 placeholder="Team name (e.g. Packet Phantoms)"
-                className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
               />
               <input
                 value={teamMotto}
                 onChange={(e) => setTeamMotto(e.target.value)}
                 placeholder="Short motto"
-                className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
               />
               <input
                 value={teamFocus}
                 onChange={(e) => setTeamFocus(e.target.value)}
                 placeholder="Focus track"
-                className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
               />
               <button
                 type="submit"
-                className="flex min-h-[42px] w-full items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-xs font-bold text-[#040812] hover:brightness-110 transition-all cursor-pointer"
+                className="flex min-h-[42px] w-full items-center justify-center rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] text-xs font-bold text-[#111111] hover:brightness-110 transition-all cursor-pointer"
               >
                 Launch Team
               </button>
@@ -465,10 +465,10 @@ export function CommunityHubPage({
 
             <div className="lg:col-span-8 space-y-4">
               {store.teams.length === 0 ? (
-                <div className="rounded-3xl border border-[#1d3356] bg-[#0b1424] p-10 text-center space-y-2">
-                  <Users className="mx-auto h-8 w-8 text-cyan-300" />
+                <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-10 text-center space-y-2">
+                  <Users className="mx-auto h-8 w-8 text-[#34D399]" />
                   <p className="text-base font-bold text-white">No teams created yet</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#A8A29E]">
                     No fake teams are seeded. Create the very first cybersecurity team on this
                     browser to collaborate on weekly challenges.
                   </p>
@@ -480,23 +480,23 @@ export function CommunityHubPage({
                     return (
                       <div
                         key={team.id}
-                        className="rounded-3xl border border-[#1d3356] bg-[#0b1424] p-6 space-y-3"
+                        className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <h3 className="text-lg font-bold text-white">{team.name}</h3>
-                            <p className="text-xs text-cyan-300">{team.focus}</p>
+                            <p className="text-xs text-[#34D399]">{team.focus}</p>
                           </div>
-                          <span className="text-xs text-slate-400 tabular-nums">
+                          <span className="text-xs text-[#A8A29E] tabular-nums">
                             {team.members.length} member{team.members.length === 1 ? '' : 's'}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-300 italic">“{team.motto}”</p>
+                        <p className="text-xs text-[#A8A29E] italic">“{team.motto}”</p>
                         <div className="flex flex-wrap gap-1.5 text-[11px]">
                           {team.members.map((m) => (
                             <span
                               key={m.username}
-                              className="rounded-md border border-white/10 bg-[#060b16] px-2 py-0.5 text-slate-300"
+                              className="rounded-md border border-white/10 bg-[#111111] px-2 py-0.5 text-[#A8A29E]"
                             >
                               @{m.username}
                             </span>
@@ -507,8 +507,8 @@ export function CommunityHubPage({
                           onClick={() => onToggleTeamMembership(team.id)}
                           className={`flex min-h-[38px] w-full items-center justify-center rounded-xl text-xs font-bold cursor-pointer transition-colors ${
                             isMember
-                              ? 'border border-rose-400/40 bg-rose-500/12 text-rose-200 hover:bg-rose-500/20'
-                              : 'border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25'
+                              ? 'border -[#F87171]/40 -[#F87171]/12 text-[#F87171] hover:-[#F87171]/20'
+                              : 'border border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399] hover:bg-[#34D399]/25'
                           }`}
                         >
                           {isMember ? 'Leave Team' : 'Join Team'}
@@ -527,11 +527,11 @@ export function CommunityHubPage({
             {WEEKLY_COMMUNITY_CHALLENGES.map((wk) => (
               <div
                 key={wk.id}
-                className="flex flex-col rounded-3xl border border-[#1d3356] bg-[#0b1424] p-6"
+                className="flex flex-col rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-cyan-300">{wk.weekLabel}</span>
-                  <span className="text-emerald-300 font-bold tabular-nums">+{wk.xp} XP</span>
+                  <span className="font-bold text-[#34D399]">{wk.weekLabel}</span>
+                  <span className="text-[#34D399] font-bold tabular-nums">+{wk.xp} XP</span>
                 </div>
                 <h3
                   className="mt-3 text-xl font-bold text-white"
@@ -539,16 +539,16 @@ export function CommunityHubPage({
                 >
                   {wk.title}
                 </h3>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#A8A29E]">
                   {wk.category} · {wk.difficulty}
                 </p>
-                <p className="mt-3 flex-1 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-3 flex-1 text-sm text-[#A8A29E] leading-relaxed">
                   {wk.description}
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenTarget(wk.targetView, wk.targetSlug)}
-                  className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 text-xs font-bold text-[#040812] hover:brightness-110 transition-all cursor-pointer"
+                  className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-4 text-xs font-bold text-[#111111] hover:brightness-110 transition-all cursor-pointer"
                 >
                   <span>Start Challenge</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -559,44 +559,44 @@ export function CommunityHubPage({
         )}
 
         {tab === 'referrals' && (
-          <div className="max-w-2xl mx-auto rounded-3xl border border-cyan-500/30 bg-[#0b1424] p-8 space-y-5">
+          <div className="max-w-2xl mx-auto rounded-xl border border-[#34D399]/30 bg-[#1A1A1A] p-8 space-y-5">
             <h2
               className="text-2xl font-bold text-white"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               Invite Friends & Earn +75 XP Per Referral
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#A8A29E] leading-relaxed">
               Every registered profile receives a unique invite link. Self-referrals are blocked.
               In this local demo build, referral conversions are recorded when a new local account
               signs up using your link on this browser.
             </p>
             {user ? (
               <>
-                <div className="flex items-center gap-2 rounded-xl border border-[#1d3356] bg-[#060b16] p-3">
+                <div className="flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#111111] p-3">
                   <input
                     readOnly
                     value={refUrl}
-                    className="flex-1 bg-transparent font-mono text-xs text-cyan-200 outline-none truncate"
+                    className="flex-1 bg-transparent font-mono text-xs text-[#34D399] outline-none truncate"
                   />
                   <button
                     type="button"
                     onClick={copyInvite}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-cyan-400 px-4 text-xs font-bold text-[#040812] cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#34D399] px-4 text-xs font-bold text-[#111111] cursor-pointer"
                   >
                     <Copy className="h-3.5 w-3.5" /> Copy
                   </button>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-[#060b16] p-4 space-y-2">
-                  <p className="text-xs font-bold text-slate-300 tabular-nums">
+                <div className="rounded-xl border border-white/[0.06] bg-[#111111] p-4 space-y-2">
+                  <p className="text-xs font-bold text-[#A8A29E] tabular-nums">
                     Converted Referrals ({myReferrals.length}) · +{myReferrals.length * 75} XP
                   </p>
                   {myReferrals.length === 0 ? (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#A8A29E]">
                       No referrals recorded yet. Share your link above to invite your first peer.
                     </p>
                   ) : (
-                    <ul className="space-y-1 text-xs text-emerald-300">
+                    <ul className="space-y-1 text-xs text-[#34D399]">
                       {myReferrals.map((r) => (
                         <li key={r.referredUsername}>
                           @{r.referredUsername} joined via {r.referrerCode}
@@ -610,7 +610,7 @@ export function CommunityHubPage({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-sm font-bold text-[#040812] cursor-pointer"
+                className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] text-sm font-bold text-[#111111] cursor-pointer"
               >
                 Sign In to Get Your Referral Link
               </button>
@@ -620,25 +620,25 @@ export function CommunityHubPage({
 
         {tab === 'moderation' && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs text-amber-100">
+            <div className="rounded-xl border -[#FBBF24]/30 -[#FBBF24]/10 p-4 text-xs text-[#F5F5F4]">
               <strong>Local Moderation Queue:</strong> Reports submitted from forum threads appear
               here so moderators can dismiss false flags or hide unsafe posts. Connect Supabase for
               server-enforced moderator roles.
             </div>
             {store.reports.length === 0 ? (
-              <div className="rounded-3xl border border-[#1d3356] bg-[#0b1424] p-10 text-center text-sm text-slate-400">
+              <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-10 text-center text-sm text-[#A8A29E]">
                 Moderation queue is clean. Zero open reports.
               </div>
             ) : (
               store.reports.map((rep) => (
                 <div
                   key={rep.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#1d3356] bg-[#0b1424] p-5"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5"
                 >
                   <div>
                     <p className="text-sm font-bold text-white">{rep.postTitle}</p>
-                    <p className="text-xs text-slate-300 mt-1">Reason: {rep.reason}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-xs text-[#A8A29E] mt-1">Reason: {rep.reason}</p>
+                    <p className="text-[11px] text-[#A8A29E] mt-0.5">
                       Reported by @{rep.reportedBy} · Status: {rep.status}
                     </p>
                   </div>
@@ -647,14 +647,14 @@ export function CommunityHubPage({
                       <button
                         type="button"
                         onClick={() => onResolveReport(rep.id, 'dismiss')}
-                        className="rounded-xl border border-[#243d63] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/50 cursor-pointer"
+                        className="rounded-xl border border-[#243d63] px-3.5 py-2 text-xs font-semibold text-[#F5F5F4] hover:border-[#34D399]/50 cursor-pointer"
                       >
                         Keep Post
                       </button>
                       <button
                         type="button"
                         onClick={() => onResolveReport(rep.id, 'remove')}
-                        className="rounded-xl bg-rose-400 px-3.5 py-2 text-xs font-bold text-[#040812] hover:bg-rose-300 cursor-pointer"
+                        className="rounded-xl -[#F87171] px-3.5 py-2 text-xs font-bold text-[#111111] hover:-[#F87171] cursor-pointer"
                       >
                         Hide Post
                       </button>

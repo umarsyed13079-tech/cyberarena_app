@@ -164,9 +164,9 @@ export function AppSecDefenseLabPage({
 
   const strengthBarClass =
     passwordAnalysis.strengthLabel === 'Very Strong'
-      ? 'from-emerald-400 to-cyan-300'
+      ? 'from-emerald-400 to-[#34D399]'
       : passwordAnalysis.strengthLabel === 'Strong'
-        ? 'from-cyan-400 to-sky-400'
+        ? 'from-[#34D399] to-[#34D399]'
         : passwordAnalysis.strengthLabel === 'Fair'
           ? 'from-amber-400 to-yellow-300'
           : passwordAnalysis.strengthLabel === 'Weak'
@@ -175,42 +175,42 @@ export function AppSecDefenseLabPage({
 
   const strengthTextClass =
     passwordAnalysis.strengthLabel === 'Very Strong'
-      ? 'text-emerald-300'
+      ? 'text-[#34D399]'
       : passwordAnalysis.strengthLabel === 'Strong'
-        ? 'text-cyan-300'
+        ? 'text-[#34D399]'
         : passwordAnalysis.strengthLabel === 'Fair'
-          ? 'text-amber-300'
+          ? 'text-[#FBBF24]'
           : passwordAnalysis.strengthLabel === 'Weak'
             ? 'text-orange-300'
-            : 'text-rose-300';
+            : 'text-[#F87171]';
 
   const escapedCharactersCount = charBreakdown.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="min-h-screen bg-[#080e1b] pb-20 pt-8 text-slate-100">
+    <div className="min-h-screen bg-[#111111] pb-20 pt-8 text-[#F5F5F4]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Top bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBackDashboard}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#1c2e4d] bg-[#0b1424] px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-xs font-medium text-[#A8A29E] transition-colors hover:border-[#34D399]/50 hover:text-white cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Dashboard</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 rounded-xl border border-[#1c2e4d] bg-[#0b1424] px-3.5 py-2 text-xs text-slate-300 tabular-nums">
-            <Lock className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-xs text-[#A8A29E] tabular-nums">
+            <Lock className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
             <span>100% browser-only sandbox · nothing leaves your device</span>
           </div>
         </div>
 
         {/* Hero header */}
-        <section className="rounded-3xl border border-[#1c2e4d] bg-gradient-to-br from-[#0b1424] via-[#0e1a30] to-[#0a1322] p-6 sm:p-8 shadow-2xl shadow-black/40">
+        <section className="rounded-xl border border-[#2E2E2E] bg-gradient-to-br from-[#1A1A1A] via-[#0e1a30] to-[#111111] p-6 sm:p-8 shadow-2xl shadow-black/40">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Interactive Module</span>
               </div>
@@ -220,31 +220,31 @@ export function AppSecDefenseLabPage({
               >
                 AppSec Defense Lab
               </h1>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A8A29E]">
                 Practice two foundational application security defenses right in your browser:
                 safe output encoding against Cross-Site Scripting (XSS) and measuring real
                 password entropy against online and offline cracking attacks.
               </p>
             </div>
 
-            <div className="w-full lg:w-72 rounded-2xl border border-[#1e3456] bg-[#080e1b]/90 p-4 tabular-nums">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="w-full lg:w-72 rounded-xl border border-[#1e3456] bg-[#111111]/90 p-4 tabular-nums">
+              <div className="flex items-center justify-between text-xs text-[#A8A29E]">
                 <span>Lab Progress</span>
-                <span className="font-semibold text-cyan-300">
+                <span className="font-semibold text-[#34D399]">
                   {completedCount} / {APPSEC_CHALLENGES.length} challenges
                 </span>
               </div>
               <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#152540]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-[#34D399] hover:bg-[#6EE7B7] transition-transform duration-300 origin-left"
                   style={{
                     transform: `scaleX(${completedCount / APPSEC_CHALLENGES.length})`,
                   }}
                 />
               </div>
               <div className="mt-3 flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1.5 text-slate-300">
-                  <Zap className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-[#A8A29E]">
+                  <Zap className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                   Module XP
                 </span>
                 <span className="font-semibold text-white">
@@ -269,18 +269,18 @@ export function AppSecDefenseLabPage({
               tabIndex={activeTab === 'xss' ? 0 : -1}
               onClick={() => setActiveTab('xss')}
               onKeyDown={(e) => handleTabKeyDown(e, 'xss')}
-              className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                 activeTab === 'xss'
-                  ? 'border-cyan-400/70 bg-cyan-500/12 text-white shadow-[0_0_24px_-12px_rgba(34,211,238,0.65)]'
-                  : 'border-[#1c2e4d] bg-[#080e1b]/70 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                  ? 'border-[#34D399]/70 bg-[#34D399]/12 text-white'
+                  : 'border-[#2E2E2E] bg-[#111111]/70 text-[#A8A29E] hover:border-[#34D399]/40 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                     activeTab === 'xss'
-                      ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-300'
-                      : 'border-[#1c2e4d] bg-[#0b1424] text-slate-400'
+                      ? 'border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]'
+                      : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
                   }`}
                 >
                   <Code2 className="h-4 w-4" aria-hidden="true" />
@@ -289,15 +289,15 @@ export function AppSecDefenseLabPage({
                   <span className="block text-sm font-semibold truncate">
                     XSS Escaping Sandbox
                   </span>
-                  <span className="block text-xs text-slate-400 truncate">
+                  <span className="block text-xs text-[#A8A29E] truncate">
                     Compare unsafe preview vs escaped output
                   </span>
                 </span>
               </span>
               {xssCompleted ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" aria-label="Completed" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#34D399]" aria-label="Completed" />
               ) : (
-                <span className="shrink-0 text-[11px] font-semibold text-cyan-300 tabular-nums">
+                <span className="shrink-0 text-[11px] font-semibold text-[#34D399] tabular-nums">
                   +{XP_REWARDS.appsecChallenge} XP
                 </span>
               )}
@@ -312,18 +312,18 @@ export function AppSecDefenseLabPage({
               tabIndex={activeTab === 'password' ? 0 : -1}
               onClick={() => setActiveTab('password')}
               onKeyDown={(e) => handleTabKeyDown(e, 'password')}
-              className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                 activeTab === 'password'
-                  ? 'border-cyan-400/70 bg-cyan-500/12 text-white shadow-[0_0_24px_-12px_rgba(34,211,238,0.65)]'
-                  : 'border-[#1c2e4d] bg-[#080e1b]/70 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                  ? 'border-[#34D399]/70 bg-[#34D399]/12 text-white'
+                  : 'border-[#2E2E2E] bg-[#111111]/70 text-[#A8A29E] hover:border-[#34D399]/40 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                     activeTab === 'password'
-                      ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-300'
-                      : 'border-[#1c2e4d] bg-[#0b1424] text-slate-400'
+                      ? 'border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]'
+                      : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
                   }`}
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
@@ -332,15 +332,15 @@ export function AppSecDefenseLabPage({
                   <span className="block text-sm font-semibold truncate">
                     Password Entropy Checker
                   </span>
-                  <span className="block text-xs text-slate-400 truncate">
+                  <span className="block text-xs text-[#A8A29E] truncate">
                     Live bits & offline vs online crack time
                   </span>
                 </span>
               </span>
               {passwordCompleted ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" aria-label="Completed" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#34D399]" aria-label="Completed" />
               ) : (
-                <span className="shrink-0 text-[11px] font-semibold text-cyan-300 tabular-nums">
+                <span className="shrink-0 text-[11px] font-semibold text-[#34D399] tabular-nums">
                   +{XP_REWARDS.appsecChallenge} XP
                 </span>
               )}
@@ -357,7 +357,7 @@ export function AppSecDefenseLabPage({
             className="mt-6 space-y-6"
           >
             {/* Payload Input Card */}
-            <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 sm:p-6">
+            <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2
@@ -366,12 +366,12 @@ export function AppSecDefenseLabPage({
                   >
                     1. Enter or choose an untrusted input payload
                   </h2>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#A8A29E]">
                     Input is analyzed and displayed strictly as plain text—no raw HTML or scripts
                     are ever executed.
                   </p>
                 </div>
-                <span className="text-xs font-medium text-cyan-300 tabular-nums">
+                <span className="text-xs font-medium text-[#34D399] tabular-nums">
                   {escapedCharactersCount} character{escapedCharactersCount === 1 ? '' : 's'} neutralized
                 </span>
               </div>
@@ -384,10 +384,10 @@ export function AppSecDefenseLabPage({
                       key={preset.id}
                       type="button"
                       onClick={() => handlePayloadChange(preset.payload)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                         isSelected
-                          ? 'border-cyan-400/70 bg-cyan-500/15 text-cyan-200'
-                          : 'border-[#1c2e4d] bg-[#080e1b] text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                          ? 'border-[#34D399]/70 bg-[#34D399]/15 text-[#34D399]'
+                          : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] hover:border-[#34D399]/40 hover:text-white'
                       }`}
                     >
                       {preset.label}
@@ -406,7 +406,7 @@ export function AppSecDefenseLabPage({
                 onChange={(e) => handlePayloadChange(e.target.value)}
                 placeholder="Type a payload like <img src=x onerror=alert(1)>"
                 spellCheck={false}
-                className="mt-4 w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-4 py-3 text-sm text-cyan-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                className="mt-4 w-full min-w-0 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 sm:px-4 py-3 text-sm text-[#F5F5F4] placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 style={{ fontFamily: 'var(--font-mono)' }}
               />
             </section>
@@ -414,14 +414,14 @@ export function AppSecDefenseLabPage({
             {/* Side-by-side comparison */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Simulated Vulnerable Render (safe plain text only!) */}
-              <section className="rounded-2xl border border-rose-500/35 bg-[#0b1424] p-5 flex flex-col">
+              <section className="rounded-xl border -[#F87171]/35 bg-[#1A1A1A] p-5 flex flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-300">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F87171]">
                       <ShieldAlert className="h-4 w-4" aria-hidden="true" />
                       <span>Vulnerable HTML Render (Simulated Safely)</span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#A8A29E]">
                       What an unsafe sink (like raw innerHTML) would receive — shown strictly as
                       plain text for safety.
                     </p>
@@ -429,7 +429,7 @@ export function AppSecDefenseLabPage({
                 </div>
 
                 <div
-                  className="mt-4 rounded-xl border border-rose-500/30 bg-[#140c16] p-4 text-xs sm:text-sm text-rose-100 break-all whitespace-pre-wrap"
+                  className="mt-4 rounded-xl border -[#F87171]/30 bg-[#140c16] p-4 text-xs sm:text-sm text-[#F5F5F4] break-all whitespace-pre-wrap"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   {`<div class="comment">${payload || ' '}</div>`}
@@ -441,25 +441,25 @@ export function AppSecDefenseLabPage({
                       {xssFindings.map((finding) => (
                         <li
                           key={finding.id}
-                          className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] px-3.5 py-2.5"
+                          className="rounded-xl border -[#F87171]/25 -[#F87171]/[0.06] px-3.5 py-2.5"
                         >
                           <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="font-semibold text-rose-200 flex items-center gap-1.5">
+                            <span className="font-semibold text-[#F87171] flex items-center gap-1.5">
                               <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               {finding.label}
                             </span>
-                            <code className="rounded bg-[#080e1b] px-1.5 py-0.5 text-[11px] text-rose-300">
+                            <code className="rounded bg-[#111111] px-1.5 py-0.5 text-[11px] text-[#F87171]">
                               {finding.match}
                             </code>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                          <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                             {finding.explanation}
                           </p>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <div className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-4 py-3 text-xs text-slate-400">
+                    <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-4 py-3 text-xs text-[#A8A29E]">
                       No obvious script tag, event handler, or HTML breakout detected in this text.
                       Try one of the preset attack payloads above to see how raw HTML sinks behave.
                     </div>
@@ -468,25 +468,25 @@ export function AppSecDefenseLabPage({
               </section>
 
               {/* Sanitized / Escaped Output */}
-              <section className="rounded-2xl border border-emerald-500/35 bg-[#0b1424] p-5 flex flex-col">
+              <section className="rounded-xl border -[#34D399]/35 bg-[#1A1A1A] p-5 flex flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399]">
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                       <span>Sanitized / Escaped Output</span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#A8A29E]">
                       HTML-entity-encoded string and how the browser safely displays it as inert text.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleCopyEscaped()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:border-emerald-400/50 hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#111111] px-2.5 py-1.5 text-[11px] font-medium text-[#F5F5F4] hover:-[#34D399]/50 hover:text-white transition-colors cursor-pointer shrink-0"
                   >
                     {copiedEscaped ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -499,11 +499,11 @@ export function AppSecDefenseLabPage({
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-1.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#A8A29E] mb-1.5">
                     HTML Source Sent to Browser
                   </p>
                   <div
-                    className="rounded-xl border border-emerald-500/30 bg-[#081715] p-4 text-xs sm:text-sm text-emerald-200 break-all whitespace-pre-wrap"
+                    className="rounded-xl border -[#34D399]/30 bg-[#081715] p-4 text-xs sm:text-sm text-[#34D399] break-all whitespace-pre-wrap"
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {`<div class="comment">${escapedPayload || ' '}</div>`}
@@ -511,66 +511,71 @@ export function AppSecDefenseLabPage({
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-1.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#A8A29E] mb-1.5">
                     What the User Safely Sees (Zero Script Execution)
                   </p>
-                  <div className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-4 text-sm text-slate-100 break-all whitespace-pre-wrap">
+                  <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 text-sm text-[#F5F5F4] break-all whitespace-pre-wrap">
                     {payload || '(empty output)'}
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-slate-400">
-                  Note: In React, normal JSX text interpolation (<code className="text-cyan-300">{'{userInput}'}</code>)
+                <p className="mt-4 text-xs leading-relaxed text-[#A8A29E]">
+                  Note: In React, normal JSX text interpolation (<code className="text-[#34D399]">{'{userInput}'}</code>)
                   already escapes text safely by default. Never pass untrusted input into raw HTML
-                  sinks or unvalidated <code className="text-cyan-300">href</code> attributes.
+                  sinks or unvalidated <code className="text-[#34D399]">href</code> attributes.
                 </p>
               </section>
             </div>
 
             {/* Character-by-character Escape Explanation Table */}
-            <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 sm:p-6">
+            <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-6">
               <h2
                 className="text-lg font-bold text-white"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 2. Why each character is escaped
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#A8A29E]">
                 Live counts reflect the exact characters found in your payload above.
               </p>
 
-              <div className="mt-4 overflow-x-auto">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Character escaping breakdown table"
+                className="mt-4 overflow-x-auto rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+              >
                 <table className="w-full min-w-[600px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#1c2e4d] text-slate-400">
+                    <tr className="border-b border-[#2E2E2E] text-[#A8A29E]">
                       <th className="py-2.5 pr-4 font-semibold">Character</th>
                       <th className="py-2.5 pr-4 font-semibold">Escaped Form</th>
                       <th className="py-2.5 pr-4 font-semibold text-right">In Payload</th>
                       <th className="py-2.5 font-semibold">Security Reason</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#15243e]">
+                  <tbody className="divide-y divide-[#2E2E2E]">
                     {charBreakdown.map((item) => (
                       <tr
                         key={item.char}
-                        className={item.count > 0 ? 'bg-cyan-500/[0.04]' : undefined}
+                        className={item.count > 0 ? 'bg-[#34D399]/[0.04]' : undefined}
                       >
                         <td className="py-3 pr-4 align-top">
                           <code
                             className={`inline-block rounded border px-2 py-0.5 font-bold ${
                               item.count > 0
-                                ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-200'
-                                : 'border-[#1c2e4d] bg-[#080e1b] text-slate-300'
+                                ? 'border-[#34D399]/50 bg-[#34D399]/15 text-[#34D399]'
+                                : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
                             }`}
                             style={{ fontFamily: 'var(--font-mono)' }}
                           >
                             {item.char}
                           </code>
-                          <span className="ml-2 text-slate-400">{item.label}</span>
+                          <span className="ml-2 text-[#A8A29E]">{item.label}</span>
                         </td>
                         <td className="py-3 pr-4 align-top">
                           <code
-                            className="text-emerald-300 font-semibold"
+                            className="text-[#34D399] font-semibold"
                             style={{ fontFamily: 'var(--font-mono)' }}
                           >
                             {item.entity}
@@ -578,12 +583,12 @@ export function AppSecDefenseLabPage({
                         </td>
                         <td
                           className={`py-3 pr-4 align-top text-right font-semibold tabular-nums ${
-                            item.count > 0 ? 'text-cyan-300' : 'text-slate-500'
+                            item.count > 0 ? 'text-[#34D399]' : 'text-[#A8A29E]'
                           }`}
                         >
                           {item.count}
                         </td>
-                        <td className="py-3 align-top leading-relaxed text-slate-300">
+                        <td className="py-3 align-top leading-relaxed text-[#A8A29E]">
                           {item.why}
                         </td>
                       </tr>
@@ -595,15 +600,15 @@ export function AppSecDefenseLabPage({
 
             {/* Tab 1 Defense Challenge */}
             <section
-              className={`rounded-2xl border p-5 sm:p-6 ${
+              className={`rounded-xl border p-5 sm:p-6 ${
                 xssCompleted
-                  ? 'border-emerald-500/45 bg-emerald-500/[0.06]'
-                  : 'border-cyan-500/35 bg-[#0b1424]'
+                  ? '-[#34D399]/45 -[#34D399]/[0.06]'
+                  : 'border-[#34D399]/35 bg-[#1A1A1A]'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399]">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Defense Challenge · +{XP_REWARDS.appsecChallenge} XP</span>
                   </div>
@@ -613,13 +618,13 @@ export function AppSecDefenseLabPage({
                   >
                     Neutralize Reflected XSS Safely
                   </h3>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#A8A29E]">
                     1) Inspect an active HTML/script payload in the sandbox above, then 2) choose
                     the most reliable engineering fix for displaying untrusted user comments.
                   </p>
                 </div>
                 {xssCompleted && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border -[#34D399]/40 -[#34D399]/15 px-3 py-1.5 text-xs font-semibold text-[#34D399]">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Completed (+{XP_REWARDS.appsecChallenge} XP)
                   </span>
@@ -629,7 +634,7 @@ export function AppSecDefenseLabPage({
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs">
                 <span
                   className={`inline-flex items-center gap-1.5 ${
-                    hasTestedVector ? 'text-emerald-300' : 'text-slate-400'
+                    hasTestedVector ? 'text-[#34D399]' : 'text-[#A8A29E]'
                   }`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -648,8 +653,8 @@ export function AppSecDefenseLabPage({
                         xssCompleted ? 'cursor-default' : 'cursor-pointer'
                       } ${
                         selected || (xssCompleted && option.correct)
-                          ? 'border-cyan-400/60 bg-cyan-500/10 text-white'
-                          : 'border-[#1c2e4d] bg-[#080e1b] text-slate-300 hover:border-cyan-400/35'
+                          ? 'border-[#34D399]/60 bg-[#34D399]/10 text-white'
+                          : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] hover:border-[#34D399]/35'
                       }`}
                     >
                       <input
@@ -658,7 +663,7 @@ export function AppSecDefenseLabPage({
                         value={option.id}
                         checked={xssCompleted ? option.correct : selected}
                         onChange={() => setSelectedXssOption(option.id)}
-                        className="mt-0.5 accent-cyan-400"
+                        className="mt-0.5 accent-[#34D399]"
                       />
                       <span className="leading-relaxed">{option.label}</span>
                     </label>
@@ -670,7 +675,7 @@ export function AppSecDefenseLabPage({
                 <p
                   role="status"
                   className={`mt-3 text-xs leading-relaxed ${
-                    xssCompleted ? 'text-emerald-300' : 'text-amber-300'
+                    xssCompleted ? 'text-[#34D399]' : 'text-[#FBBF24]'
                   }`}
                 >
                   {xssQuizMessage}
@@ -681,7 +686,7 @@ export function AppSecDefenseLabPage({
                 <button
                   type="button"
                   onClick={handleVerifyXssChallenge}
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-[#040812] hover:brightness-110 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-sm font-semibold text-[#111111] hover:brightness-110 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Verify Defense & Claim +{XP_REWARDS.appsecChallenge} XP</span>
@@ -700,7 +705,7 @@ export function AppSecDefenseLabPage({
             className="mt-6 space-y-6"
           >
             {/* Input + Entropy Meter */}
-            <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 sm:p-6">
+            <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2
@@ -709,7 +714,7 @@ export function AppSecDefenseLabPage({
                   >
                     1. Test a sample password or passphrase
                   </h2>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#A8A29E]">
                     Never enter your real banking or email password into any training tool—use a
                     made-up example. All math runs locally in memory.
                   </p>
@@ -721,7 +726,7 @@ export function AppSecDefenseLabPage({
                       setPasswordInput('Summer2024!');
                       setPasswordMessage(null);
                     }}
-                    className="rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-rose-400/50 hover:text-white cursor-pointer"
+                    className="rounded-lg border border-[#2E2E2E] bg-[#111111] px-2.5 py-1.5 text-[11px] font-medium text-[#A8A29E] hover:-[#F87171]/50 hover:text-white cursor-pointer"
                   >
                     Try weak sample
                   </button>
@@ -731,7 +736,7 @@ export function AppSecDefenseLabPage({
                       setPasswordInput('orbit!velvet-73#LANTERN');
                       setPasswordMessage(null);
                     }}
-                    className="rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:border-emerald-400/50 hover:text-white cursor-pointer"
+                    className="rounded-lg border border-[#2E2E2E] bg-[#111111] px-2.5 py-1.5 text-[11px] font-medium text-[#A8A29E] hover:-[#34D399]/50 hover:text-white cursor-pointer"
                   >
                     Try strong sample
                   </button>
@@ -752,14 +757,14 @@ export function AppSecDefenseLabPage({
                   }}
                   autoComplete="new-password"
                   placeholder="Type a fictional password or passphrase..."
-                  className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] py-3 pl-4 pr-12 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                  className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] py-3 pl-4 pr-12 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-[#111f38] hover:text-white cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg text-[#A8A29E] hover:bg-[#1A1A1A] hover:text-white cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -770,10 +775,10 @@ export function AppSecDefenseLabPage({
               </div>
 
               {/* Entropy Meter */}
-              <div className="mt-5 rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-4 tabular-nums">
+              <div className="mt-5 rounded-xl border border-[#2E2E2E] bg-[#111111] p-4 tabular-nums">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <span className="text-xs text-slate-400">Effective Entropy</span>
+                    <span className="text-xs text-[#A8A29E]">Effective Entropy</span>
                     <div className="flex items-baseline gap-2.5 mt-0.5">
                       <span
                         className={`text-3xl font-bold ${strengthTextClass}`}
@@ -786,12 +791,12 @@ export function AppSecDefenseLabPage({
                       </span>
                     </div>
                   </div>
-                  <div className="text-right text-xs text-slate-400">
+                  <div className="text-right text-xs text-[#A8A29E]">
                     <div>
-                      Length: <strong className="text-slate-100">{passwordAnalysis.length}</strong>
+                      Length: <strong className="text-[#F5F5F4]">{passwordAnalysis.length}</strong>
                     </div>
                     <div>
-                      Char pool: <strong className="text-slate-100">{passwordAnalysis.poolSize}</strong>
+                      Char pool: <strong className="text-[#F5F5F4]">{passwordAnalysis.poolSize}</strong>
                     </div>
                   </div>
                 </div>
@@ -803,16 +808,16 @@ export function AppSecDefenseLabPage({
                   />
                 </div>
 
-                <p className="mt-2.5 text-[11px] text-slate-400">
+                <p className="mt-2.5 text-[11px] text-[#A8A29E]">
                   Formula:{' '}
-                  <code className="text-cyan-300">
+                  <code className="text-[#34D399]">
                     H = L × log₂(pool)
                   </code>
                   {passwordAnalysis.penaltyBits > 0 ? (
                     <>
                       {' '}
                       → raw {passwordAnalysis.rawEntropyBits.toFixed(1)} bits minus{' '}
-                      <span className="text-amber-300">
+                      <span className="text-[#FBBF24]">
                         {passwordAnalysis.penaltyBits} bits
                       </span>{' '}
                       for predictable patterns.
@@ -838,8 +843,8 @@ export function AppSecDefenseLabPage({
                       key={item.label}
                       className={`rounded-md border px-2.5 py-1 font-medium ${
                         item.active
-                          ? 'border-emerald-400/45 bg-emerald-500/12 text-emerald-200'
-                          : 'border-[#1c2e4d] bg-[#0b1424] text-slate-500'
+                          ? '-[#34D399]/45 -[#34D399]/12 text-[#34D399]'
+                          : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E]'
                       }`}
                     >
                       {item.label}
@@ -851,8 +856,8 @@ export function AppSecDefenseLabPage({
 
             {/* Online vs Offline Crack Time Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300">
+              <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#34D399]">
                   <Server className="h-4 w-4" aria-hidden="true" />
                   <span>Online Attack (Rate-Limited)</span>
                 </div>
@@ -862,14 +867,14 @@ export function AppSecDefenseLabPage({
                 >
                   {passwordAnalysis.onlineCrackTime}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-[#A8A29E]">
                   Assumes ~100 guesses/second against a live login form with weak rate limiting.
                   Strong lockout rules, CAPTCHAs, and MFA slow online attackers dramatically.
                 </p>
               </section>
 
-              <section className="rounded-2xl border border-amber-500/30 bg-[#0b1424] p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
+              <section className="rounded-xl border -[#FBBF24]/30 bg-[#1A1A1A] p-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#FBBF24]">
                   <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                   <span>Offline Attack (Fast GPU Rig)</span>
                 </div>
@@ -879,7 +884,7 @@ export function AppSecDefenseLabPage({
                 >
                   {passwordAnalysis.offlineCrackTime}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-[#A8A29E]">
                   Assumes ~10 billion guesses/second if a weak hash database leaks. This is why
                   high entropy AND slow memory-hard hashes (Argon2id, bcrypt, scrypt) both matter.
                 </p>
@@ -887,7 +892,7 @@ export function AppSecDefenseLabPage({
             </div>
 
             {/* Warnings & Actionable Tips */}
-            <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 sm:p-6">
+            <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-6">
               <h2
                 className="text-lg font-bold text-white"
                 style={{ fontFamily: 'var(--font-display)' }}
@@ -900,9 +905,9 @@ export function AppSecDefenseLabPage({
                   {passwordAnalysis.warnings.map((warning) => (
                     <li
                       key={warning}
-                      className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/[0.06] px-3.5 py-2.5 text-xs text-amber-100"
+                      className="flex items-start gap-2.5 rounded-xl border -[#FBBF24]/30 -[#FBBF24]/[0.06] px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                     >
-                      <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300 mt-0.5" aria-hidden="true" />
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-[#FBBF24] mt-0.5" aria-hidden="true" />
                       <span>{warning}</span>
                     </li>
                   ))}
@@ -913,9 +918,9 @@ export function AppSecDefenseLabPage({
                 {passwordAnalysis.tips.map((tip) => (
                   <li
                     key={tip}
-                    className="flex items-start gap-2.5 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-xs text-slate-200"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                   >
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-300 mt-0.5" aria-hidden="true" />
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-[#34D399] mt-0.5" aria-hidden="true" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -924,15 +929,15 @@ export function AppSecDefenseLabPage({
 
             {/* Tab 2 Defense Challenge */}
             <section
-              className={`rounded-2xl border p-5 sm:p-6 ${
+              className={`rounded-xl border p-5 sm:p-6 ${
                 passwordCompleted
-                  ? 'border-emerald-500/45 bg-emerald-500/[0.06]'
-                  : 'border-cyan-500/35 bg-[#0b1424]'
+                  ? '-[#34D399]/45 -[#34D399]/[0.06]'
+                  : 'border-[#34D399]/35 bg-[#1A1A1A]'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399]">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Defense Challenge · +{XP_REWARDS.appsecChallenge} XP</span>
                   </div>
@@ -942,13 +947,13 @@ export function AppSecDefenseLabPage({
                   >
                     Engineer a High-Entropy Passphrase
                   </h3>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#A8A29E]">
                     Build a fictional password that satisfies every check below to resist offline
                     GPU cracking.
                   </p>
                 </div>
                 {passwordCompleted && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border -[#34D399]/40 -[#34D399]/15 px-3 py-1.5 text-xs font-semibold text-[#34D399]">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Completed (+{XP_REWARDS.appsecChallenge} XP)
                   </span>
@@ -978,8 +983,8 @@ export function AppSecDefenseLabPage({
                     key={req.label}
                     className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 ${
                       req.met || passwordCompleted
-                        ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                        : 'border-[#1c2e4d] bg-[#080e1b] text-slate-400'
+                        ? '-[#34D399]/40 -[#34D399]/10 text-[#34D399]'
+                        : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -992,7 +997,7 @@ export function AppSecDefenseLabPage({
                 <p
                   role="status"
                   className={`mt-3 text-xs leading-relaxed ${
-                    passwordCompleted ? 'text-emerald-300' : 'text-amber-300'
+                    passwordCompleted ? 'text-[#34D399]' : 'text-[#FBBF24]'
                   }`}
                 >
                   {passwordMessage}
@@ -1003,7 +1008,7 @@ export function AppSecDefenseLabPage({
                 <button
                   type="button"
                   onClick={handleClaimPasswordChallenge}
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-[#040812] hover:brightness-110 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-sm font-semibold text-[#111111] hover:brightness-110 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>Claim +{XP_REWARDS.appsecChallenge} XP</span>

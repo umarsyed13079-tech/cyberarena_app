@@ -102,20 +102,20 @@ export function CourseModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#1A2B48] bg-[#070E1B] shadow-2xl shadow-black/60"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111] shadow-2xl shadow-black/60"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#1A2B48] px-6 py-5 sm:px-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[#2E2E2E] px-6 py-5 sm:px-8">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-              <span className="text-cyan-300 font-medium">{course.level}</span>
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+              <span className="text-[#34D399] font-medium">{course.level}</span>
               <span aria-hidden="true">·</span>
               <span>{course.lessonCount} Lessons</span>
               <span aria-hidden="true">·</span>
               <span>{course.duration}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-slate-200">{progressPercent}% complete</span>
+              <span className="text-[#F5F5F4]">{progressPercent}% complete</span>
             </div>
             <h2
               id="course-modal-title"
@@ -130,14 +130,14 @@ export function CourseModal({
             type="button"
             onClick={onClose}
             aria-label="Close course workspace"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1A2B48] text-slate-300 hover:text-white hover:border-cyan-400/50 transition-colors cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] text-[#A8A29E] hover:text-white hover:border-[#34D399]/50 transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Tab switcher */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#1A2B48] px-6 py-3 sm:px-8 bg-[#040812]/60">
+        <div className="flex items-center justify-between gap-4 border-b border-[#2E2E2E] px-6 py-3 sm:px-8 bg-[#111111]/60">
           <div role="tablist" aria-label="Course views" className="flex items-center gap-2">
             <button
               type="button"
@@ -146,8 +146,8 @@ export function CourseModal({
               onClick={() => setActiveTab('curriculum')}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'curriculum'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-[#0C1628]'
+                  ? 'bg-[#34D399] #111111]'
+                  : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
               }`}
             >
               <BookOpen className="h-4 w-4" />
@@ -160,13 +160,13 @@ export function CourseModal({
               onClick={() => setActiveTab('lab')}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'lab'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-[#0C1628]'
+                  ? 'bg-[#34D399] #111111]'
+                  : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
               }`}
             >
               <TerminalSquare className="h-4 w-4" />
               <span>Hands-On Lab</span>
-              {labCompleted && <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />}
+              {labCompleted && <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />}
             </button>
           </div>
 
@@ -179,7 +179,7 @@ export function CourseModal({
                 setFeedback(null);
                 setShowHint(false);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8A29E] hover:text-[#F5F5F4] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset progress</span>
@@ -191,16 +191,16 @@ export function CourseModal({
         <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
           {activeTab === 'curriculum' ? (
             <div>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-[#A8A29E]">
                 {course.description}
               </p>
 
               <div className="mt-6">
                 <h3 className="text-sm font-semibold text-white">What you will practice</h3>
-                <ul className="mt-3 space-y-2 text-sm text-slate-300">
+                <ul className="mt-3 space-y-2 text-sm text-[#A8A29E]">
                   {course.outcomes.map((outcome) => (
                     <li key={outcome} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" />
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -210,11 +210,11 @@ export function CourseModal({
               <div className="mt-8">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-white">Lessons</h3>
-                  <span className="text-xs text-slate-400 tabular-nums">
+                  <span className="text-xs text-[#A8A29E] tabular-nums">
                     {completedLessons.length} of {course.lessons.length} completed
                   </span>
                 </div>
-                <div className="mt-3 divide-y divide-[#1A2B48] rounded-xl border border-[#1A2B48] bg-[#0C1628]">
+                <div className="mt-3 divide-y divide-[#2E2E2E] rounded-xl border border-[#2E2E2E] bg-[#1A1A1A]">
                   {course.lessons.map((lesson, idx) => {
                     const isDone = completedLessons.includes(lesson.id);
                     return (
@@ -222,29 +222,29 @@ export function CourseModal({
                         key={lesson.id}
                         type="button"
                         onClick={() => onToggleLesson(course.id, lesson.id)}
-                        className="flex w-full items-start gap-3.5 px-4 py-4 text-left hover:bg-[#101D34] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400"
+                        className="flex w-full items-start gap-3.5 px-4 py-4 text-left hover:bg-[#1A1A1A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
                       >
                         <span className="mt-0.5 shrink-0">
                           {isDone ? (
-                            <CheckCircle2 className="h-5 w-5 text-cyan-400" />
+                            <CheckCircle2 className="h-5 w-5 text-[#34D399]" />
                           ) : (
-                            <Circle className="h-5 w-5 text-slate-500" />
+                            <Circle className="h-5 w-5 text-[#A8A29E]" />
                           )}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span
                               className={`text-sm font-medium ${
-                                isDone ? 'text-slate-300 line-through decoration-slate-500' : 'text-white'
+                                isDone ? 'text-[#A8A29E] line-through decoration-slate-500' : 'text-white'
                               }`}
                             >
                               {idx + 1}. {lesson.title}
                             </span>
-                            <span className="text-xs text-slate-400 tabular-nums shrink-0">
+                            <span className="text-xs text-[#A8A29E] tabular-nums shrink-0">
                               {lesson.duration}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                          <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                             {lesson.summary}
                           </p>
                         </div>
@@ -258,7 +258,7 @@ export function CourseModal({
                 <button
                   type="button"
                   onClick={() => setActiveTab('lab')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#34D399] px-6 py-2.5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   <TerminalSquare className="h-4 w-4" />
                   <span>{labCompleted ? 'Open Completed Lab' : 'Launch Hands-On Lab'}</span>
@@ -273,15 +273,17 @@ export function CourseModal({
               >
                 {course.lab.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{course.lab.scenario}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#A8A29E]">{course.lab.scenario}</p>
 
-              <div className="mt-5 rounded-xl border border-[#1A2B48] bg-[#040812] overflow-hidden">
-                <div className="flex items-center justify-between border-b border-[#1A2B48] px-4 py-2.5 text-xs text-slate-400">
+              <div className="mt-5 rounded-xl border border-[#2E2E2E] bg-[#111111] overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E2E2E] px-3.5 sm:px-4 py-2.5 text-xs text-[#A8A29E]">
                   <span style={{ fontFamily: 'var(--font-mono)' }}>{course.lab.artifactLabel}</span>
                   <span>Read-only snapshot</span>
                 </div>
                 <pre
-                  className="overflow-x-auto p-4 text-xs sm:text-[13px] leading-relaxed text-cyan-100 tabular-nums"
+                  tabIndex={0}
+                  aria-label={course.lab.artifactLabel}
+                  className="overflow-x-auto p-3.5 sm:p-4 text-xs sm:text-[13px] leading-relaxed text-[#F5F5F4] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   {course.lab.artifactCode}
@@ -304,12 +306,12 @@ export function CourseModal({
                     placeholder={course.lab.inputPlaceholder}
                     autoComplete="off"
                     spellCheck={false}
-                    className="min-h-[44px] flex-1 rounded-lg border border-[#1A2B48] bg-[#040812] px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                    className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-[#2E2E2E] bg-[#111111] px-4 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     style={{ fontFamily: 'var(--font-mono)' }}
                   />
                   <button
                     type="submit"
-                    className="min-h-[44px] rounded-lg bg-cyan-400 px-6 text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="min-h-[44px] rounded-lg bg-[#34D399] px-6 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Check Answer
                   </button>
@@ -320,13 +322,13 @@ export function CourseModal({
                 <button
                   type="button"
                   onClick={() => setShowHint((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
                   <span>{showHint ? 'Hide hint' : 'Show hint'}</span>
                 </button>
                 {showHint && (
-                  <p className="mt-2 rounded-lg border border-[#1A2B48] bg-[#0C1628] px-4 py-3 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 py-3 text-xs leading-relaxed text-[#A8A29E]">
                     {course.lab.hint}
                   </p>
                 )}
@@ -337,19 +339,19 @@ export function CourseModal({
                   role="status"
                   className={`mt-5 flex items-start gap-3 rounded-xl border px-4 py-3.5 text-sm ${
                     feedback.type === 'success'
-                      ? 'border-cyan-400/40 bg-cyan-950/35 text-cyan-100'
-                      : 'border-amber-400/40 bg-amber-950/30 text-amber-100'
+                      ? 'border-[#34D399]/40 bg-[#111111]/35 text-[#F5F5F4]'
+                      : '-[#FBBF24]/40 bg-[#1A1A1A]/30 text-[#F5F5F4]'
                   }`}
                 >
                   {feedback.type === 'success' ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" />
                   ) : (
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FBBF24]" />
                   )}
                   <div>
                     <p className="font-medium">{feedback.message}</p>
                     {feedback.type === 'success' && (
-                      <p className="mt-1 text-xs leading-relaxed text-cyan-100/80">
+                      <p className="mt-1 text-xs leading-relaxed text-[#F5F5F4]/80">
                         {course.lab.explanation}
                       </p>
                     )}

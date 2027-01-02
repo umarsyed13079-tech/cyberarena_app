@@ -41,11 +41,11 @@ export function CourseDetailPage({
     course.lessons.find((lesson) => !completedLessons.includes(lesson.id)) ?? course.lessons[0];
 
   return (
-    <div className="bg-[#040812] min-h-[calc(100vh-4rem)]">
+    <div className="bg-[#111111] min-h-[calc(100vh-4rem)]">
       {/* Course Header */}
-      <section className="relative overflow-hidden border-b border-[#1A2B48] bg-gradient-to-b from-[#071124] via-[#070E1B] to-[#040812]">
+      <section className="relative overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-b from-[#071124] via-[#111111] to-[#111111]">
         <div
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-cyan-500/8 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#34D399]/8 hidden"
           aria-hidden="true"
         />
 
@@ -53,7 +53,7 @@ export function CourseDetailPage({
           <button
             type="button"
             onClick={onBackToCourses}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Courses</span>
@@ -61,8 +61,8 @@ export function CourseDetailPage({
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate-400 tabular-nums">
-                <span className="font-medium text-cyan-300">{course.catalogLevel}</span>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#A8A29E] tabular-nums">
+                <span className="font-medium text-[#34D399]">{course.catalogLevel}</span>
                 <span aria-hidden="true">·</span>
                 <span>{course.lessons.length} Lessons</span>
                 <span aria-hidden="true">·</span>
@@ -82,11 +82,11 @@ export function CourseDetailPage({
                 {course.title}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+              <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#A8A29E]">
                 {course.catalogDescription}
               </p>
 
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A8A29E]">
                 {course.description}
               </p>
 
@@ -94,7 +94,7 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onStartLesson(course, nextLesson)}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040812]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#34D399] px-6 py-3 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
                 >
                   <span>
                     {completedLessons.length > 0 && completedLessons.length < course.lessons.length
@@ -107,16 +107,16 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onOpenLab(course)}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#25406B] bg-[#070E1B]/80 px-5 py-3 text-sm font-medium text-slate-100 hover:border-cyan-400/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#25406B] bg-[#111111]/80 px-5 py-3 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                 >
-                  <TerminalSquare className="h-4 w-4 text-cyan-300" />
+                  <TerminalSquare className="h-4 w-4 text-[#34D399]" />
                   <span>{labCompleted ? 'Review Practice Lab' : 'Open Practice Lab'}</span>
                 </button>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#1A2B48] bg-[#070E1B]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
                 {!imageError ? (
                   <img
                     src={course.image}
@@ -130,9 +130,9 @@ export function CourseDetailPage({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B1C38] to-[#060C18] p-6 text-center">
-                    <Shield className="h-12 w-12 text-cyan-400/70" strokeWidth={1.5} />
-                    <span className="mt-3 text-sm font-medium text-slate-300">
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B1C38] to-[#111111] p-6 text-center">
+                    <Shield className="h-12 w-12 text-[#34D399]/70" strokeWidth={1.5} />
+                    <span className="mt-3 text-sm font-medium text-[#A8A29E]">
                       {course.shortTitle}
                     </span>
                   </div>
@@ -156,11 +156,11 @@ export function CourseDetailPage({
                 >
                   Course Curriculum
                 </h2>
-                <p className="mt-1.5 text-sm text-slate-400">
+                <p className="mt-1.5 text-sm text-[#A8A29E]">
                   Work through each lesson in order, then complete the hands-on lab to finish the track.
                 </p>
               </div>
-              <span className="text-xs font-medium text-slate-400 tabular-nums">
+              <span className="text-xs font-medium text-[#A8A29E] tabular-nums">
                 {completedLessons.length} of {course.lessons.length} lessons completed
               </span>
             </div>
@@ -172,15 +172,15 @@ export function CourseDetailPage({
                 return (
                   <article
                     key={lesson.id}
-                    className={`flex flex-col rounded-2xl border p-5 sm:p-6 transition-colors duration-200 ${
+                    className={`flex flex-col rounded-xl border p-5 sm:p-6 transition-colors duration-200 ${
                       isDone
-                        ? 'border-cyan-400/40 bg-[#0d1a2e]'
-                        : 'border-[#1A2B48] bg-[#0C1628] hover:border-cyan-400/50'
+                        ? 'border-[#34D399]/40 bg-[#0d1a2e]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A] hover:border-[#34D399]/50'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-                        <span className="text-cyan-300 font-semibold">
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+                        <span className="text-[#34D399] font-semibold">
                           Lesson {lessonNum}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -197,12 +197,12 @@ export function CourseDetailPage({
                             ? `Mark ${lesson.title} as incomplete`
                             : `Mark ${lesson.title} as complete`
                         }
-                        className="shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-full"
+                        className="shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded-full"
                       >
                         {isDone ? (
-                          <CheckCircle2 className="h-5 w-5 text-cyan-400" />
+                          <CheckCircle2 className="h-5 w-5 text-[#34D399]" />
                         ) : (
-                          <Circle className="h-5 w-5 text-slate-500 hover:text-cyan-300 transition-colors" />
+                          <Circle className="h-5 w-5 text-[#A8A29E] hover:text-[#34D399] transition-colors" />
                         )}
                       </button>
                     </div>
@@ -214,22 +214,22 @@ export function CourseDetailPage({
                       {lesson.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300 flex-1">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A8A29E] flex-1">
                       {lesson.summary}
                     </p>
 
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#1A2B48] pt-4">
-                      <span className="text-xs text-slate-400">
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#2E2E2E] pt-4">
+                      <span className="text-xs text-[#A8A29E]">
                         {isDone ? 'Completed' : 'Not started'}
                       </span>
 
                       <button
                         type="button"
                         onClick={() => onStartLesson(course, lesson)}
-                        className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                        className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                           isDone
-                            ? 'border border-[#25406B] bg-[#070E1B] text-slate-100 hover:border-cyan-400/60 hover:text-white'
-                            : 'bg-cyan-400 text-[#040812] hover:bg-cyan-300'
+                            ? 'border border-[#25406B] bg-[#111111] text-[#F5F5F4] hover:border-[#34D399]/60 hover:text-white'
+                            : 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7]'
                         }`}
                       >
                         <span>{isDone ? 'Review Lesson' : 'Start Lesson'}</span>
@@ -245,7 +245,7 @@ export function CourseDetailPage({
           {/* Progress & Practice Sidebar */}
           <aside className="lg:col-span-4 space-y-6">
             {/* Course Progress Card */}
-            <div className="rounded-xl border border-[#1A2B48] bg-[#0C1628] p-6">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
               <div className="flex items-center justify-between">
                 <h2
                   className="text-lg font-semibold text-white"
@@ -254,35 +254,35 @@ export function CourseDetailPage({
                   Course Progress
                 </h2>
                 <span
-                  className="text-xl font-semibold text-cyan-300 tabular-nums"
+                  className="text-xl font-semibold text-[#34D399] tabular-nums"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {progressPercent}%
                 </span>
               </div>
 
-              <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#1A2B48]">
+              <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#34D399] transition-transform duration-300 origin-left"
                   style={{ transform: `scaleX(${progressPercent / 100})` }}
                 />
               </div>
 
-              <dl className="mt-5 space-y-3 border-t border-[#1A2B48] pt-4 text-sm tabular-nums">
+              <dl className="mt-5 space-y-3 border-t border-[#2E2E2E] pt-4 text-sm tabular-nums">
                 <div className="flex items-center justify-between">
-                  <dt className="text-slate-400">Lessons completed</dt>
+                  <dt className="text-[#A8A29E]">Lessons completed</dt>
                   <dd className="font-medium text-white">
                     {completedLessons.length} / {course.lessons.length}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-slate-400">Practice lab</dt>
-                  <dd className={labCompleted ? 'font-medium text-cyan-300' : 'text-slate-300'}>
+                  <dt className="text-[#A8A29E]">Practice lab</dt>
+                  <dd className={labCompleted ? 'font-medium text-[#34D399]' : 'text-[#A8A29E]'}>
                     {labCompleted ? 'Completed' : 'Not started'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-slate-400">Difficulty</dt>
+                  <dt className="text-[#A8A29E]">Difficulty</dt>
                   <dd className="font-medium text-white">{course.catalogLevel}</dd>
                 </div>
               </dl>
@@ -291,7 +291,7 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onResetCourse(course.id)}
-                  className="mt-5 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#1A2B48] px-4 text-xs font-medium text-slate-300 hover:bg-[#101D34] hover:text-white transition-colors cursor-pointer"
+                  className="mt-5 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2E2E2E] px-4 text-xs font-medium text-[#A8A29E] hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Course Progress</span>
@@ -300,8 +300,8 @@ export function CourseDetailPage({
             </div>
 
             {/* Hands-on Lab Callout */}
-            <div className="rounded-xl border border-[#1A2B48] bg-[#0C1628] p-6">
-              <div className="flex items-center gap-2 text-xs font-medium text-cyan-300">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#34D399]">
                 <TerminalSquare className="h-4 w-4" />
                 <span>Hands-On Lab</span>
               </div>
@@ -311,13 +311,13 @@ export function CourseDetailPage({
               >
                 {course.lab.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-[#A8A29E]">
                 {course.lab.scenario}
               </p>
               <button
                 type="button"
                 onClick={() => onOpenLab(course)}
-                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
               >
                 <span>{labCompleted ? 'Review Lab Challenge' : 'Launch Lab Challenge'}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -325,12 +325,12 @@ export function CourseDetailPage({
             </div>
 
             {/* Learning Outcomes */}
-            <div className="rounded-xl border border-[#1A2B48] bg-[#0C1628] p-6">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
               <h3 className="text-sm font-semibold text-white">Key Skills Covered</h3>
-              <ul className="mt-3.5 space-y-2.5 text-sm text-slate-300">
+              <ul className="mt-3.5 space-y-2.5 text-sm text-[#A8A29E]">
                 {course.outcomes.map((outcome) => (
                   <li key={outcome} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" />
                     <span>{outcome}</span>
                   </li>
                 ))}

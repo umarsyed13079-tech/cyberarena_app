@@ -38,33 +38,33 @@ export function AcademySimulatedApp({
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-cyan-500/25 bg-[#070f1f] overflow-hidden shadow-[0_20px_60px_-25px_rgba(0,0,0,0.9)]">
+    <div className="flex flex-col rounded-xl border border-[#34D399]/25 bg-[#111111] overflow-hidden">
       {/* Simulated Browser Chrome */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 bg-[#050b16] px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34D399]/20 bg-[#111111] px-4 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className="flex gap-1.5 shrink-0" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full -[#F87171]/70" />
+            <span className="h-2.5 w-2.5 rounded-full -[#FBBF24]/70" />
+            <span className="h-2.5 w-2.5 rounded-full -[#34D399]/70" />
           </span>
           <div
-            className="flex items-center gap-2 rounded-lg border border-[#1d3356] bg-[#0b1424] px-3 py-1 text-xs text-slate-300 truncate"
+            className="flex items-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1 text-xs text-[#A8A29E] truncate"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
-            <Lock className="h-3 w-3 text-emerald-400 shrink-0" />
+            <Lock className="h-3 w-3 text-[#34D399] shrink-0" />
             <span className="truncate">https://{meta.host}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-cyan-200">
+          <span className="rounded-md border border-[#34D399]/30 bg-[#34D399]/10 px-2 py-0.5 text-[10px] font-bold uppercase text-[#34D399]">
             Sandbox · {meta.badge}
           </span>
           {lastRecord && onSendToRepeater && (
             <button
               type="button"
               onClick={() => onSendToRepeater(lastRecord)}
-              className="rounded-md border border-purple-400/40 bg-purple-500/15 px-2.5 py-1 text-[10px] font-bold text-purple-200 hover:bg-purple-500/25 transition-colors cursor-pointer"
+              className="rounded-md border border-[#2E2E2E]/40 bg-[#34D399]/15 px-2.5 py-1 text-[10px] font-bold text-[#34D399] hover:bg-[#34D399]/25 transition-colors cursor-pointer"
             >
               Send Last → Repeater
             </button>
@@ -85,23 +85,23 @@ export function AcademySimulatedApp({
 
       {/* Mini Live Response Strip */}
       {lastRecord && (
-        <div className="border-t border-cyan-500/15 bg-[#050a14] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span className="text-slate-400" style={{ fontFamily: 'var(--font-mono)' }}>
-            Logged to Proxy: <strong className="text-cyan-300">{lastRecord.method}</strong>{' '}
+        <div className="border-t border-[#34D399]/15 bg-[#111111] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span className="text-[#A8A29E]" style={{ fontFamily: 'var(--font-mono)' }}>
+            Logged to Proxy: <strong className="text-[#34D399]">{lastRecord.method}</strong>{' '}
             {lastRecord.path} →{' '}
             <strong
               className={
                 lastRecord.statusCode < 300
-                  ? 'text-emerald-300'
+                  ? 'text-[#34D399]'
                   : lastRecord.statusCode < 400
-                    ? 'text-amber-300'
-                    : 'text-rose-300'
+                    ? 'text-[#FBBF24]'
+                    : 'text-[#F87171]'
               }
             >
               {lastRecord.statusCode} {lastRecord.statusText}
             </strong>
           </span>
-          <span className="text-slate-500">Internal simulation only</span>
+          <span className="text-[#A8A29E]">Internal simulation only</span>
         </div>
       )}
     </div>
@@ -233,17 +233,17 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-cyan-300" />
+          <KeyRound className="h-4 w-4 text-[#34D399]" />
           NovaAuth Portal
         </h4>
-        <div className="flex gap-1 rounded-lg bg-[#050b16] p-1 border border-[#1d3356]">
+        <div className="flex gap-1 rounded-lg bg-[#111111] p-1 border border-[#2E2E2E]">
           {(['login', 'jwt', 'oauth'] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTab(t)}
               className={`rounded-md px-3 py-1 text-xs font-semibold uppercase cursor-pointer ${
-                tab === t ? 'bg-cyan-400 text-[#040812]' : 'text-slate-400 hover:text-white'
+                tab === t ? 'bg-[#34D399] text-[#111111]' : 'text-[#A8A29E] hover:text-white'
               }`}
             >
               {t}
@@ -260,19 +260,19 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Username (try secops_maya or admin' --)"
-              className="rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
             />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white placeholder-[#A8A29E] focus:border-[#34D399] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" />
             Sign In (Simulated)
@@ -281,13 +281,13 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
             <div
               className={`rounded-xl border p-3 text-xs ${
                 loginMsg.ok
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-                  : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                  ? '-[#34D399]/40 -[#34D399]/10 text-[#34D399]'
+                  : '-[#FBBF24]/35 -[#FBBF24]/10 -[#FBBF24]'
               }`}
             >
               <p>{loginMsg.text}</p>
               {loginMsg.flag && (
-                <p className="mt-1.5 font-bold text-cyan-300" style={{ fontFamily: 'var(--font-mono)' }}>
+                <p className="mt-1.5 font-bold text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                   {loginMsg.flag}
                 </p>
               )}
@@ -299,24 +299,24 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
       {tab === 'jwt' && (
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-[#A8A29E]">
               JWT Header `alg`
               <select
                 value={jwtAlg}
                 onChange={(e) => setJwtAlg(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#1d3356] bg-[#0b1424] px-3 py-2 text-sm text-white"
+                className="mt-1 w-full rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
               >
                 <option value="HS256">HS256</option>
                 <option value="RS256">RS256</option>
                 <option value="none">none (unsigned)</option>
               </select>
             </label>
-            <label className="text-xs text-slate-300">
+            <label className="text-xs text-[#A8A29E]">
               JWT Claim `role`
               <select
                 value={jwtRole}
                 onChange={(e) => setJwtRole(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#1d3356] bg-[#0b1424] px-3 py-2 text-sm text-white"
+                className="mt-1 w-full rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-2 text-sm text-white"
               >
                 <option value="user">user</option>
                 <option value="admin">admin</option>
@@ -326,12 +326,12 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
           <button
             type="button"
             onClick={handleVerifyJwt}
-            className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Submit Token to /auth/me
           </button>
           {jwtMsg && (
-            <p className="rounded-xl border border-cyan-500/30 bg-[#0b1424] p-3 text-xs text-cyan-200" style={{ fontFamily: 'var(--font-mono)' }}>
+            <p className="rounded-xl border border-[#34D399]/30 bg-[#1A1A1A] p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
               {jwtMsg}
             </p>
           )}
@@ -340,25 +340,25 @@ function SimLoginApp({ emit }: { emit: EmitFn }) {
 
       {tab === 'oauth' && (
         <div className="space-y-3">
-          <label className="block text-xs text-slate-300">
+          <label className="block text-xs text-[#A8A29E]">
             OAuth `redirect_uri`
             <input
               type="text"
               value={redirectUri}
               onChange={(e) => setRedirectUri(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2 text-sm text-white"
+              className="mt-1 w-full rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-sm text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
           </label>
           <button
             type="button"
             onClick={handleOauth}
-            className="rounded-xl bg-gradient-to-r from-purple-400 to-blue-500 px-5 py-2 text-xs font-bold text-white cursor-pointer"
+            className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Test /oauth/authorize
           </button>
           {oauthMsg && (
-            <p className="rounded-xl border border-purple-400/35 bg-purple-500/10 p-3 text-xs text-purple-200" style={{ fontFamily: 'var(--font-mono)' }}>
+            <p className="rounded-xl border border-[#2E2E2E]/35 bg-[#34D399]/10 p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
               {oauthMsg}
             </p>
           )}
@@ -445,53 +445,53 @@ function SimShopApp({ emit }: { emit: EmitFn }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <ShoppingCart className="h-4 w-4 text-cyan-300" />
+          <ShoppingCart className="h-4 w-4 text-[#34D399]" />
           CyberMart Storefront
         </h4>
         <button
           type="button"
           onClick={inspectConfig}
-          className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-200 cursor-pointer"
+          className="rounded-lg border border-[#34D399]/35 bg-[#34D399]/10 px-3 py-1 text-xs font-semibold text-[#34D399] cursor-pointer"
         >
           debug={debugToggle ? 'true' : 'false'}
         </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">Product Filter (SQLi Lab)</p>
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">Product Filter (SQLi Lab)</p>
           <input
             type="text"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="hardware or ' UNION SELECT ..."
-            className="w-full rounded-lg border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+            className="w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
             type="button"
             onClick={filterCatalog}
-            className="w-full rounded-lg bg-cyan-400 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="w-full rounded-lg bg-[#34D399] py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Filter Products
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">Checkout (Logic Flaw Lab)</p>
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">Checkout (Logic Flaw Lab)</p>
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Hardware Key ($120)</span>
             <input
               type="number"
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
-              className="w-20 rounded-lg border border-[#1d3356] bg-[#060b16] px-2.5 py-1.5 text-xs text-white text-right"
+              className="w-20 rounded-lg border border-[#2E2E2E] bg-[#111111] px-2.5 py-1.5 text-xs text-white text-right"
             />
           </div>
           <button
             type="button"
             onClick={checkout}
-            className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 py-2 text-xs font-bold text-white cursor-pointer"
+            className="w-full rounded-lg bg-gradient-to-r from-[#34D399] to-purple-500 py-2 text-xs font-bold text-white cursor-pointer"
           >
             Checkout (${quantity * unitPrice})
           </button>
@@ -499,7 +499,7 @@ function SimShopApp({ emit }: { emit: EmitFn }) {
       </div>
 
       {output && (
-        <p className="rounded-xl border border-cyan-500/30 bg-[#050b16] p-3 text-xs text-cyan-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <p className="rounded-xl border border-[#34D399]/30 bg-[#111111] p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
           {output}
         </p>
       )}
@@ -568,22 +568,22 @@ function SimBankApp({ emit }: { emit: EmitFn }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <CreditCard className="h-4 w-4 text-emerald-300" />
+          <CreditCard className="h-4 w-4 text-[#34D399]" />
           Meridian Banking Demo
         </h4>
-        <span className="rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-200 tabular-nums">
+        <span className="rounded-lg border -[#34D399]/35 -[#34D399]/10 px-3 py-1 text-xs font-bold text-[#34D399] tabular-nums">
           Sandbox Balance: ${balance.toLocaleString()}
         </span>
       </div>
 
-      <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-3">
+      <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[#F5F5F4] cursor-pointer">
             <input
               type="checkbox"
               checked={includeCsrf}
               onChange={(e) => setIncludeCsrf(e.target.checked)}
-              className="accent-cyan-400"
+              className="accent-[#34D399]"
             />
             Include anti-CSRF token on transfer
           </label>
@@ -591,21 +591,21 @@ function SimBankApp({ emit }: { emit: EmitFn }) {
             type="number"
             value={amount}
             onChange={(e) => setAmount(Math.max(1, Number(e.target.value)))}
-            className="w-24 rounded-lg border border-[#1d3356] bg-[#060b16] px-2.5 py-1.5 text-xs text-white text-right"
+            className="w-24 rounded-lg border border-[#2E2E2E] bg-[#111111] px-2.5 py-1.5 text-xs text-white text-right"
           />
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={handleTransfer}
-            className="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="rounded-lg bg-[#34D399] px-4 py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Submit Transfer
           </button>
           <button
             type="button"
             onClick={handleRaceBurst}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-rose-500 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#34D399] hover:bg-[#6EE7B7] px-4 py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             <Zap className="h-3.5 w-3.5" />
             Fire 5 Parallel Bonus Requests
@@ -614,7 +614,7 @@ function SimBankApp({ emit }: { emit: EmitFn }) {
       </div>
 
       {msg && (
-        <p className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3 text-xs text-emerald-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <p className="rounded-xl border -[#34D399]/35 -[#34D399]/10 p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
           {msg}
         </p>
       )}
@@ -694,36 +694,36 @@ function SimProfileApp({ emit }: { emit: EmitFn }) {
   return (
     <div className="space-y-4">
       <h4 className="text-sm font-bold text-white flex items-center gap-2">
-        <UserCircle className="h-4 w-4 text-purple-300" />
+        <UserCircle className="h-4 w-4 text-[#34D399]" />
         Account Settings Console
       </h4>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">Profile Viewer (IDOR)</p>
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">Profile Viewer (IDOR)</p>
           <input
             type="text"
             value={userId}
             onChange={(e) => setUserId(e.target.value)}
             placeholder="user_id (try 100)"
-            className="w-full rounded-lg border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+            className="w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
             type="button"
             onClick={loadProfile}
-            className="w-full rounded-lg bg-cyan-400 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="w-full rounded-lg bg-[#34D399] py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Fetch Profile
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">JSON Patch (Mass Assign / Proto)</p>
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">JSON Patch (Mass Assign / Proto)</p>
           <textarea
             value={jsonPayload}
             onChange={(e) => setJsonPayload(e.target.value)}
             rows={2}
-            className="w-full rounded-lg border border-[#1d3356] bg-[#060b16] px-3 py-2 text-[11px] text-white"
+            className="w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-[11px] text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
@@ -737,7 +737,7 @@ function SimProfileApp({ emit }: { emit: EmitFn }) {
       </div>
 
       {output && (
-        <p className="rounded-xl border border-purple-400/35 bg-purple-500/10 p-3 text-xs text-purple-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <p className="rounded-xl border border-[#2E2E2E]/35 bg-[#34D399]/10 p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
           {output}
         </p>
       )}
@@ -790,7 +790,7 @@ function SimSearchApp({ emit }: { emit: EmitFn }) {
   return (
     <form onSubmit={runSearch} className="space-y-4">
       <h4 className="text-sm font-bold text-white flex items-center gap-2">
-        <Search className="h-4 w-4 text-sky-300" />
+        <Search className="h-4 w-4 text-[#34D399]" />
         ArenaSearch Engine
       </h4>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -799,7 +799,7 @@ function SimSearchApp({ emit }: { emit: EmitFn }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search query (try <script>test</script> or <img src=x onerror=1>)"
-          className="rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2.5 text-xs text-white"
+          className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-xs text-white"
           style={{ fontFamily: 'var(--font-mono)' }}
         />
         <input
@@ -807,18 +807,18 @@ function SimSearchApp({ emit }: { emit: EmitFn }) {
           value={xfh}
           onChange={(e) => setXfh(e.target.value)}
           placeholder="Optional X-Forwarded-Host header (cache lab)"
-          className="rounded-xl border border-[#1d3356] bg-[#0b1424] px-3.5 py-2.5 text-xs text-white"
+          className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-xs text-white"
           style={{ fontFamily: 'var(--font-mono)' }}
         />
       </div>
       <button
         type="submit"
-        className="rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-5 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+        className="rounded-xl bg-gradient-to-r from-[#34D399] to-[#34D399] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
       >
         Search & Inspect Headers
       </button>
       {result && (
-        <div className="rounded-xl border border-sky-400/35 bg-sky-500/10 p-3 text-xs text-sky-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <div className="rounded-xl border border-[#34D399]/35 bg-[#34D399]/10 p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
           {result}
         </div>
       )}
@@ -875,49 +875,49 @@ function SimUploadApp({ emit }: { emit: EmitFn }) {
   return (
     <div className="space-y-4">
       <h4 className="text-sm font-bold text-white flex items-center gap-2">
-        <FileUp className="h-4 w-4 text-amber-300" />
+        <FileUp className="h-4 w-4 text-[#FBBF24]" />
         CloudDrop File Portal
       </h4>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">Simulated Upload (MIME spoofed PNG)</p>
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">Simulated Upload (MIME spoofed PNG)</p>
           <input
             type="text"
             value={filename}
             onChange={(e) => setFilename(e.target.value)}
-            className="w-full rounded-lg border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+            className="w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
             type="button"
             onClick={handleUpload}
-            className="w-full rounded-lg bg-amber-400 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="w-full rounded-lg -[#FBBF24] py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Simulate Upload
           </button>
         </div>
 
-        <div className="rounded-xl border border-[#1d3356] bg-[#0b1424] p-4 space-y-2.5">
-          <p className="text-xs font-semibold text-slate-200">File Downloader (Path Traversal)</p>
+        <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-2.5">
+          <p className="text-xs font-semibold text-[#F5F5F4]">File Downloader (Path Traversal)</p>
           <input
             type="text"
             value={downloadName}
             onChange={(e) => setDownloadName(e.target.value)}
             placeholder="../../etc/sandbox-passwd"
-            className="w-full rounded-lg border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+            className="w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full rounded-lg bg-cyan-400 py-2 text-xs font-bold text-[#040812] cursor-pointer"
+            className="w-full rounded-lg bg-[#34D399] py-2 text-xs font-bold text-[#111111] cursor-pointer"
           >
             Download File
           </button>
         </div>
       </div>
       {output && (
-        <p className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-3 text-xs text-amber-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <p className="rounded-xl border -[#FBBF24]/35 -[#FBBF24]/10 p-3 text-xs -[#FBBF24]" style={{ fontFamily: 'var(--font-mono)' }}>
           {output}
         </p>
       )}
@@ -981,10 +981,10 @@ function SimApiApp({ emit }: { emit: EmitFn }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-          <Globe className="h-4 w-4 text-cyan-300" />
+          <Globe className="h-4 w-4 text-[#34D399]" />
           Nexus API Workbench
         </h4>
-        <div className="flex flex-wrap gap-1 rounded-lg bg-[#050b16] p-1 border border-[#1d3356]">
+        <div className="flex flex-wrap gap-1 rounded-lg bg-[#111111] p-1 border border-[#2E2E2E]">
           {(Object.keys(PRESETS) as Array<keyof typeof PRESETS>).map((k) => (
             <button
               key={k}
@@ -995,7 +995,7 @@ function SimApiApp({ emit }: { emit: EmitFn }) {
                 setRes(null);
               }}
               className={`rounded-md px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer ${
-                mode === k ? 'bg-cyan-400 text-[#040812]' : 'text-slate-400 hover:text-white'
+                mode === k ? 'bg-[#34D399] text-[#111111]' : 'text-[#A8A29E] hover:text-white'
               }`}
             >
               {k}
@@ -1005,18 +1005,18 @@ function SimApiApp({ emit }: { emit: EmitFn }) {
       </div>
 
       <div className="space-y-2.5">
-        <label className="block text-xs font-semibold text-slate-300">{PRESETS[mode].label}</label>
+        <label className="block text-xs font-semibold text-[#A8A29E]">{PRESETS[mode].label}</label>
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           rows={3}
-          className="w-full rounded-xl border border-[#1d3356] bg-[#0b1424] p-3 text-xs text-white focus:border-cyan-400 focus:outline-none"
+          className="w-full rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-3 text-xs text-white focus:border-[#34D399] focus:outline-none"
           style={{ fontFamily: 'var(--font-mono)' }}
         />
         <button
           type="button"
           onClick={runTest}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 px-5 py-2 text-xs font-bold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2 text-xs font-bold text-[#111111] cursor-pointer"
         >
           <ShieldAlert className="h-3.5 w-3.5" />
           Execute Safe Simulation
@@ -1024,11 +1024,11 @@ function SimApiApp({ emit }: { emit: EmitFn }) {
       </div>
 
       {res && (
-        <div className="flex items-start gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 p-3 text-xs text-cyan-200" style={{ fontFamily: 'var(--font-mono)' }}>
+        <div className="flex items-start gap-2 rounded-xl border border-[#34D399]/35 bg-[#34D399]/10 p-3 text-xs text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
           {res.includes('WSA{') ? (
-            <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-4 w-4 text-[#34D399] shrink-0 mt-0.5" />
           ) : (
-            <AlertTriangle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+            <AlertTriangle className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
           )}
           <span>{res}</span>
         </div>

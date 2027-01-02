@@ -134,7 +134,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
           {membership.institution.name}
         </p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
@@ -143,16 +143,16 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
       </div>
 
       {msg && (
-        <p role="status" className={`rounded-xl border px-4 py-3 text-xs ${msg.ok ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200' : 'border-rose-500/40 bg-rose-500/10 text-rose-200'}`}>
+        <p role="status" className={`rounded-xl border px-4 py-3 text-xs ${msg.ok ? '-[#34D399]/40 -[#34D399]/10 text-[#34D399]' : '-[#F87171]/40 -[#F87171]/10 text-[#F87171]'}`}>
           {msg.text}
         </p>
       )}
 
       {/* Teacher / Admin Assignment Creator */}
       {isStaff && (
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="flex items-center gap-2 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-            <ClipboardList className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            <ClipboardList className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             <span>Create Assignment</span>
           </h2>
           <form onSubmit={(e) => void handleCreate(e)} className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -161,12 +161,12 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Assignment title"
-              className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <select
               value={classId}
               onChange={(e) => setClassId(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               {classes.length === 0 && <option value="">Create a class first</option>}
               {classes.map((c) => (
@@ -177,7 +177,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <select
               value={targetType}
@@ -188,7 +188,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
                 else if (next === 'room') setTargetId(TRAINING_ROOMS[0]?.slug ?? '');
                 else setTargetId('');
               }}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               <option value="room">Training Room</option>
               <option value="course">Learning Path</option>
@@ -199,7 +199,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               <select
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
-                className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               >
                 {TRAINING_ROOMS.map((r) => (
                   <option key={r.slug} value={r.slug}>{r.title}</option>
@@ -209,7 +209,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               <select
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
-                className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               >
                 {COURSES.map((c) => (
                   <option key={c.id} value={c.id}>{c.title}</option>
@@ -220,7 +220,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
                 placeholder="Challenge slug or reference"
-                className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               />
             )}
             <input
@@ -230,18 +230,18 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               value={xpReward}
               onChange={(e) => setXpReward(Number(e.target.value))}
               placeholder="XP reward"
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <textarea
               rows={2}
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
               placeholder="Instructions and submission expectations"
-              className="md:col-span-3 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="md:col-span-3 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <button
               type="submit"
-              className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2 text-xs font-semibold text-[#040812] cursor-pointer self-end"
+              className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-4 py-2 text-xs font-semibold text-[#111111] cursor-pointer self-end"
             >
               Publish Task
             </button>
@@ -252,31 +252,31 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
       {/* Assignments List */}
       <div className="space-y-4">
         {assignments.length === 0 ? (
-          <p className="text-xs text-slate-400">No assignments posted yet.</p>
+          <p className="text-xs text-[#A8A29E]">No assignments posted yet.</p>
         ) : (
           assignments.map((task) => {
             const taskSubs = submissions.filter((s) => s.assignmentId === task.id);
             const mySub = taskSubs.find((s) => s.studentUserId === actorUserId);
 
             return (
-              <section key={task.id} className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5 space-y-3">
+              <section key={task.id} className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                      <span className="uppercase tracking-wider font-semibold text-cyan-300">
+                      <span className="uppercase tracking-wider font-semibold text-[#34D399]">
                         {task.targetType}
                       </span>
-                      <span className="text-slate-400">· {classById.get(task.classId) ?? 'Class'}</span>
-                      <span className="text-emerald-300 font-semibold">· {task.xpReward} XP</span>
+                      <span className="text-[#A8A29E]">· {classById.get(task.classId) ?? 'Class'}</span>
+                      <span className="text-[#34D399] font-semibold">· {task.xpReward} XP</span>
                     </div>
                     <h3 className="mt-1 text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
                       {task.title}
                     </h3>
                     {task.instructions && (
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{task.instructions}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">{task.instructions}</p>
                     )}
                   </div>
-                  <div className="text-right text-xs text-slate-400">
+                  <div className="text-right text-xs text-[#A8A29E]">
                     <p>{task.dueDate ? `Due ${new Date(task.dueDate).toLocaleDateString()}` : 'No deadline'}</p>
                     {!isStaff && (
                       <button
@@ -285,7 +285,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
                           setSubmitModalTask(task);
                           setSubmissionNote(mySub?.submissionNote ?? '');
                         }}
-                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3 py-1.5 text-[11px] font-semibold text-[#040812] cursor-pointer"
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#34D399] px-3 py-1.5 text-[11px] font-semibold text-[#111111] cursor-pointer"
                       >
                         <Send className="h-3 w-3" />
                         {mySub ? 'Update Submission' : 'Submit Work'}
@@ -296,35 +296,35 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
 
                 {/* Student status & feedback */}
                 {!isStaff && mySub && (
-                  <div className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3.5 text-xs">
-                    <p className="flex items-center gap-2 font-semibold text-emerald-300">
+                  <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3.5 text-xs">
+                    <p className="flex items-center gap-2 font-semibold text-[#34D399]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Status: {mySub.status} {mySub.score !== null ? `· Score: ${mySub.score}/${task.maxPoints}` : ''}
                     </p>
                     {mySub.feedback && (
-                      <p className="mt-1 text-slate-300">Feedback: {mySub.feedback}</p>
+                      <p className="mt-1 text-[#A8A29E]">Feedback: {mySub.feedback}</p>
                     )}
                   </div>
                 )}
 
                 {/* Staff submissions list */}
                 {isStaff && taskSubs.length > 0 && (
-                  <div className="pt-2 border-t border-[#1c2e4d] space-y-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="pt-2 border-t border-[#2E2E2E] space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A29E]">
                       Submissions ({taskSubs.length})
                     </p>
                     {taskSubs.map((sub) => (
                       <div
                         key={sub.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs"
                       >
                         <div className="min-w-0">
                           <p className="font-semibold text-white">
-                            {sub.studentName} <span className="font-normal text-slate-400">· {sub.status}</span>
+                            {sub.studentName} <span className="font-normal text-[#A8A29E]">· {sub.status}</span>
                           </p>
-                          <p className="text-slate-300 mt-0.5 truncate max-w-xl">{sub.submissionNote || 'No notes provided'}</p>
+                          <p className="text-[#A8A29E] mt-0.5 truncate max-w-xl">{sub.submissionNote || 'No notes provided'}</p>
                           {sub.feedback && (
-                            <p className="text-emerald-300 mt-0.5">Feedback: {sub.feedback}</p>
+                            <p className="text-[#34D399] mt-0.5">Feedback: {sub.feedback}</p>
                           )}
                         </div>
                         <button
@@ -334,7 +334,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
                             setReviewScore(sub.score !== null ? String(sub.score) : '100');
                             setReviewFeedback(sub.feedback);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#34D399]/40 bg-[#34D399]/10 px-2.5 py-1 text-[11px] font-semibold text-[#34D399] cursor-pointer"
                         >
                           <MessageSquare className="h-3 w-3" />
                           Review
@@ -352,7 +352,7 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
       {/* Student submission modal */}
       {submitModalTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#22395f] bg-[#0b1424] p-6 space-y-4">
+          <div className="w-full max-w-md rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 space-y-4">
             <h3 className="text-lg font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               Submit: {submitModalTask.title}
             </h3>
@@ -361,20 +361,20 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
               value={submissionNote}
               onChange={(e) => setSubmissionNote(e.target.value)}
               placeholder="Write your summary, findings, or verification notes…"
-              className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3 text-xs text-white"
+              className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setSubmitModalTask(null)}
-                className="rounded-lg border border-[#1c2e4d] px-4 py-2 text-xs text-slate-300 cursor-pointer"
+                className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-xs text-[#A8A29E] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void handleStudentSubmit()}
-                className="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+                className="rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
               >
                 Submit
               </button>
@@ -386,45 +386,45 @@ export function CampusAssignmentsPage({ membership, actorUserId }: CampusAssignm
       {/* Teacher review modal */}
       {reviewSub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#22395f] bg-[#0b1424] p-6 space-y-4">
+          <div className="w-full max-w-md rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 space-y-4">
             <h3 className="text-lg font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               Review {reviewSub.studentName}
             </h3>
-            <p className="text-xs text-slate-300 rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3">
+            <p className="text-xs text-[#A8A29E] rounded-xl border border-[#2E2E2E] bg-[#111111] p-3">
               {reviewSub.submissionNote || 'No note provided.'}
             </p>
             <div>
-              <label className="block text-xs text-slate-300 mb-1">Score</label>
+              <label className="block text-xs text-[#A8A29E] mb-1">Score</label>
               <input
                 type="number"
                 min={0}
                 max={1000}
                 value={reviewScore}
                 onChange={(e) => setReviewScore(e.target.value)}
-                className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+                className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-300 mb-1">Feedback</label>
+              <label className="block text-xs text-[#A8A29E] mb-1">Feedback</label>
               <textarea
                 rows={3}
                 value={reviewFeedback}
                 onChange={(e) => setReviewFeedback(e.target.value)}
-                className="w-full rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3 text-xs text-white"
+                className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setReviewSub(null)}
-                className="rounded-lg border border-[#1c2e4d] px-4 py-2 text-xs text-slate-300 cursor-pointer"
+                className="rounded-lg border border-[#2E2E2E] px-4 py-2 text-xs text-[#A8A29E] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void handleReviewSubmit()}
-                className="rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+                className="rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
               >
                 Save Review
               </button>

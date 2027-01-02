@@ -105,8 +105,8 @@ export function CampusDashboardPage({
   if (!isApproved) {
     const statusInfo = STATUS_BADGE_STYLES[membership.institution.verificationStatus];
     return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-[#1c2e4d] bg-[#0b1424] p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/10 text-amber-300">
+      <div className="mx-auto max-w-2xl rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-8 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border -[#FBBF24]/35 -[#FBBF24]/10 text-[#FBBF24]">
           <ShieldAlert className="h-7 w-7" aria-hidden="true" />
         </span>
         <h1
@@ -118,7 +118,7 @@ export function CampusDashboardPage({
         <span className={`mt-3 inline-block rounded-lg border px-3 py-1 text-xs font-semibold ${statusInfo.className}`}>
           {statusInfo.label}
         </span>
-        <p className="mt-4 text-sm leading-relaxed text-slate-300">
+        <p className="mt-4 text-sm leading-relaxed text-[#A8A29E]">
           {membership.institution.verificationStatus === 'pending'
             ? 'Your institution application is waiting for manual review by a CyberArena super administrator. Management dashboards, student rosters, and assignments remain locked until verified.'
             : membership.institution.rejectionReason
@@ -135,7 +135,7 @@ export function CampusDashboardPage({
       <div className="space-y-6 pb-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
               Student Workspace · {membership.institution.name}
             </p>
             <h1
@@ -148,40 +148,40 @@ export function CampusDashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('campus-assignments')}
-            className="rounded-xl border border-cyan-400/45 bg-cyan-500/12 px-4 py-2 text-xs font-semibold text-cyan-200 hover:text-white cursor-pointer"
+            className="rounded-xl border border-[#34D399]/45 bg-[#34D399]/12 px-4 py-2 text-xs font-semibold text-[#34D399] hover:text-white cursor-pointer"
           >
             View All Assignments
           </button>
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-          <div className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-            <dt className="flex items-center justify-between text-xs text-slate-400">
-              Personal XP <Zap className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+            <dt className="flex items-center justify-between text-xs text-[#A8A29E]">
+              Personal XP <Zap className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             </dt>
-            <dd className="mt-2 text-3xl font-bold text-cyan-300" style={{ fontFamily: 'var(--font-display)' }}>
+            <dd className="mt-2 text-3xl font-bold text-[#34D399]" style={{ fontFamily: 'var(--font-display)' }}>
               {userTotalXp.toLocaleString()}
             </dd>
           </div>
-          <div className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-            <dt className="flex items-center justify-between text-xs text-slate-400">
-              Active Streak <Activity className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+            <dt className="flex items-center justify-between text-xs text-[#A8A29E]">
+              Active Streak <Activity className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             </dt>
             <dd className="mt-2 text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {userStreak}d
             </dd>
           </div>
-          <div className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-            <dt className="flex items-center justify-between text-xs text-slate-400">
-              Assigned Paths <BookOpen className="h-4 w-4 text-sky-300" aria-hidden="true" />
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+            <dt className="flex items-center justify-between text-xs text-[#A8A29E]">
+              Assigned Paths <BookOpen className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             </dt>
             <dd className="mt-2 text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {studentCourses.length}
             </dd>
           </div>
-          <div className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-            <dt className="flex items-center justify-between text-xs text-slate-400">
-              Assigned Tasks <ClipboardList className="h-4 w-4 text-amber-300" aria-hidden="true" />
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+            <dt className="flex items-center justify-between text-xs text-[#A8A29E]">
+              Assigned Tasks <ClipboardList className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
             </dt>
             <dd className="mt-2 text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {studentTasks.length}
@@ -190,12 +190,12 @@ export function CampusDashboardPage({
         </dl>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+          <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
             <h2 className="text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               Assigned Learning Paths
             </h2>
             {studentCourses.length === 0 ? (
-              <p className="mt-3 text-xs text-slate-400">
+              <p className="mt-3 text-xs text-[#A8A29E]">
                 No courses assigned to your classes yet. Check back once your instructor assigns a track.
               </p>
             ) : (
@@ -205,11 +205,11 @@ export function CampusDashboardPage({
                   return (
                     <li
                       key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3.5"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2E2E2E] bg-[#111111] p-3.5"
                     >
                       <div>
                         <p className="text-sm font-semibold text-white">{item.title}</p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[#A8A29E]">
                           {course?.title ?? item.courseId} · Goal {item.goalXp} XP
                           {item.dueDate ? ` · Due ${new Date(item.dueDate).toLocaleDateString()}` : ''}
                         </p>
@@ -218,7 +218,7 @@ export function CampusDashboardPage({
                         <button
                           type="button"
                           onClick={() => onOpenCourse(course.slug)}
-                          className="rounded-lg border border-cyan-400/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:text-white cursor-pointer"
+                          className="rounded-lg border border-[#34D399]/40 bg-[#34D399]/10 px-3 py-1.5 text-xs font-semibold text-[#34D399] hover:text-white cursor-pointer"
                         >
                           Open Track
                         </button>
@@ -230,29 +230,29 @@ export function CampusDashboardPage({
             )}
           </section>
 
-          <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+          <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
             <h2 className="text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               Upcoming Assignments & Deadlines
             </h2>
             {studentTasks.length === 0 ? (
-              <p className="mt-3 text-xs text-slate-400">No upcoming tasks assigned right now.</p>
+              <p className="mt-3 text-xs text-[#A8A29E]">No upcoming tasks assigned right now.</p>
             ) : (
               <ul className="mt-4 space-y-2.5">
                 {studentTasks.slice(0, 6).map((task) => (
                   <li
                     key={task.id}
-                    className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] p-3.5 flex items-start justify-between gap-3"
+                    className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3.5 flex items-start justify-between gap-3"
                   >
                     <div>
                       <p className="text-sm font-semibold text-white">{task.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-400">
+                      <p className="mt-0.5 text-xs text-[#A8A29E]">
                         {task.dueDate
                           ? `Due ${new Date(task.dueDate).toLocaleDateString()}`
                           : 'No deadline set'}{' '}
                         · +{task.xpReward} XP
                       </p>
                     </div>
-                    <Clock className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+                    <Clock className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" aria-hidden="true" />
                   </li>
                 ))}
               </ul>
@@ -261,17 +261,17 @@ export function CampusDashboardPage({
         </div>
 
         {/* College Leaderboard */}
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-            <Trophy className="h-4 w-4 text-amber-300" aria-hidden="true" />
+            <Trophy className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
             <span>College Leaderboard (Verified XP)</span>
           </h2>
           {collegeBoard.length === 0 ? (
-            <p className="mt-3 text-xs text-slate-400">No approved institutions ranked yet.</p>
+            <p className="mt-3 text-xs text-[#A8A29E]">No approved institutions ranked yet.</p>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-xs">
-                <thead className="border-b border-[#1c2e4d] text-slate-400">
+                <thead className="border-b border-[#2E2E2E] text-[#A8A29E]">
                   <tr>
                     <th className="py-2 pr-3">Rank</th>
                     <th className="py-2 pr-3">Institution</th>
@@ -279,15 +279,15 @@ export function CampusDashboardPage({
                     <th className="py-2 text-right">Verified XP</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#15243e] tabular-nums">
+                <tbody className="divide-y divide-[#2E2E2E] tabular-nums">
                   {collegeBoard.map((row, idx) => (
                     <tr key={row.id}>
-                      <td className="py-2.5 pr-3 font-semibold text-cyan-300">#{idx + 1}</td>
+                      <td className="py-2.5 pr-3 font-semibold text-[#34D399]">#{idx + 1}</td>
                       <td className="py-2.5 pr-3 font-medium text-white">
-                        {row.name} <span className="text-slate-400">· {row.city}, {row.country}</span>
+                        {row.name} <span className="text-[#A8A29E]">· {row.city}, {row.country}</span>
                       </td>
-                      <td className="py-2.5 pr-3 text-slate-300">{row.studentCount}</td>
-                      <td className="py-2.5 text-right font-semibold text-emerald-300">
+                      <td className="py-2.5 pr-3 text-[#A8A29E]">{row.studentCount}</td>
+                      <td className="py-2.5 text-right font-semibold text-[#34D399]">
                         {Number(row.totalVerifiedXp).toLocaleString()} XP
                       </td>
                     </tr>
@@ -308,7 +308,7 @@ export function CampusDashboardPage({
     <div className="space-y-6 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
             {membership.role === 'college_admin' ? 'College Admin Console' : 'Instructor Console'} ·{' '}
             {membership.institution.name}
           </p>
@@ -323,7 +323,7 @@ export function CampusDashboardPage({
           type="button"
           onClick={() => void loadData()}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-[#1c2e4d] bg-[#0b1424] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/50 hover:text-white disabled:opacity-60 cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh Live Data</span>
@@ -331,7 +331,7 @@ export function CampusDashboardPage({
       </div>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-xl border -[#F87171]/40 -[#F87171]/10 px-4 py-3 text-xs text-[#F87171]">
           {error}
         </div>
       )}
@@ -344,7 +344,7 @@ export function CampusDashboardPage({
             value: s?.totalStudents ?? 0,
             sub: `${s?.activeStudents ?? 0} active`,
             icon: GraduationCap,
-            color: 'text-cyan-300',
+            color: 'text-[#34D399]',
           },
           {
             label: membership.role === 'teacher' ? 'Assigned Classes' : 'Total Teachers / Classes',
@@ -354,34 +354,34 @@ export function CampusDashboardPage({
                 : `${s?.totalTeachers ?? 0} / ${s?.totalClasses ?? 0}`,
             sub: `${s?.pendingAssignments ?? 0} active assignments`,
             icon: Users,
-            color: 'text-sky-300',
+            color: 'text-[#34D399]',
           },
           {
             label: 'Course Completion',
             value: `${s?.courseCompletionPct ?? 0}%`,
             sub: `${s?.totalCompletions30d ?? 0} completions (30d)`,
             icon: BookOpen,
-            color: 'text-emerald-300',
+            color: 'text-[#34D399]',
           },
           {
             label: 'Average Student XP',
             value: Number(s?.averageStudentXp ?? 0).toLocaleString(),
             sub: `${s?.activeLearners7d ?? 0} active learners (7d)`,
             icon: Zap,
-            color: 'text-amber-300',
+            color: 'text-[#FBBF24]',
           },
         ].map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
-              <dt className="flex items-center justify-between text-xs text-slate-400">
+            <div key={card.label} className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+              <dt className="flex items-center justify-between text-xs text-[#A8A29E]">
                 <span>{card.label}</span>
                 <Icon className={`h-4 w-4 ${card.color}`} aria-hidden="true" />
               </dt>
               <dd className="mt-2 text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
                 {card.value}
               </dd>
-              <p className="mt-1.5 text-xs text-slate-400">{card.sub}</p>
+              <p className="mt-1.5 text-xs text-[#A8A29E]">{card.sub}</p>
             </div>
           );
         })}
@@ -389,27 +389,27 @@ export function CampusDashboardPage({
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             Student Enrollment Trend
           </h2>
-          <p className="text-xs text-slate-400">Cumulative enrolled students over 6 months</p>
+          <p className="text-xs text-[#A8A29E]">Cumulative enrolled students over 6 months</p>
           <div className="mt-4 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={analytics?.enrollmentSeries ?? []}>
                 <defs>
                   <linearGradient id="campusEnrollGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#22d3ee" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#22d3ee" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#34D399" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#34D399" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1c2e4d" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E2E2E" />
                 <XAxis dataKey="period" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#080e1b',
-                    borderColor: '#1c2e4d',
+                    backgroundColor: '#111111',
+                    borderColor: '#2E2E2E',
                     borderRadius: 12,
                     fontSize: 12,
                   }}
@@ -418,7 +418,7 @@ export function CampusDashboardPage({
                   type="monotone"
                   dataKey="enrolled"
                   name="Students"
-                  stroke="#22d3ee"
+                  stroke="#34D399"
                   fill="url(#campusEnrollGrad)"
                   strokeWidth={2}
                 />
@@ -427,21 +427,21 @@ export function CampusDashboardPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             Weekly Active Learners & Engagement
           </h2>
-          <p className="text-xs text-slate-400">Verified progress records over last 8 weeks</p>
+          <p className="text-xs text-[#A8A29E]">Verified progress records over last 8 weeks</p>
           <div className="mt-4 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={analytics?.weeklyActiveSeries ?? []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1c2e4d" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E2E2E" />
                 <XAxis dataKey="period" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#080e1b',
-                    borderColor: '#1c2e4d',
+                    backgroundColor: '#111111',
+                    borderColor: '#2E2E2E',
                     borderRadius: 12,
                     fontSize: 12,
                   }}
@@ -450,14 +450,14 @@ export function CampusDashboardPage({
                   type="monotone"
                   dataKey="activeLearners"
                   name="Active Learners"
-                  stroke="#22d3ee"
+                  stroke="#34D399"
                   strokeWidth={2}
                 />
                 <Line
                   type="monotone"
                   dataKey="activities"
                   name="Completions"
-                  stroke="#3b82f6"
+                  stroke="#34D399"
                   strokeWidth={2}
                 />
               </LineChart>
@@ -465,52 +465,52 @@ export function CampusDashboardPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             Course Completion by Learning Path
           </h2>
-          <p className="text-xs text-slate-400">Completion percentage across all 4 core paths</p>
+          <p className="text-xs text-[#A8A29E]">Completion percentage across all 4 core paths</p>
           <div className="mt-4 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics?.courseCompletion ?? []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1c2e4d" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E2E2E" />
                 <XAxis dataKey="label" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} unit="%" domain={[0, 100]} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#080e1b',
-                    borderColor: '#1c2e4d',
+                    backgroundColor: '#111111',
+                    borderColor: '#2E2E2E',
                     borderRadius: 12,
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="completionPct" name="Completion %" fill="#22d3ee" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="completionPct" name="Completion %" fill="#34D399" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             CTF Participation (Flags Solved)
           </h2>
-          <p className="text-xs text-slate-400">Weekly CTF activity across institution cohorts</p>
+          <p className="text-xs text-[#A8A29E]">Weekly CTF activity across institution cohorts</p>
           <div className="mt-4 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics?.ctfParticipation ?? []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1c2e4d" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E2E2E" />
                 <XAxis dataKey="period" stroke="#64748b" fontSize={11} />
                 <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#080e1b',
-                    borderColor: '#1c2e4d',
+                    backgroundColor: '#111111',
+                    borderColor: '#2E2E2E',
                     borderRadius: 12,
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="flagsSolved" name="Flags Solved" fill="#10b981" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="participants" name="Participants" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="flagsSolved" name="Flags Solved" fill="#34D399" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="participants" name="Participants" fill="#34D399" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -519,18 +519,18 @@ export function CampusDashboardPage({
 
       {/* Leaderboards + Activity */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
-        <section className="xl:col-span-2 rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="xl:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-              <Award className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              <Award className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
               <span>Verified Leaderboard</span>
             </h2>
-            <div className="flex rounded-lg border border-[#1c2e4d] bg-[#080e1b] p-0.5 text-xs">
+            <div className="flex rounded-lg border border-[#2E2E2E] bg-[#111111] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setBoardTab('students')}
                 className={`rounded-md px-3 py-1 font-medium cursor-pointer ${
-                  boardTab === 'students' ? 'bg-cyan-500/20 text-cyan-200' : 'text-slate-400 hover:text-white'
+                  boardTab === 'students' ? 'bg-[#34D399]/20 text-[#34D399]' : 'text-[#A8A29E] hover:text-white'
                 }`}
               >
                 Students
@@ -539,7 +539,7 @@ export function CampusDashboardPage({
                 type="button"
                 onClick={() => setBoardTab('colleges')}
                 className={`rounded-md px-3 py-1 font-medium cursor-pointer ${
-                  boardTab === 'colleges' ? 'bg-cyan-500/20 text-cyan-200' : 'text-slate-400 hover:text-white'
+                  boardTab === 'colleges' ? 'bg-[#34D399]/20 text-[#34D399]' : 'text-[#A8A29E] hover:text-white'
                 }`}
               >
                 Colleges
@@ -549,13 +549,13 @@ export function CampusDashboardPage({
 
           {boardTab === 'students' ? (
             (analytics?.leaderboard ?? []).length === 0 ? (
-              <p className="mt-4 text-xs text-slate-400">
+              <p className="mt-4 text-xs text-[#A8A29E]">
                 No active student progress recorded yet. Invite students from the Students page to start tracking XP.
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[540px] text-left text-xs">
-                  <thead className="border-b border-[#1c2e4d] text-slate-400">
+                  <thead className="border-b border-[#2E2E2E] text-[#A8A29E]">
                     <tr>
                       <th className="py-2 pr-3">#</th>
                       <th className="py-2 pr-3">Student</th>
@@ -564,17 +564,17 @@ export function CampusDashboardPage({
                       <th className="py-2 text-right">Verified XP</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#15243e] tabular-nums">
+                  <tbody className="divide-y divide-[#2E2E2E] tabular-nums">
                     {(analytics?.leaderboard ?? []).map((row, idx) => (
                       <tr key={row.userId}>
-                        <td className="py-2.5 pr-3 font-semibold text-cyan-300">#{idx + 1}</td>
+                        <td className="py-2.5 pr-3 font-semibold text-[#34D399]">#{idx + 1}</td>
                         <td className="py-2.5 pr-3">
                           <span className="font-medium text-white">{row.displayName}</span>
-                          <span className="ml-1.5 text-slate-400">@{row.username}</span>
+                          <span className="ml-1.5 text-[#A8A29E]">@{row.username}</span>
                         </td>
-                        <td className="py-2.5 pr-3 text-slate-300">{row.department}</td>
-                        <td className="py-2.5 pr-3 text-slate-300">{row.ctfFlags}</td>
-                        <td className="py-2.5 text-right font-semibold text-emerald-300">
+                        <td className="py-2.5 pr-3 text-[#A8A29E]">{row.department}</td>
+                        <td className="py-2.5 pr-3 text-[#A8A29E]">{row.ctfFlags}</td>
+                        <td className="py-2.5 text-right font-semibold text-[#34D399]">
                           {Number(row.verifiedXp).toLocaleString()} XP
                         </td>
                       </tr>
@@ -584,11 +584,11 @@ export function CampusDashboardPage({
               </div>
             )
           ) : collegeBoard.length === 0 ? (
-            <p className="mt-4 text-xs text-slate-400">No approved institutions ranked yet.</p>
+            <p className="mt-4 text-xs text-[#A8A29E]">No approved institutions ranked yet.</p>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[500px] text-left text-xs">
-                <thead className="border-b border-[#1c2e4d] text-slate-400">
+                <thead className="border-b border-[#2E2E2E] text-[#A8A29E]">
                   <tr>
                     <th className="py-2 pr-3">#</th>
                     <th className="py-2 pr-3">Institution</th>
@@ -596,13 +596,13 @@ export function CampusDashboardPage({
                     <th className="py-2 text-right">Verified XP</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#15243e] tabular-nums">
+                <tbody className="divide-y divide-[#2E2E2E] tabular-nums">
                   {collegeBoard.map((row, idx) => (
                     <tr key={row.id}>
-                      <td className="py-2.5 pr-3 font-semibold text-cyan-300">#{idx + 1}</td>
+                      <td className="py-2.5 pr-3 font-semibold text-[#34D399]">#{idx + 1}</td>
                       <td className="py-2.5 pr-3 text-white font-medium">{row.name}</td>
-                      <td className="py-2.5 pr-3 text-slate-300">{row.studentCount}</td>
-                      <td className="py-2.5 text-right font-semibold text-emerald-300">
+                      <td className="py-2.5 pr-3 text-[#A8A29E]">{row.studentCount}</td>
+                      <td className="py-2.5 text-right font-semibold text-[#34D399]">
                         {Number(row.totalVerifiedXp).toLocaleString()} XP
                       </td>
                     </tr>
@@ -613,23 +613,23 @@ export function CampusDashboardPage({
           )}
         </section>
 
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
             Recent Campus Activity
           </h2>
           {(analytics?.recentActivity ?? []).length === 0 ? (
-            <p className="mt-4 text-xs text-slate-400">No activity recorded yet.</p>
+            <p className="mt-4 text-xs text-[#A8A29E]">No activity recorded yet.</p>
           ) : (
             <ul className="mt-4 space-y-2.5">
               {(analytics?.recentActivity ?? []).slice(0, 8).map((item) => (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5 text-xs"
+                  className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5 text-xs"
                 >
-                  <p className="font-medium text-slate-100">
+                  <p className="font-medium text-[#F5F5F4]">
                     {item.action.replace(/_/g, ' ')}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-[#A8A29E]">
                     {item.actorName} · {new Date(item.createdAt).toLocaleDateString()}
                   </p>
                 </li>

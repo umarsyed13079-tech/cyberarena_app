@@ -65,7 +65,7 @@ const LEVEL_OPTIONS: Array<{
     guidance: 'Build core concepts step by step with guided rooms and structured briefings.',
     tier: 'Tier 01',
     Icon: Shield,
-    glow: 'rgba(34, 211, 238, 0.24)',
+    glow: 'rgba(52, 211, 153, 0.24)',
   },
   {
     id: 'Intermediate',
@@ -74,7 +74,7 @@ const LEVEL_OPTIONS: Array<{
     guidance: 'Strengthen hands-on judgment through simulated labs and operational missions.',
     tier: 'Tier 02',
     Icon: Layers,
-    glow: 'rgba(56, 189, 248, 0.24)',
+    glow: 'rgba(52, 211, 153, 0.24)',
   },
   {
     id: 'Advanced',
@@ -99,14 +99,14 @@ const INTEREST_OPTIONS: Array<{
     label: 'Networking',
     description: 'Protocols, DNS discovery, TCP/UDP & infrastructure',
     icon: Network,
-    glow: 'rgba(34, 211, 238, 0.24)',
+    glow: 'rgba(52, 211, 153, 0.24)',
   },
   {
     id: 'linux',
     label: 'Linux',
     description: 'Shell commands, permissions, services & system admin',
     icon: TerminalSquare,
-    glow: 'rgba(56, 189, 248, 0.24)',
+    glow: 'rgba(52, 211, 153, 0.24)',
   },
   {
     id: 'python',
@@ -288,8 +288,8 @@ export function WelcomeExperience({
 
   const containerClass =
     mode === 'overlay'
-      ? 'fixed inset-0 z-50 overflow-y-auto overflow-x-clip bg-[#050a14]'
-      : 'relative min-h-screen overflow-x-clip bg-[#050a14]';
+      ? 'fixed inset-0 z-50 overflow-y-auto overflow-x-clip bg-[#111111]'
+      : 'relative min-h-screen overflow-x-clip bg-[#111111]';
 
   const interestLabels = selectedInterests
     .map((id) => INTEREST_OPTIONS.find((opt) => opt.id === id)?.label ?? id)
@@ -306,12 +306,12 @@ export function WelcomeExperience({
       {/* CINEMATIC FULL-SCREEN ACADEMY ENTRANCE HERO */}
       <section
         ref={heroSectionRef}
-        className="relative flex min-h-screen lg:min-h-[100svh] flex-col overflow-hidden bg-[#050a14]"
+        className="relative flex min-h-screen lg:min-h-[100svh] flex-col overflow-hidden bg-[#111111]"
       >
         {/* Realistic SOC architectural backdrop (paints immediately for LCP) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden bg-[#050a14]"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-[#111111]"
         >
           {!heroImgFailed ? (
             <img
@@ -327,12 +327,12 @@ export function WelcomeExperience({
               className="h-full w-full scale-[1.04] object-cover object-center opacity-55 will-change-transform"
             />
           ) : (
-            <div className="h-full w-full bg-[radial-gradient(ellipse_75%_65%_at_72%_45%,rgba(34,211,238,0.16),rgba(30,64,175,0.1)_44%,#050a14_82%)]" />
+            <div className="h-full w-full bg-[radial-gradient(ellipse_75%_65%_at_72%_45%,rgba(52, 211, 153,0.16),rgba(30,64,175,0.1)_44%,#050a14_82%)]" />
           )}
 
           {/* Subtle ambient atmospheric light */}
-          <div className="academy-ambient-light absolute -top-32 right-[8%] h-[32rem] w-[32rem] rounded-full bg-cyan-500/12 blur-3xl" />
-          <div className="absolute bottom-0 left-[5%] h-80 w-80 rounded-full bg-indigo-600/12 blur-3xl" />
+          <div className="academy-ambient-light absolute -top-32 right-[8%] h-[32rem] w-[32rem] rounded-full bg-[#34D399]/12 hidden" />
+          <div className="absolute bottom-0 left-[5%] h-80 w-80 rounded-full bg-[#34D399]/12 hidden" />
 
           {/* Subtle architectural network arcs overlay (desktop) */}
           <svg
@@ -348,7 +348,7 @@ export function WelcomeExperience({
             />
             <path
               d="M 780 620 Q 1020 260 1380 310"
-              stroke="rgba(34,211,238,0.7)"
+              stroke="rgba(52, 211, 153,0.7)"
               strokeWidth="1.2"
               className="academy-network-arc"
             />
@@ -373,15 +373,15 @@ export function WelcomeExperience({
         {/* Measured architectural contrast scrims for crisp WCAG AA+ legibility without dimming the globe */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#050a14]/95 via-[#050a14]/68 to-transparent lg:w-[64%]"
+          className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#111111]/95 via-[#111111]/68 to-transparent lg:w-[64%]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050a14]/88 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#111111]/88 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050a14] via-[#050a14]/72 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#111111] via-[#111111]/72 to-transparent"
         />
 
         {/* Clean 3-Zone Top Bar */}
@@ -392,18 +392,18 @@ export function WelcomeExperience({
               if (stage !== 'hero') setStage('hero');
               else scrollToTop();
             }}
-            className="flex items-center gap-2.5 text-lg font-bold tracking-[0.04em] text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
+            className="flex items-center gap-2.5 text-lg font-bold tracking-[0.04em] text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded-md"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             <BrandMark className="h-6 w-6 shrink-0" />
             <span>
-              CYBER<span className="text-cyan-300">ARENA</span>
+              CYBER<span className="text-[#34D399]">ARENA</span>
             </span>
           </button>
 
           <nav
             aria-label="Academy sections"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A8A29E]"
           >
             <button
               type="button"
@@ -442,7 +442,7 @@ export function WelcomeExperience({
               <button
                 type="button"
                 onClick={() => setStage('hero')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-3.5 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#111111]/90 px-3.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Entrance</span>
@@ -452,7 +452,7 @@ export function WelcomeExperience({
               <button
                 type="button"
                 onClick={handleSkip}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#091220]/90 px-4 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#111111]/90 px-4 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/50 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
               >
                 <span>Back to Home</span>
                 <X className="h-3.5 w-3.5" />
@@ -466,7 +466,7 @@ export function WelcomeExperience({
           <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-12">
             <div className="my-auto max-w-3xl cyber-hero-in">
               <p
-                className="text-xs sm:text-[13px] font-semibold tracking-[0.24em] text-cyan-300"
+                className="text-xs sm:text-[13px] font-semibold tracking-[0.24em] text-[#34D399]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 CYBERSECURITY TRAINING ACADEMY
@@ -479,7 +479,7 @@ export function WelcomeExperience({
                 ENTER THE WORLD OF CYBERSECURITY.
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
+              <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#F5F5F4]">
                 Learn cybersecurity through practical challenges, interactive labs, and real-world
                 security concepts. Build the skills to understand, defend, and secure the digital
                 world.
@@ -489,7 +489,7 @@ export function WelcomeExperience({
                 <button
                   type="button"
                   onClick={handleStartOnboarding}
-                  className="cyber-glow-btn-primary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-8 text-sm font-bold tracking-[0.06em] text-[#050a14] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050a14]"
+                  className="cyber-glow-btn-primary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-8 text-sm font-bold tracking-[0.06em] text-[#111111] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
                 >
                   <span>ENTER CYBERARENA</span>
                   <ArrowRight className="h-4 w-4" />
@@ -498,7 +498,7 @@ export function WelcomeExperience({
                 <button
                   type="button"
                   onClick={() => scrollToSection('academy-intro')}
-                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/[0.18] bg-[#091220]/75 px-7 text-sm font-semibold tracking-[0.06em] text-white hover:border-cyan-400/60 hover:bg-[#0d192d]/90 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/[0.18] bg-[#111111]/75 px-7 text-sm font-semibold tracking-[0.06em] text-white hover:border-[#34D399]/60 hover:bg-[#0d192d]/90 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                 >
                   <span>EXPLORE TRAINING</span>
                 </button>
@@ -506,19 +506,19 @@ export function WelcomeExperience({
             </div>
 
             {/* Quiet bottom horizon bar */}
-            <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.1] pt-6 text-xs text-slate-300">
+            <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.1] pt-6 text-xs text-[#A8A29E]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 <span>Four training divisions</span>
-                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span aria-hidden="true" className="text-[#A8A29E]">·</span>
                 <span>Controlled, safe browser labs</span>
-                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span aria-hidden="true" className="text-[#A8A29E]">·</span>
                 <span>CTF arena &amp; progress tracking</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('academy-intro')}
-                className="inline-flex items-center gap-2 self-start sm:self-auto text-xs font-medium text-cyan-300 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-2 self-start sm:self-auto text-xs font-medium text-[#34D399] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>Scroll to explore the academy</span>
                 <ChevronDown className="h-4 w-4 cyber-cue-bounce" />
@@ -530,10 +530,10 @@ export function WelcomeExperience({
         {/* STAGE: PERSONALIZED ONBOARDING (Preserved 3-step flow) */}
         {stage !== 'hero' && (
           <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 sm:px-8 py-8 sm:py-12">
-            <div className="rounded-2xl border border-white/[0.14] bg-[#070f1d]/96 p-6 sm:p-10 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)]">
+            <div className="rounded-xl border border-white/[0.14] bg-[#070f1d]/96 p-6 sm:p-10">
               <div className="mb-8">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-300 mb-2.5">
-                  <span className="text-cyan-300">
+                <div className="flex items-center justify-between text-xs font-medium text-[#A8A29E] mb-2.5">
+                  <span className="text-[#34D399]">
                     {stage === 'level'
                       ? 'Step 1 of 3 — Experience Level'
                       : stage === 'interest'
@@ -544,12 +544,12 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleSkip}
-                      className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                      className="text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
                     >
                       Skip setup
                     </button>
                     <span
-                      className="tabular-nums text-slate-400"
+                      className="tabular-nums text-[#A8A29E]"
                       style={{ fontFamily: 'var(--font-mono)' }}
                     >
                       {onboardingProgress}%
@@ -558,7 +558,7 @@ export function WelcomeExperience({
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0c172a]">
                   <div
-                    className="h-full origin-left rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 transition-transform duration-500 ease-out"
+                    className="h-full origin-left rounded-full bg-[#34D399] hover:bg-[#6EE7B7] transition-transform duration-500 ease-out"
                     style={{ transform: `scaleX(${onboardingProgress / 100})` }}
                   />
                 </div>
@@ -573,7 +573,7 @@ export function WelcomeExperience({
                     >
                       Select your experience level
                     </h2>
-                    <p className="mt-2.5 text-sm sm:text-base text-slate-300">
+                    <p className="mt-2.5 text-sm sm:text-base text-[#A8A29E]">
                       CyberArena tailors your opening room and pacing to match your foundation.
                     </p>
                   </div>
@@ -592,25 +592,25 @@ export function WelcomeExperience({
                           onClick={() => setSelectedLevel(option.id)}
                           className={`flex flex-col rounded-xl border p-6 ${
                             isSelected
-                              ? 'border-cyan-400 bg-[#0d1c33]'
-                              : 'border-white/[0.1] bg-[#0a1322] hover:border-cyan-400/50'
+                              ? 'border-[#34D399] bg-[#0d1c33]'
+                              : 'border-white/[0.1] bg-[#111111] hover:border-[#34D399]/50'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span
                               className={`flex h-10 w-10 items-center justify-center rounded-lg border ${
                                 isSelected
-                                  ? 'border-cyan-400/60 bg-cyan-400/12 text-cyan-300'
-                                  : 'border-white/[0.1] bg-[#050a14] text-slate-300'
+                                  ? 'border-[#34D399]/60 bg-[#34D399]/12 text-[#34D399]'
+                                  : 'border-white/[0.1] bg-[#111111] text-[#A8A29E]'
                               }`}
                             >
                               <Icon className="h-5 w-5" />
                             </span>
                             {isSelected ? (
-                              <CheckCircle2 className="h-5 w-5 text-cyan-300" />
+                              <CheckCircle2 className="h-5 w-5 text-[#34D399]" />
                             ) : (
                               <span
-                                className="text-[11px] text-slate-400"
+                                className="text-[11px] text-[#A8A29E]"
                                 style={{ fontFamily: 'var(--font-mono)' }}
                               >
                                 {option.tier}
@@ -618,10 +618,10 @@ export function WelcomeExperience({
                             )}
                           </div>
                           <h3 className="mt-5 text-lg font-bold text-white">{option.title}</h3>
-                          <p className="mt-0.5 text-xs font-medium text-cyan-300">
+                          <p className="mt-0.5 text-xs font-medium text-[#34D399]">
                             {option.subtitle}
                           </p>
-                          <p className="mt-3 text-xs leading-relaxed text-slate-300">
+                          <p className="mt-3 text-xs leading-relaxed text-[#A8A29E]">
                             {option.guidance}
                           </p>
                         </CyberCard3D>
@@ -633,7 +633,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('hero')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#0a1322] px-5 text-sm font-medium text-slate-200 hover:border-cyan-400/55 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#111111] px-5 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/55 cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>Back</span>
@@ -642,7 +642,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('interest')}
-                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-7 text-sm font-bold text-[#050a14] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#34D399] hover:bg-[#6EE7B7] px-7 text-sm font-bold text-[#111111] cursor-pointer"
                     >
                       <span>Continue</span>
                       <ArrowRight className="h-4 w-4" />
@@ -660,7 +660,7 @@ export function WelcomeExperience({
                     >
                       Choose your training divisions
                     </h2>
-                    <p className="mt-2.5 text-sm sm:text-base text-slate-300">
+                    <p className="mt-2.5 text-sm sm:text-base text-[#A8A29E]">
                       Select one or more divisions. Your first choice sets your recommended starter
                       room.
                     </p>
@@ -683,15 +683,15 @@ export function WelcomeExperience({
                           onClick={() => toggleInterest(item.id)}
                           className={`flex items-start gap-4 rounded-xl border p-5 ${
                             isSelected
-                              ? 'border-cyan-400 bg-[#0d1c33]'
-                              : 'border-white/[0.1] bg-[#0a1322] hover:border-cyan-400/50'
+                              ? 'border-[#34D399] bg-[#0d1c33]'
+                              : 'border-white/[0.1] bg-[#111111] hover:border-[#34D399]/50'
                           }`}
                         >
                           <span
                             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${
                               isSelected
-                                ? 'border-cyan-400/60 bg-cyan-400/12 text-cyan-300'
-                                : 'border-white/[0.1] bg-[#050a14] text-slate-300'
+                                ? 'border-[#34D399]/60 bg-[#34D399]/12 text-[#34D399]'
+                                : 'border-white/[0.1] bg-[#111111] text-[#A8A29E]'
                             }`}
                           >
                             <Icon className="h-5 w-5" />
@@ -700,13 +700,13 @@ export function WelcomeExperience({
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-base font-bold text-white">{item.label}</span>
                               {isSelected && (
-                                <CheckCircle2 className="h-5 w-5 text-cyan-300 shrink-0" />
+                                <CheckCircle2 className="h-5 w-5 text-[#34D399] shrink-0" />
                               )}
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                            <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                               {item.description}
                             </p>
-                            <p className="mt-2.5 text-[11px] font-medium text-cyan-300 tabular-nums">
+                            <p className="mt-2.5 text-[11px] font-medium text-[#34D399] tabular-nums">
                               {count} interactive rooms{isPrimary ? ' · Primary start' : ''}
                             </p>
                           </div>
@@ -719,7 +719,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('level')}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#0a1322] px-5 text-sm font-medium text-slate-200 hover:border-cyan-400/55 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#111111] px-5 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/55 cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>Back</span>
@@ -728,7 +728,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={() => setStage('ready')}
-                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-7 text-sm font-bold text-[#050a14] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#34D399] hover:bg-[#6EE7B7] px-7 text-sm font-bold text-[#111111] cursor-pointer"
                     >
                       <span>Finish Setup</span>
                       <ArrowRight className="h-4 w-4" />
@@ -739,11 +739,11 @@ export function WelcomeExperience({
 
               {stage === 'ready' && (
                 <div className="cyber-stage-in text-center max-w-2xl mx-auto">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border border-emerald-400/45 bg-emerald-400/10 text-emerald-300">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border -[#34D399]/45 -[#34D399]/10 text-[#34D399]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
 
-                  <p className="mt-5 text-xs font-medium text-cyan-300">
+                  <p className="mt-5 text-xs font-medium text-[#34D399]">
                     {selectedLevel} · {interestLabels}
                   </p>
 
@@ -754,35 +754,35 @@ export function WelcomeExperience({
                     Your training track is ready
                   </h2>
 
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A8A29E]">
                     Your preferences are saved locally. Begin with{' '}
                     <strong className="text-white">{recommendedPath.title}</strong>
                     {starterRoom ? (
                       <>
                         {' '}
-                        inside <strong className="text-cyan-300">{starterRoom.title}</strong>.
+                        inside <strong className="text-[#34D399]">{starterRoom.title}</strong>.
                       </>
                     ) : (
                       '.'
                     )}
                   </p>
 
-                  <dl className="mt-7 grid grid-cols-3 gap-3 rounded-xl border border-white/[0.1] bg-[#050a14] p-4 sm:p-5 text-xs sm:text-sm tabular-nums">
+                  <dl className="mt-7 grid grid-cols-3 gap-3 rounded-xl border border-white/[0.1] bg-[#111111] p-4 sm:p-5 text-xs sm:text-sm tabular-nums">
                     <div>
-                      <dt className="text-slate-400 text-xs">Primary Division</dt>
+                      <dt className="text-[#A8A29E] text-xs">Primary Division</dt>
                       <dd className="mt-1 font-semibold text-white">
                         {recommendedPath.shortTitle}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400 text-xs">Rooms</dt>
-                      <dd className="mt-1 font-semibold text-cyan-300">
+                      <dt className="text-[#A8A29E] text-xs">Rooms</dt>
+                      <dd className="mt-1 font-semibold text-[#34D399]">
                         {recommendedRooms.length} rooms
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400 text-xs">Est. Time</dt>
-                      <dd className="mt-1 font-semibold text-emerald-300">
+                      <dt className="text-[#A8A29E] text-xs">Est. Time</dt>
+                      <dd className="mt-1 font-semibold text-[#34D399]">
                         {recommendedPath.estimatedTime}
                       </dd>
                     </div>
@@ -792,7 +792,7 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleEnterCyberArena}
-                      className="cyber-glow-btn-primary inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-8 text-sm font-bold tracking-wide text-[#050a14] cursor-pointer"
+                      className="cyber-glow-btn-primary inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-8 text-sm font-bold tracking-wide text-[#111111] cursor-pointer"
                     >
                       <span>ENTER CYBERARENA</span>
                       <ArrowRight className="h-4 w-4" />
@@ -801,9 +801,9 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleGoDashboard}
-                      className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/[0.16] bg-[#0a1322] px-6 text-sm font-medium text-white hover:border-cyan-400/55 transition-colors cursor-pointer"
+                      className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/[0.16] bg-[#111111] px-6 text-sm font-medium text-white hover:border-[#34D399]/55 transition-colors cursor-pointer"
                     >
-                      <LayoutDashboard className="h-4 w-4 text-cyan-300" />
+                      <LayoutDashboard className="h-4 w-4 text-[#34D399]" />
                       <span>Go to Dashboard</span>
                     </button>
                   </div>
@@ -812,16 +812,16 @@ export function WelcomeExperience({
                     <button
                       type="button"
                       onClick={handleOpenArenaDirect}
-                      className="inline-flex items-center gap-1.5 font-medium text-cyan-300 hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#34D399] hover:text-white cursor-pointer"
                     >
                       <Flag className="h-3.5 w-3.5" />
                       <span>Open CTF Challenge Arena</span>
                     </button>
-                    <span aria-hidden="true" className="text-slate-600">·</span>
+                    <span aria-hidden="true" className="text-[#A8A29E]">·</span>
                     <button
                       type="button"
                       onClick={() => setStage('level')}
-                      className="text-slate-400 hover:text-white cursor-pointer"
+                      className="text-[#A8A29E] hover:text-white cursor-pointer"
                     >
                       Adjust preferences
                     </button>
@@ -834,7 +834,7 @@ export function WelcomeExperience({
       </section>
 
       {/* LAZY-LOADED BELOW-THE-FOLD ACADEMY EXPERIENCE */}
-      <Suspense fallback={<div className="min-h-[900px] bg-[#050a14]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[900px] bg-[#111111]" aria-hidden="true" />}>
         <WelcomeShowcaseSections
           onStartJourney={handleStartOnboarding}
           onExploreArena={handleOpenArenaDirect}
@@ -849,13 +849,13 @@ export function WelcomeExperience({
       </Suspense>
 
       {mode === 'overlay' && (
-        <footer className="border-t border-white/[0.08] bg-[#040812] px-5 sm:px-8 py-6">
-          <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <footer className="border-t border-white/[0.08] bg-[#111111] px-5 sm:px-8 py-6">
+          <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A8A29E]">
             <p>CyberArena — Learn. Practice. Defend. All labs run in safe browser simulations.</p>
             <button
               type="button"
               onClick={handleSkip}
-              className="text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+              className="text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
             >
               Continue to Homepage
             </button>

@@ -131,38 +131,15 @@ create policy "Admins delete growth_events"
   to authenticated
   using (public.is_cyberarena_admin());
 
--- Allow direct inserts strictly for authenticated own rows or anonymous null user_id
--- (Clients normally call public.track_growth_event() RPC below for stricter checks.)
+-- Block direct table inserts so every analytics write flows through public.track_growth_event(),
+-- which enforces allowlisted event types, 2 KB bounds, and sensitive-key stripping.
 drop policy if exists "Validated growth event insert" on public.growth_events;
-create policy "Validated growth event insert"
+drop policy if exists "No direct client inserts to growth_events" on public.growth_events;
+create policy "No direct client inserts to growth_events"
   on public.growth_events
   for insert
   to anon, authenticated
-  with check (
-    (user_id is null or user_id = auth.uid())
-    and pg_column_size(meta) <= 2048
-    and event_type in (
-      'visit',
-      'page_view',
-      'session_start',
-      'registration',
-      'login',
-      'onboarding_completed',
-      'lesson_start',
-      'lesson_complete',
-      'first_lesson',
-      'first_lab',
-      'course_lab_complete',
-      'room_complete',
-      'ctf_attempt',
-      'ctf_flag',
-      'daily_challenge',
-      'community_post',
-      'team_created',
-      'referral_converted',
-      'pro_waitlist'
-    )
-  );
+  with check (false);
 
 -- 5. Validated first-party event ingestion RPC (usable by anon & authenticated)
 create or replace function public.track_growth_event(

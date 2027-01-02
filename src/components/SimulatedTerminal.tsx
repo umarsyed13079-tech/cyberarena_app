@@ -336,10 +336,10 @@ export function SimulatedTerminal({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Terminal Window */}
-      <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-[#1c2e4d] bg-[#040812]">
-        <div className="flex items-center justify-between border-b border-[#1c2e4d] bg-[#0d1628] px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
-            <TerminalSquare className="h-4 w-4 text-[#22d3ee]" />
+      <div className="lg:col-span-7 overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#2E2E2E] bg-[#1A1A1A] px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#F5F5F4]">
+            <TerminalSquare className="h-4 w-4 text-[#34D399]" />
             <span style={{ fontFamily: 'var(--font-mono)' }}>
               analyst@arena-lab — Simulated Shell
             </span>
@@ -347,7 +347,7 @@ export function SimulatedTerminal({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
@@ -356,7 +356,10 @@ export function SimulatedTerminal({
 
         {/* Output Log */}
         <div
-          className="h-[360px] overflow-y-auto p-4 sm:p-5 text-xs sm:text-[13px] leading-relaxed space-y-2.5"
+          tabIndex={0}
+          role="region"
+          aria-label="Simulated terminal output"
+          className="h-[320px] sm:h-[360px] overflow-y-auto p-3 sm:p-5 text-xs sm:text-[13px] leading-relaxed space-y-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#34D399]"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
           {lines.map((line) => (
@@ -364,10 +367,10 @@ export function SimulatedTerminal({
               key={line.id}
               className={`whitespace-pre-wrap break-words ${
                 line.kind === 'command'
-                  ? 'text-[#22d3ee] font-medium'
+                  ? 'text-[#34D399] font-medium'
                   : line.kind === 'success'
-                    ? 'text-cyan-200 bg-cyan-950/40 border border-cyan-400/40 rounded-lg px-3 py-2'
-                    : 'text-slate-200'
+                    ? 'text-[#34D399] bg-[#111111]/40 border border-[#34D399]/40 rounded-lg px-3 py-2'
+                    : 'text-[#F5F5F4]'
               }`}
             >
               {line.text}
@@ -379,10 +382,10 @@ export function SimulatedTerminal({
         {/* Command Input */}
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2.5 border-t border-[#1c2e4d] bg-[#070E1B] px-4 py-3"
+          className="flex items-center gap-2 border-t border-[#2E2E2E] bg-[#111111] px-3 sm:px-4 py-2.5 sm:py-3"
         >
           <span
-            className="text-xs sm:text-sm font-semibold text-[#22d3ee] shrink-0"
+            className="text-xs sm:text-sm font-semibold text-[#34D399] shrink-0"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             {cwd === '/home/analyst' ? '~' : cwd}$
@@ -392,31 +395,31 @@ export function SimulatedTerminal({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type a Linux command (e.g. help, ls -la)"
+            placeholder="Type command (e.g. help, ls -la)"
             aria-label="Simulated Linux command input"
             autoComplete="off"
             spellCheck={false}
-            className="min-h-[36px] flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none"
+            className="min-h-[40px] min-w-0 flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-[#A8A29E] focus:outline-none"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <button
             type="submit"
-            className="rounded-lg bg-[#22d3ee] px-3.5 py-1.5 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors shrink-0 cursor-pointer"
+            className="min-h-[40px] rounded-lg bg-[#34D399] px-3.5 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
           >
             Run
           </button>
         </form>
 
         {/* Quick-insert example commands */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#1c2e4d] bg-[#040812] px-4 py-2.5 text-xs">
-          <span className="text-slate-500">Quick try:</span>
+        <div className="flex flex-wrap items-center gap-2 border-t border-[#2E2E2E] bg-[#111111] px-3 sm:px-4 py-2.5 text-xs">
+          <span className="text-[#A8A29E]">Quick try:</span>
           {['help', 'ls -la', 'cat .secret_flag', 'grep Failed /var/log/auth.log'].map(
             (sample) => (
               <button
                 key={sample}
                 type="button"
                 onClick={() => executeCommand(sample)}
-                className="rounded border border-[#1c2e4d] bg-[#0d1628] px-2.5 py-1 text-slate-300 hover:border-[#22d3ee]/50 hover:text-cyan-200 transition-colors cursor-pointer"
+                className="min-h-[34px] max-w-full rounded border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-1 text-left break-all text-[#A8A29E] hover:border-[#34D399]/50 hover:text-[#34D399] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {sample}
@@ -435,7 +438,7 @@ export function SimulatedTerminal({
           >
             Terminal Missions
           </h3>
-          <span className="text-xs text-slate-400 tabular-nums">
+          <span className="text-xs text-[#A8A29E] tabular-nums">
             {completedMissions.length} / {TERMINAL_MISSIONS.length} solved
           </span>
         </div>
@@ -446,22 +449,22 @@ export function SimulatedTerminal({
           return (
             <div
               key={mission.id}
-              className={`rounded-2xl border p-5 transition-colors ${
+              className={`rounded-xl border p-5 transition-colors ${
                 isDone
-                  ? 'border-[#22d3ee]/45 bg-[#0d1a2e]'
-                  : 'border-[#1c2e4d] bg-[#0d1628]'
+                  ? 'border-[#34D399]/45 bg-[#0d1a2e]'
+                  : 'border-[#2E2E2E] bg-[#1A1A1A]'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-                  <span className="font-medium text-[#22d3ee]">{mission.difficulty}</span>
+                <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+                  <span className="font-medium text-[#34D399]">{mission.difficulty}</span>
                   <span aria-hidden="true">·</span>
                   <span>+{mission.xp} XP</span>
                 </div>
                 {isDone ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#22d3ee]" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#34D399]" />
                 ) : (
-                  <Circle className="h-5 w-5 shrink-0 text-slate-500" />
+                  <Circle className="h-5 w-5 shrink-0 text-[#A8A29E]" />
                 )}
               </div>
 
@@ -471,12 +474,12 @@ export function SimulatedTerminal({
               >
                 {mission.title}
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A8A29E]">
                 {mission.objective}
               </p>
 
               {isDone ? (
-                <p className="mt-3 text-xs text-cyan-200">{mission.completionDetail}</p>
+                <p className="mt-3 text-xs text-[#34D399]">{mission.completionDetail}</p>
               ) : (
                 <div className="mt-3">
                   <button
@@ -484,14 +487,14 @@ export function SimulatedTerminal({
                     onClick={() =>
                       setShowHints((prev) => ({ ...prev, [mission.id]: !prev[mission.id] }))
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[#22d3ee] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8A29E] hover:text-[#34D399] transition-colors cursor-pointer"
                   >
                     <HelpCircle className="h-3.5 w-3.5" />
                     <span>{hintOpen ? 'Hide hint' : 'Show hint'}</span>
                   </button>
                   {hintOpen && (
                     <p
-                      className="mt-2 rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-slate-300"
+                      className="mt-2 rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#A8A29E]"
                       style={{ fontFamily: 'var(--font-mono)' }}
                     >
                       {mission.hint}

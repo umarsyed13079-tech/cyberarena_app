@@ -451,16 +451,16 @@ export function AuthPanel({
   };
 
   return (
-    <div className="grid w-full grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-2xl border border-[#1c2e4d] bg-[#070e1b] arena-panel-shadow">
+    <div className="grid w-full grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111] arena-panel-shadow">
       {/* Left Tactical Brand & Security Panel */}
-      <aside className="relative hidden lg:flex lg:col-span-5 flex-col justify-between overflow-hidden border-r border-[#1c2e4d] bg-gradient-to-br from-[#0b162c] via-[#071022] to-[#040812] p-8 xl:p-10">
+      <aside className="relative hidden lg:flex lg:col-span-5 flex-col justify-between overflow-hidden border-r border-[#2E2E2E] bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#111111] p-8 xl:p-10">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#22d3ee]/12 blur-3xl"
+          className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#34D399]/12 hidden"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -right-12 h-64 w-64 rounded-full bg-blue-600/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -right-12 h-64 w-64 rounded-full bg-[#34D399]/15 hidden"
           aria-hidden="true"
         />
 
@@ -475,7 +475,7 @@ export function AuthPanel({
             </span>
           </div>
 
-          <p className="mt-8 text-xs font-medium tracking-wider uppercase text-[#22d3ee]">
+          <p className="mt-8 text-xs font-medium tracking-wider uppercase text-[#34D399]">
             Learn. Practice. Defend.
           </p>
           <h2
@@ -484,51 +484,51 @@ export function AuthPanel({
           >
             Your cloud training profile, synced everywhere.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-3 text-sm leading-relaxed text-[#A8A29E]">
             Sign in with Supabase Auth to keep your XP, streaks, completed lessons, labs, and CTF flags saved across sessions and devices.
           </p>
 
           <ul className="mt-8 space-y-4">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1c2e4d] bg-[#0d1a30] text-[#22d3ee]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] bg-[#0d1a30] text-[#34D399]">
                 <Lock className="h-4 w-4" />
               </span>
               <div>
                 <p className="text-sm font-medium text-white">Supabase Auth &amp; Row Level Security</p>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-[#A8A29E]">
                   Sessions persist securely with automatic token refresh and strict per-user RLS policies.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1c2e4d] bg-[#0d1a30] text-[#22d3ee]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] bg-[#0d1a30] text-[#34D399]">
                 <ShieldCheck className="h-4 w-4" />
               </span>
               <div>
                 <p className="text-sm font-medium text-white">Live password strength checks</p>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-[#A8A29E]">
                   Entropy scoring catches common words, keyboard runs, and personal-info reuse before you submit.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1c2e4d] bg-[#0d1a30] text-[#22d3ee]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] bg-[#0d1a30] text-[#34D399]">
                 <KeyRound className="h-4 w-4" />
               </span>
               <div>
                 <p className="text-sm font-medium text-white">Email-based password reset</p>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-[#A8A29E]">
                   Reset forgotten passwords safely anytime using a verified email link.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1c2e4d] bg-[#0d1a30] text-[#22d3ee]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] bg-[#0d1a30] text-[#34D399]">
                 <UserCheck className="h-4 w-4" />
               </span>
               <div>
                 <p className="text-sm font-medium text-white">Isolated learner progress</p>
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-[#A8A29E]">
                   Each registered profile keeps its own completed lessons, labs, rooms, CTFs, and daily challenges.
                 </p>
               </div>
@@ -536,18 +536,18 @@ export function AuthPanel({
           </ul>
         </div>
 
-        <div className="relative mt-10 rounded-xl border border-[#1c2e4d] bg-[#040812]/80 px-4 py-3 text-xs text-slate-300 tabular-nums">
+        <div className="relative mt-10 rounded-xl border border-[#2E2E2E] bg-[#111111]/80 px-4 py-3 text-xs text-[#A8A29E] tabular-nums">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Auth backend</span>
+            <span className="text-[#A8A29E]">Auth backend</span>
             <span
-              className={isSupabaseMode ? 'text-[#22d3ee]' : 'text-amber-300'}
+              className={isSupabaseMode ? 'text-[#34D399]' : 'text-[#FBBF24]'}
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               {isSupabaseMode ? 'Supabase Auth' : 'Not configured'}
             </span>
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="text-slate-400">Progress storage</span>
+            <span className="text-[#A8A29E]">Progress storage</span>
             <span className="font-medium text-white">
               {isSupabaseMode ? 'Cloud PostgreSQL' : 'Demo preview only'}
             </span>
@@ -568,8 +568,8 @@ export function AuthPanel({
               CyberArena
             </span>
           </div>
-          <div className="hidden lg:flex items-center gap-2 text-xs text-slate-400">
-            <ShieldCheck className="h-4 w-4 text-[#22d3ee]" />
+          <div className="hidden lg:flex items-center gap-2 text-xs text-[#A8A29E]">
+            <ShieldCheck className="h-4 w-4 text-[#34D399]" />
             <span>
               {mode === 'login'
                 ? 'Supabase cloud sign-in'
@@ -587,7 +587,7 @@ export function AuthPanel({
               type="button"
               onClick={onClose}
               aria-label="Close login modal"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1c2e4d] text-slate-300 hover:text-white hover:border-[#22d3ee]/50 transition-colors cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2E2E2E] text-[#A8A29E] hover:text-white hover:border-[#34D399]/50 transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -597,7 +597,7 @@ export function AuthPanel({
         {/* Recovery Code One-Time View */}
         {mode === 'recovery' && issuedRecoveryCode ? (
           <div className="mt-6">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#22d3ee]/40 bg-[#22d3ee]/10 text-[#22d3ee]">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]">
               <KeyRound className="h-5 w-5" />
             </div>
             <h1
@@ -608,13 +608,13 @@ export function AuthPanel({
                 ? 'Account created — save your recovery code'
                 : 'Password updated — new recovery code'}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <p className="mt-2 text-sm leading-relaxed text-[#A8A29E]">
               Store this one-time code somewhere safe. It is hashed locally and will not be shown again. You will need it if you ever forget your password.
             </p>
 
-            <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-[#22d3ee]/40 bg-[#040812] px-4 py-4">
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-[#34D399]/40 bg-[#111111] px-4 py-4">
               <code
-                className="text-base sm:text-lg font-semibold tracking-widest text-[#22d3ee] select-all"
+                className="text-base sm:text-lg font-semibold tracking-widest text-[#34D399] select-all"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {issuedRecoveryCode}
@@ -622,11 +622,11 @@ export function AuthPanel({
               <button
                 type="button"
                 onClick={handleCopyRecovery}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-3.5 text-xs font-medium text-slate-100 hover:border-[#22d3ee]/60 transition-colors shrink-0 cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/60 transition-colors shrink-0 cursor-pointer"
               >
                 {copiedCode ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#22d3ee]" />
+                    <Check className="h-3.5 w-3.5 text-[#34D399]" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -638,12 +638,12 @@ export function AuthPanel({
               </button>
             </div>
 
-            <label className="mt-5 flex items-start gap-2.5 text-xs leading-relaxed text-slate-300 cursor-pointer select-none">
+            <label className="mt-5 flex items-start gap-2.5 text-xs leading-relaxed text-[#A8A29E] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={acknowledgedCode}
                 onChange={(event) => setAcknowledgedCode(event.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                className="mt-0.5 h-4 w-4 rounded border-[#2E2E2E] bg-[#111111] accent-[#34D399]"
               />
               <span>I have copied or written down my recovery code for future password resets.</span>
             </label>
@@ -652,7 +652,7 @@ export function AuthPanel({
               type="button"
               disabled={!acknowledgedCode}
               onClick={handleRecoveryDone}
-              className="mt-6 min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="mt-6 min-h-[46px] w-full rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {recoveryContext === 'signup' ? 'Continue to CyberArena' : 'Return to Sign In'}
             </button>
@@ -671,7 +671,7 @@ export function AuthPanel({
                     ? 'Choose a new password'
                     : 'Reset your password'}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-[#A8A29E]">
               {mode === 'login'
                 ? 'Sign in with your email and password to sync your CyberArena progress.'
                 : mode === 'signup'
@@ -686,7 +686,7 @@ export function AuthPanel({
               <div
                 role="tablist"
                 aria-label="Authentication mode"
-                className="mt-6 grid grid-cols-2 gap-1 rounded-lg border border-[#1c2e4d] bg-[#040812] p-1"
+                className="mt-6 grid grid-cols-2 gap-1 rounded-lg border border-[#2E2E2E] bg-[#111111] p-1"
               >
                 <button
                   type="button"
@@ -695,8 +695,8 @@ export function AuthPanel({
                   onClick={() => switchMode('login')}
                   className={`rounded-md py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     mode === 'login'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#34D399] #111111]'
+                      : 'text-[#A8A29E] hover:text-white'
                   }`}
                 >
                   Sign In
@@ -708,8 +708,8 @@ export function AuthPanel({
                   onClick={() => switchMode('signup')}
                   className={`rounded-md py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     mode === 'signup'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#34D399] #111111]'
+                      : 'text-[#A8A29E] hover:text-white'
                   }`}
                 >
                   Create Account
@@ -720,18 +720,18 @@ export function AuthPanel({
             {!isSupabaseMode && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2.5 rounded-lg border border-amber-400/45 bg-amber-950/30 px-3.5 py-3 text-xs leading-relaxed text-amber-100"
+                className="mt-5 flex items-start gap-2.5 rounded-lg border -[#FBBF24]/45 bg-[#1A1A1A]/30 px-3.5 py-3 text-xs leading-relaxed text-[#F5F5F4]"
               >
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" />
                 <div>
-                  <p className="font-semibold text-amber-200">
+                  <p className="font-semibold -[#FBBF24]">
                     Supabase cloud auth is not configured
                   </p>
-                  <p className="mt-0.5 text-amber-100/90">
+                  <p className="mt-0.5 text-[#F5F5F4]/90">
                     {supabaseConfigError ??
                       'Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable cloud sign-in, signup, and progress sync.'}
                   </p>
-                  <p className="mt-1 text-amber-200/80">
+                  <p className="mt-1 -[#FBBF24]/80">
                     Local-only password accounts are disabled so credentials are never confused with cloud auth. Use{' '}
                     <span className="font-semibold">Demo Cadet</span> below for local preview only.
                   </p>
@@ -742,10 +742,10 @@ export function AuthPanel({
             {authErrorBanner && (
               <div
                 role="alert"
-                className="mt-5 flex items-start justify-between gap-2.5 rounded-lg border border-rose-400/45 bg-rose-950/30 px-3.5 py-2.5 text-xs text-rose-100"
+                className="mt-5 flex items-start justify-between gap-2.5 rounded-lg border -[#F87171]/45 bg-[#1A1A1A]/30 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
               >
                 <div className="flex items-start gap-2">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" />
                   <span>{authErrorBanner}</span>
                 </div>
                 {onClearAuthErrorBanner && (
@@ -753,7 +753,7 @@ export function AuthPanel({
                     type="button"
                     onClick={onClearAuthErrorBanner}
                     aria-label="Dismiss message"
-                    className="shrink-0 text-rose-200/70 hover:text-white cursor-pointer"
+                    className="shrink-0 text-[#F87171]/70 hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -764,10 +764,10 @@ export function AuthPanel({
             {notice && (
               <div
                 role="status"
-                className="mt-5 flex flex-col gap-2 rounded-lg border border-[#22d3ee]/40 bg-[#22d3ee]/10 px-3.5 py-2.5 text-xs text-cyan-100"
+                className="mt-5 flex flex-col gap-2 rounded-lg border border-[#34D399]/40 bg-[#34D399]/10 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
               >
                 <div className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22d3ee]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]" />
                   <span>{notice}</span>
                 </div>
                 {mode === 'login' && needsEmailResend && onResendConfirmation && (
@@ -775,7 +775,7 @@ export function AuthPanel({
                     type="button"
                     disabled={resendBusy}
                     onClick={handleResendConfirmation}
-                    className="self-start text-[11px] font-medium text-[#22d3ee] underline decoration-[#22d3ee]/50 hover:text-cyan-200 disabled:opacity-50 cursor-pointer"
+                    className="self-start text-[11px] font-medium text-[#34D399] underline decoration-[#34D399]/50 hover:text-[#34D399] disabled:opacity-50 cursor-pointer"
                   >
                     {resendBusy ? 'Sending confirmation link...' : 'Resend confirmation email'}
                   </button>
@@ -787,7 +787,7 @@ export function AuthPanel({
             {mode === 'login' && (
               <form onSubmit={handleLoginSubmit} className="mt-6 space-y-4" noValidate>
                 <div>
-                  <label htmlFor="auth-identifier" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="auth-identifier" className="block text-xs font-medium text-[#A8A29E]">
                     Email address
                   </label>
                   <div className="relative mt-1.5">
@@ -804,20 +804,20 @@ export function AuthPanel({
                       }}
                       onBlur={() => setIdentifierTouched(true)}
                       placeholder={isSupabaseMode ? 'alex@example.com' : 'alex@example.com or @alex'}
-                      className={`min-h-[44px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                      className={`min-h-[44px] w-full rounded-lg border bg-[#111111] pl-3.5 pr-9 text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                         identifier.length > 0 && !identifierValidation.valid
-                          ? 'border-amber-400/60 focus:border-amber-400 focus:ring-amber-400/25'
+                          ? '-[#FBBF24]/60 focus:-[#FBBF24] focus:-[#FBBF24]/25'
                           : identifier.length > 0 && identifierValidation.valid
-                            ? 'border-[#22d3ee]/50 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                            : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                            ? 'border-[#34D399]/50 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                            : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                       }`}
                     />
                     {identifier.length > 0 && (
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
                         {identifierValidation.valid ? (
-                          <CheckCircle2 className="h-4 w-4 text-[#22d3ee]" />
+                          <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
                         ) : (
-                          <AlertTriangle className="h-4 w-4 text-amber-300" />
+                          <AlertTriangle className="h-4 w-4 text-[#FBBF24]" />
                         )}
                       </span>
                     )}
@@ -826,7 +826,7 @@ export function AuthPanel({
                     <p
                       id="auth-identifier-feedback"
                       className={`mt-1 text-[11px] ${
-                        identifierValidation.valid ? 'text-cyan-200/80' : 'text-amber-300'
+                        identifierValidation.valid ? 'text-[#34D399]/80' : 'text-[#FBBF24]'
                       }`}
                     >
                       {identifierValidation.message}
@@ -836,7 +836,7 @@ export function AuthPanel({
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <label htmlFor="auth-password" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="auth-password" className="block text-xs font-medium text-[#A8A29E]">
                       Password
                     </label>
                     <button
@@ -845,7 +845,7 @@ export function AuthPanel({
                         setResetIdentifier(identifier);
                         switchMode('reset');
                       }}
-                      className="text-xs font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
+                      className="text-xs font-medium text-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
                     >
                       Forgot password?
                     </button>
@@ -864,13 +864,13 @@ export function AuthPanel({
                       onKeyUp={handleCapsLockCheck}
                       onKeyDown={handleCapsLockCheck}
                       placeholder="Enter your password"
-                      className="min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      className="min-h-[44px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] pl-3.5 pr-11 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     />
                     <button
                       type="button"
                       onClick={() => setShowLoginPassword((prev) => !prev)}
                       aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-white transition-colors cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                     >
                       {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -879,13 +879,13 @@ export function AuthPanel({
                   {/* Live login security cues */}
                   <div id="auth-login-security-hints" className="mt-2 space-y-1.5" aria-live="polite">
                     {capsLockOn && (
-                      <p className="flex items-center gap-1.5 text-[11px] text-amber-300">
+                      <p className="flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                         <span>Caps Lock is turned on — passwords are case-sensitive.</span>
                       </p>
                     )}
                     {loginPasswordHasEdgeSpace && (
-                      <p className="flex items-center gap-1.5 text-[11px] text-amber-300">
+                      <p className="flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                         <span>Leading or trailing space detected in password input.</span>
                       </p>
@@ -893,16 +893,16 @@ export function AuthPanel({
                   </div>
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                <label className="flex items-start gap-2.5 text-xs text-[#A8A29E] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(event) => setRememberMe(event.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                    className="mt-0.5 h-4 w-4 rounded border-[#2E2E2E] bg-[#111111] accent-[#34D399]"
                   />
                   <span>
                     Keep me signed in on this browser
-                    <span className="block text-[11px] text-slate-500">
+                    <span className="block text-[11px] text-[#A8A29E]">
                       Uncheck on shared devices to end the session when this tab closes.
                     </span>
                   </span>
@@ -911,10 +911,10 @@ export function AuthPanel({
                 {error && (
                   <div
                     role="alert"
-                    className="flex flex-col gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
+                    className="flex flex-col gap-2 rounded-lg border -[#FBBF24]/40 bg-[#1A1A1A]/30 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                   >
                     <div className="flex items-start gap-2">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" />
                       <span>{error}</span>
                     </div>
                     {needsEmailResend && onResendConfirmation && (
@@ -922,7 +922,7 @@ export function AuthPanel({
                         type="button"
                         disabled={resendBusy}
                         onClick={handleResendConfirmation}
-                        className="self-start text-[11px] font-medium text-[#22d3ee] underline decoration-[#22d3ee]/50 hover:text-cyan-200 disabled:opacity-50 cursor-pointer"
+                        className="self-start text-[11px] font-medium text-[#34D399] underline decoration-[#34D399]/50 hover:text-[#34D399] disabled:opacity-50 cursor-pointer"
                       >
                         {resendBusy ? 'Sending confirmation link...' : 'Resend confirmation email'}
                       </button>
@@ -933,7 +933,7 @@ export function AuthPanel({
                 <button
                   type="submit"
                   disabled={busy || !isSupabaseMode}
-                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer tabular-nums"
+                  className="min-h-[46px] w-full rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer tabular-nums"
                 >
                   {!isSupabaseMode
                     ? 'Cloud Sign In Unavailable (Missing Env Vars)'
@@ -944,10 +944,10 @@ export function AuthPanel({
 
                 <div className="relative py-1">
                   <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="w-full border-t border-[#1c2e4d]" />
+                    <div className="w-full border-t border-[#2E2E2E]" />
                   </div>
                   <div className="relative flex justify-center text-xs">
-                    <span className="bg-[#070e1b] px-3 text-slate-500">or preview locally</span>
+                    <span className="bg-[#111111] px-3 text-[#A8A29E]">or preview locally</span>
                   </div>
                 </div>
 
@@ -957,9 +957,9 @@ export function AuthPanel({
                     onDemoLogin();
                     onSuccess();
                   }}
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1c2e4d] bg-[#0d1628] px-4 text-sm font-medium text-slate-100 hover:border-[#22d3ee]/55 hover:text-white transition-colors cursor-pointer"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/55 hover:text-white transition-colors cursor-pointer"
                 >
-                  <Sparkles className="h-4 w-4 text-[#22d3ee]" />
+                  <Sparkles className="h-4 w-4 text-[#34D399]" />
                   <span>Continue as Demo Cadet (Local Preview Only)</span>
                 </button>
               </form>
@@ -970,7 +970,7 @@ export function AuthPanel({
               <form onSubmit={handleSignupSubmit} className="mt-5 space-y-3.5" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label htmlFor="signup-name" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="signup-name" className="block text-xs font-medium text-[#A8A29E]">
                       Full name
                     </label>
                     <div className="relative mt-1.5">
@@ -983,31 +983,31 @@ export function AuthPanel({
                         onChange={(event) => handleNameChange(event.target.value)}
                         onBlur={() => setNameTouched(true)}
                         placeholder="Alex Rivera"
-                        className={`min-h-[42px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                        className={`min-h-[42px] w-full rounded-lg border bg-[#111111] pl-3.5 pr-9 text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                           nameTouched && !nameValidation.valid
-                            ? 'border-amber-400/60 focus:border-amber-400 focus:ring-amber-400/25'
+                            ? '-[#FBBF24]/60 focus:-[#FBBF24] focus:-[#FBBF24]/25'
                             : nameTouched && nameValidation.valid
-                              ? 'border-[#22d3ee]/50 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                              : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                              ? 'border-[#34D399]/50 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                              : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                         }`}
                       />
                       {nameTouched && (
                         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
                           {nameValidation.valid ? (
-                            <CheckCircle2 className="h-4 w-4 text-[#22d3ee]" />
+                            <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
                           ) : (
-                            <AlertCircle className="h-4 w-4 text-amber-300" />
+                            <AlertCircle className="h-4 w-4 text-[#FBBF24]" />
                           )}
                         </span>
                       )}
                     </div>
                     {nameTouched && nameValidation.message && (
-                      <p className="mt-1 text-[11px] text-amber-300">{nameValidation.message}</p>
+                      <p className="mt-1 text-[11px] text-[#FBBF24]">{nameValidation.message}</p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="signup-username" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="signup-username" className="block text-xs font-medium text-[#A8A29E]">
                       Username
                     </label>
                     <div className="relative mt-1.5">
@@ -1024,20 +1024,20 @@ export function AuthPanel({
                         }}
                         onBlur={() => setUsernameTouched(true)}
                         placeholder="alex_cyber"
-                        className={`min-h-[42px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                        className={`min-h-[42px] w-full rounded-lg border bg-[#111111] pl-3.5 pr-9 text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                           username.length > 0 && !usernameValidation.valid
-                            ? 'border-amber-400/60 focus:border-amber-400 focus:ring-amber-400/25'
+                            ? '-[#FBBF24]/60 focus:-[#FBBF24] focus:-[#FBBF24]/25'
                             : username.length > 0 && usernameValidation.valid
-                              ? 'border-[#22d3ee]/50 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                              : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                              ? 'border-[#34D399]/50 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                              : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                         }`}
                       />
                       {username.length > 0 && (
                         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
                           {usernameValidation.valid ? (
-                            <CheckCircle2 className="h-4 w-4 text-[#22d3ee]" />
+                            <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
                           ) : (
-                            <AlertCircle className="h-4 w-4 text-amber-300" />
+                            <AlertCircle className="h-4 w-4 text-[#FBBF24]" />
                           )}
                         </span>
                       )}
@@ -1045,7 +1045,7 @@ export function AuthPanel({
                     {(usernameTouched || username.length > 0) && usernameValidation.message && (
                       <p
                         className={`mt-1 text-[11px] ${
-                          usernameValidation.valid ? 'text-[#22d3ee]' : 'text-amber-300'
+                          usernameValidation.valid ? 'text-[#34D399]' : 'text-[#FBBF24]'
                         }`}
                       >
                         {usernameValidation.valid
@@ -1058,7 +1058,7 @@ export function AuthPanel({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label htmlFor="signup-email" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="signup-email" className="block text-xs font-medium text-[#A8A29E]">
                       Email address
                     </label>
                     <div className="relative mt-1.5">
@@ -1074,20 +1074,20 @@ export function AuthPanel({
                         }}
                         onBlur={() => setEmailTouched(true)}
                         placeholder="alex@example.com"
-                        className={`min-h-[42px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                        className={`min-h-[42px] w-full rounded-lg border bg-[#111111] pl-3.5 pr-9 text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                           emailTouched && !emailValidation.valid
-                            ? 'border-amber-400/60 focus:border-amber-400 focus:ring-amber-400/25'
+                            ? '-[#FBBF24]/60 focus:-[#FBBF24] focus:-[#FBBF24]/25'
                             : email.length > 0 && emailValidation.valid && !emailValidation.suggestionValue
-                              ? 'border-[#22d3ee]/50 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                              : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                              ? 'border-[#34D399]/50 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                              : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                         }`}
                       />
                       {email.length > 0 && (emailTouched || emailValidation.valid) && (
                         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
                           {emailValidation.valid && !emailValidation.suggestionValue ? (
-                            <CheckCircle2 className="h-4 w-4 text-[#22d3ee]" />
+                            <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
                           ) : (
-                            <AlertTriangle className="h-4 w-4 text-amber-300" />
+                            <AlertTriangle className="h-4 w-4 text-[#FBBF24]" />
                           )}
                         </span>
                       )}
@@ -1098,12 +1098,12 @@ export function AuthPanel({
                           <button
                             type="button"
                             onClick={() => setEmail(emailValidation.suggestionValue!)}
-                            className="text-amber-300 underline decoration-amber-400/50 hover:text-amber-200 cursor-pointer"
+                            className="text-[#FBBF24] underline decoration-amber-400/50 hover:-[#FBBF24] cursor-pointer"
                           >
                             {emailValidation.message}
                           </button>
                         ) : (
-                          <span className="text-amber-300">
+                          <span className="text-[#FBBF24]">
                             {emailValidation.message}
                             {emailValidation.message.includes('already exists') && (
                               <>
@@ -1114,7 +1114,7 @@ export function AuthPanel({
                                     setIdentifier(email);
                                     switchMode('login');
                                   }}
-                                  className="text-[#22d3ee] underline hover:text-cyan-300 cursor-pointer"
+                                  className="text-[#34D399] underline hover:text-[#34D399] cursor-pointer"
                                 >
                                   Sign in instead
                                 </button>
@@ -1127,17 +1127,17 @@ export function AuthPanel({
                   </div>
 
                   <div>
-                    <label htmlFor="signup-track" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="signup-track" className="block text-xs font-medium text-[#A8A29E]">
                       Starting track
                     </label>
                     <select
                       id="signup-track"
                       value={focusTrack}
                       onChange={(event) => setFocusTrack(event.target.value as CourseTopic)}
-                      className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3 text-sm text-white focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 text-sm text-white focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     >
                       {FOCUS_TRACK_OPTIONS.map((opt) => (
-                        <option key={opt.id} value={opt.id} className="bg-[#080e1b]">
+                        <option key={opt.id} value={opt.id} className="bg-[#111111]">
                           {opt.label}
                         </option>
                       ))}
@@ -1147,13 +1147,13 @@ export function AuthPanel({
 
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="signup-password" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="signup-password" className="block text-xs font-medium text-[#A8A29E]">
                       Password
                     </label>
                     <button
                       type="button"
                       onClick={() => handleGeneratePassword('signup')}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
                     >
                       {copiedGenerated ? (
                         <>
@@ -1181,19 +1181,19 @@ export function AuthPanel({
                       onKeyUp={handleCapsLockCheck}
                       onKeyDown={handleCapsLockCheck}
                       placeholder="Create a strong password"
-                      className="min-h-[42px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      className="min-h-[42px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] pl-3.5 pr-11 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     />
                     <button
                       type="button"
                       onClick={() => setShowSignupPassword((prev) => !prev)}
                       aria-label={showSignupPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-white transition-colors cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                     >
                       {showSignupPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                   {capsLockOn && (
-                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-300">
+                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                       <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                       <span>Caps Lock is turned on.</span>
                     </p>
@@ -1206,7 +1206,7 @@ export function AuthPanel({
                 </div>
 
                 <div>
-                  <label htmlFor="signup-confirm" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="signup-confirm" className="block text-xs font-medium text-[#A8A29E]">
                     Confirm password
                   </label>
                   <div className="relative mt-1.5">
@@ -1221,54 +1221,54 @@ export function AuthPanel({
                         if (error) setError(null);
                       }}
                       placeholder="Repeat password"
-                      className={`min-h-[42px] w-full rounded-lg border bg-[#040812] pl-3.5 pr-10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                      className={`min-h-[42px] w-full rounded-lg border bg-[#111111] pl-3.5 pr-10 text-sm text-white placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                         passwordsMatch === false
-                          ? 'border-rose-400/70 focus:border-rose-400 focus:ring-rose-400/25'
+                          ? '-[#F87171]/70 focus:-[#F87171] focus:-[#F87171]/25'
                           : passwordsMatch === true
-                            ? 'border-[#22d3ee]/60 focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
-                            : 'border-[#1c2e4d] focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                            ? 'border-[#34D399]/60 focus:border-[#34D399] focus:ring-[#34D399]/30'
+                            : 'border-[#2E2E2E] focus:border-[#34D399] focus:ring-[#34D399]/30'
                       }`}
                     />
                     {passwordsMatch !== null && (
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
                         {passwordsMatch ? (
-                          <CheckCircle2 className="h-4 w-4 text-[#22d3ee]" />
+                          <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
                         ) : (
-                          <AlertCircle className="h-4 w-4 text-rose-400" />
+                          <AlertCircle className="h-4 w-4 text-[#F87171]" />
                         )}
                       </span>
                     )}
                   </div>
                   {passwordsMatch === true && (
-                    <p className="mt-1 text-[11px] text-[#22d3ee]">Passwords match.</p>
+                    <p className="mt-1 text-[11px] text-[#34D399]">Passwords match.</p>
                   )}
                   {passwordsMatch === false && (
-                    <p className="mt-1 text-[11px] text-rose-300">Passwords do not match yet.</p>
+                    <p className="mt-1 text-[11px] text-[#F87171]">Passwords do not match yet.</p>
                   )}
                 </div>
 
                 <div className="space-y-2 pt-0.5">
                   {hasGuestProgress && (
-                    <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                    <label className="flex items-center gap-2.5 text-xs text-[#A8A29E] cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={importGuestProgress}
                         onChange={(event) => setImportGuestProgress(event.target.checked)}
-                        className="h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                        className="h-4 w-4 rounded border-[#2E2E2E] bg-[#111111] accent-[#34D399]"
                       />
                       <span>Import my existing guest progress & XP into this account</span>
                     </label>
                   )}
-                  <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+                  <label className="flex items-start gap-2.5 text-xs text-[#A8A29E] cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(event) => setRememberMe(event.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#1c2e4d] bg-[#040812] accent-[#22d3ee]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#2E2E2E] bg-[#111111] accent-[#34D399]"
                     />
                     <span>
                       Keep me signed in on this browser
-                      <span className="block text-[11px] text-slate-500">
+                      <span className="block text-[11px] text-[#A8A29E]">
                         Uncheck on shared devices to end the session when this tab closes.
                       </span>
                     </span>
@@ -1278,9 +1278,9 @@ export function AuthPanel({
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
+                    className="flex items-center gap-2 rounded-lg border -[#FBBF24]/40 bg-[#1A1A1A]/30 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                   >
-                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
+                    <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -1288,7 +1288,7 @@ export function AuthPanel({
                 <button
                   type="submit"
                   disabled={busy || !isSupabaseMode}
-                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="min-h-[46px] w-full rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   {!isSupabaseMode
                     ? 'Cloud Registration Unavailable (Missing Env Vars)'
@@ -1304,7 +1304,7 @@ export function AuthPanel({
               <form onSubmit={handleResetSubmit} className="mt-6 space-y-4" noValidate>
                 {!isPasswordRecovery && (
                   <div>
-                    <label htmlFor="reset-identifier" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="reset-identifier" className="block text-xs font-medium text-[#A8A29E]">
                       Email address
                     </label>
                     <input
@@ -1317,7 +1317,7 @@ export function AuthPanel({
                         if (error) setError(null);
                       }}
                       placeholder="alex@example.com"
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                     />
                   </div>
                 )}
@@ -1325,13 +1325,13 @@ export function AuthPanel({
                 {(!isSupabaseMode || isPasswordRecovery) && (
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <label htmlFor="reset-new-password" className="block text-xs font-medium text-slate-300">
+                      <label htmlFor="reset-new-password" className="block text-xs font-medium text-[#A8A29E]">
                         New password
                       </label>
                       <button
                         type="button"
                         onClick={() => handleGeneratePassword('reset')}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#22d3ee] hover:text-cyan-300 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
                       >
                         {copiedGenerated ? (
                           <>
@@ -1359,19 +1359,19 @@ export function AuthPanel({
                         onKeyUp={handleCapsLockCheck}
                         onKeyDown={handleCapsLockCheck}
                         placeholder="Choose a new strong password"
-                        className="min-h-[44px] w-full rounded-lg border border-[#1c2e4d] bg-[#040812] pl-3.5 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                        className="min-h-[44px] w-full rounded-lg border border-[#2E2E2E] bg-[#111111] pl-3.5 pr-11 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                       />
                       <button
                         type="button"
                         onClick={() => setShowNewPassword((prev) => !prev)}
                         aria-label={showNewPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:text-white transition-colors cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                       >
                         {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
                     {capsLockOn && (
-                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-300">
+                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#FBBF24]">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                         <span>Caps Lock is turned on.</span>
                       </p>
@@ -1387,9 +1387,9 @@ export function AuthPanel({
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-950/30 px-3.5 py-2.5 text-xs text-amber-100"
+                    className="flex items-center gap-2 rounded-lg border -[#FBBF24]/40 bg-[#1A1A1A]/30 px-3.5 py-2.5 text-xs text-[#F5F5F4]"
                   >
-                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" />
+                    <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -1397,7 +1397,7 @@ export function AuthPanel({
                 <button
                   type="submit"
                   disabled={busy || !isSupabaseMode}
-                  className="min-h-[46px] w-full rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#040812] hover:bg-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="min-h-[46px] w-full rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   {!isSupabaseMode
                     ? 'Password Reset Unavailable (Missing Env Vars)'
@@ -1416,7 +1416,7 @@ export function AuthPanel({
                     if (isPasswordRecovery) onClearPasswordRecovery?.();
                     switchMode('login');
                   }}
-                  className="inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Back to Sign In</span>
@@ -1424,7 +1424,7 @@ export function AuthPanel({
               </form>
             )}
 
-            <p className="mt-5 text-center text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-5 text-center text-[11px] leading-relaxed text-[#A8A29E]">
               {isSupabaseMode
                 ? 'Authenticated via Supabase Auth. Your progress is synced to your cloud profile with Row Level Security.'
                 : 'Cloud authentication requires VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Demo Cadet is strictly a local browser preview.'}

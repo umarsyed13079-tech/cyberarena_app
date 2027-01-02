@@ -256,7 +256,8 @@ create index if not exists idx_moderation_reports_status_created
 -- ------------------------------------------------------------------------------
 -- 6. Safe public leaderboard view (excludes role, referral_code, referred_by)
 -- ------------------------------------------------------------------------------
-create or replace view public.public_leaderboard_profiles as
+create or replace view public.public_leaderboard_profiles
+with (security_invoker = true) as
   select
     id,
     username,
@@ -276,6 +277,7 @@ create or replace function public._sanitize_security_meta(p_meta jsonb)
 returns jsonb
 language plpgsql
 immutable
+set search_path = public
 as $$
 declare
   v_clean jsonb;
@@ -472,7 +474,7 @@ begin
   end if;
 
   if p_item_type = 'daily_challenge' then
-    -- Validate YYYY-MM-DD::<challenge_id> format with fixed canonical XP reward
+    -- Validate YYYY-MM-DD::<challenge_id> format, recent UTC date window, and one award per day
     if v_item_id !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}::[a-zA-Z0-9_-]{3,80}$' then
       perform public._record_security_event(
         v_uid,
@@ -482,6 +484,56 @@ begin
       );
       return jsonb_build_object('ok', false, 'error', 'Invalid daily challenge identifier.');
     end if;
+
+    if not (
+      substring(v_item_id from 6 for 2)::int between 1 and 12
+      and substring(v_item_id from 9 for 2)::int between 1 and 31
+    ) then
+      perform public._record_security_event(
+        v_uid,
+        'suspicious_xp_attempt',
+        'warning',
+        jsonb_build_object('item_type', p_item_type, 'reason', 'invalid_daily_calendar_date')
+      );
+      return jsonb_build_object('ok', false, 'error', 'Invalid daily challenge date.');
+    end if;
+
+    begin
+      if (left(v_item_id, 10)::date) < (current_date - 1) or (left(v_item_id, 10)::date) > (current_date + 1) then
+        perform public._record_security_event(
+          v_uid,
+          'suspicious_xp_attempt',
+          'warning',
+          jsonb_build_object('item_type', p_item_type, 'reason', 'daily_date_out_of_window')
+        );
+        return jsonb_build_object('ok', false, 'error', 'Daily challenge is only valid for the current day.');
+      end if;
+    exception when datetime_field_overflow or invalid_datetime_format then
+      perform public._record_security_event(
+        v_uid,
+        'suspicious_xp_attempt',
+        'warning',
+        jsonb_build_object('item_type', p_item_type, 'reason', 'invalid_daily_calendar_date')
+      );
+      return jsonb_build_object('ok', false, 'error', 'Invalid daily challenge date.');
+    end;
+
+    if exists (
+      select 1 from public.user_progress
+      where user_id = v_uid
+        and item_type = 'daily_challenge'
+        and left(item_id, 10) = left(v_item_id, 10)
+        and item_id <> v_item_id
+    ) then
+      perform public._record_security_event(
+        v_uid,
+        'duplicate_reward_blocked',
+        'info',
+        jsonb_build_object('item_type', p_item_type, 'reason', 'daily_cap_reached')
+      );
+      return jsonb_build_object('ok', true, 'already_completed', true, 'xp_awarded', 0);
+    end if;
+
     v_canonical_xp := 50;
     v_answer_hashes := null;
   else

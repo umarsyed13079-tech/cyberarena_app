@@ -87,13 +87,13 @@ export function CampusCoursesPage({
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#34D399]">
           {membership.institution.name}
         </p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
           Assigned Learning Paths
         </h1>
-        <p className="mt-1 text-xs sm:text-sm text-slate-400">
+        <p className="mt-1 text-xs sm:text-sm text-[#A8A29E]">
           Directly connects CyberArena’s existing curriculum—no duplicated courses or separate content.
         </p>
       </div>
@@ -101,19 +101,19 @@ export function CampusCoursesPage({
       {/* Existing 4 Learning Paths Reference Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {COURSES.map((course) => (
-          <div key={course.id} className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-4 flex flex-col">
-            <span className="text-[11px] font-semibold text-cyan-300">{course.level}</span>
+          <div key={course.id} className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 flex flex-col">
+            <span className="text-[11px] font-semibold text-[#34D399]">{course.level}</span>
             <h2 className="mt-1 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {course.title}
             </h2>
-            <p className="mt-1 text-[11px] text-slate-400 flex-1">
+            <p className="mt-1 text-[11px] text-[#A8A29E] flex-1">
               {course.lessonCount} lessons · {course.duration}
             </p>
             {onOpenCourse && (
               <button
                 type="button"
                 onClick={() => onOpenCourse(course.slug)}
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-white cursor-pointer"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399] hover:text-white cursor-pointer"
               >
                 <span>Open Curriculum</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -125,16 +125,16 @@ export function CampusCoursesPage({
 
       {/* Assign Form (Admin / Teacher) */}
       {isStaff && (
-        <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] p-5">
+        <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
           <h2 className="flex items-center gap-2 text-sm font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-            <Target className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            <Target className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
             <span>Assign Learning Path to a Class</span>
           </h2>
           <form onSubmit={(e) => void handleAssign(e)} className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
             <select
               value={classId}
               onChange={(e) => setClassId(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               {classes.length === 0 && <option value="">No classes available</option>}
               {classes.map((c) => (
@@ -144,7 +144,7 @@ export function CampusCoursesPage({
             <select
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               {COURSES.map((c) => (
                 <option key={c.id} value={c.id}>{c.title}</option>
@@ -154,13 +154,13 @@ export function CampusCoursesPage({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Milestone title (e.g. Week 3 Networking Check)"
-              className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <input
               type="number"
@@ -169,23 +169,23 @@ export function CampusCoursesPage({
               value={goalXp}
               onChange={(e) => setGoalXp(Number(e.target.value))}
               placeholder="Target XP"
-              className="rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <input
               value={learningGoal}
               onChange={(e) => setLearningGoal(e.target.value)}
               placeholder="Learning goal notes (optional)"
-              className="md:col-span-2 rounded-xl border border-[#1c2e4d] bg-[#080e1b] px-3 py-2 text-xs text-white"
+              className="md:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             />
             <button
               type="submit"
-              className="rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2 text-xs font-semibold text-[#040812] cursor-pointer"
+              className="rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-4 py-2 text-xs font-semibold text-[#111111] cursor-pointer"
             >
               Assign Track
             </button>
           </form>
           {msg && (
-            <p role="status" className={`mt-3 text-xs ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+            <p role="status" className={`mt-3 text-xs ${msg.ok ? 'text-[#34D399]' : 'text-[#F87171]'}`}>
               {msg.text}
             </p>
           )}
@@ -193,10 +193,10 @@ export function CampusCoursesPage({
       )}
 
       {/* Assigned Course Table */}
-      <section className="rounded-2xl border border-[#1c2e4d] bg-[#0b1424] overflow-hidden">
+      <section className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
-            <thead className="border-b border-[#1c2e4d] bg-[#080e1b]/80 text-slate-400">
+            <thead className="border-b border-[#2E2E2E] bg-[#111111]/80 text-[#A8A29E]">
               <tr>
                 <th className="px-4 py-3">Assignment</th>
                 <th className="px-4 py-3">Learning Path</th>
@@ -205,10 +205,10 @@ export function CampusCoursesPage({
                 <th className="px-4 py-3">Deadline</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#15243e] tabular-nums">
+            <tbody className="divide-y divide-[#2E2E2E] tabular-nums">
               {assignments.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-slate-400">
+                  <td colSpan={5} className="px-4 py-8 text-center text-[#A8A29E]">
                     No learning paths assigned yet.
                   </td>
                 </tr>
@@ -220,18 +220,18 @@ export function CampusCoursesPage({
                       <td className="px-4 py-3">
                         <p className="font-semibold text-white">{row.title}</p>
                         {row.learningGoal && (
-                          <p className="text-[11px] text-slate-400">{row.learningGoal}</p>
+                          <p className="text-[11px] text-[#A8A29E]">{row.learningGoal}</p>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-cyan-300 inline-flex items-center gap-1.5">
+                      <td className="px-4 py-3 text-[#34D399] inline-flex items-center gap-1.5">
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         {course?.shortTitle ?? row.courseId}
                       </td>
-                      <td className="px-4 py-3 text-slate-300">{classById.get(row.classId) ?? '—'}</td>
-                      <td className="px-4 py-3 text-emerald-300 font-semibold">{row.goalXp} XP</td>
-                      <td className="px-4 py-3 text-slate-300">
+                      <td className="px-4 py-3 text-[#A8A29E]">{classById.get(row.classId) ?? '—'}</td>
+                      <td className="px-4 py-3 text-[#34D399] font-semibold">{row.goalXp} XP</td>
+                      <td className="px-4 py-3 text-[#A8A29E]">
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                          <Calendar className="h-3.5 w-3.5 text-[#A8A29E]" aria-hidden="true" />
                           {row.dueDate ? new Date(row.dueDate).toLocaleDateString() : 'Flexible'}
                         </span>
                       </td>

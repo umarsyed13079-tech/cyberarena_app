@@ -77,68 +77,68 @@ export function AcademyDashboardView({
     <div className="space-y-8">
       {/* Top Hero KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-cyan-500/25 bg-[#0b1424] p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#34D399]/25 bg-[#1A1A1A] p-5">
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Labs Completed</span>
-            <Target className="h-4 w-4 text-cyan-300" />
+            <Target className="h-4 w-4 text-[#34D399]" />
           </div>
           <p className="mt-2 text-3xl font-bold text-white tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
             {state.completedLabIds.length}
-            <span className="text-base font-medium text-slate-400"> / {ACADEMY_LABS.length}</span>
+            <span className="text-base font-medium text-[#A8A29E]"> / {ACADEMY_LABS.length}</span>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-blue-500/25 bg-[#0b1424] p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#34D399]/25 bg-[#1A1A1A] p-5">
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Current Skill Level</span>
-            <Layers className="h-4 w-4 text-blue-300" />
+            <Layers className="h-4 w-4 text-[#34D399]" />
           </div>
-          <p className="mt-2 text-2xl sm:text-3xl font-bold text-cyan-300" style={{ fontFamily: 'var(--font-display)' }}>
+          <p className="mt-2 text-2xl sm:text-3xl font-bold text-[#34D399]" style={{ fontFamily: 'var(--font-display)' }}>
             {derived.currentSkillLevel}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-purple-500/25 bg-[#0b1424] p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#2E2E2E]/25 bg-[#1A1A1A] p-5">
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Academy XP</span>
-            <Zap className="h-4 w-4 text-purple-300" />
+            <Zap className="h-4 w-4 text-[#34D399]" />
           </div>
           <p className="mt-2 text-3xl font-bold text-white tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
             {derived.totalAcademyXp.toLocaleString()}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-amber-500/25 bg-[#0b1424] p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border -[#FBBF24]/25 bg-[#1A1A1A] p-5">
+          <div className="flex items-center justify-between text-xs text-[#A8A29E]">
             <span>Learning Streak</span>
-            <Flame className="h-4 w-4 text-amber-400" />
+            <Flame className="h-4 w-4 text-[#FBBF24]" />
           </div>
           <p className="mt-2 text-3xl font-bold text-white tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
             {derived.streak}
-            <span className="text-base font-medium text-slate-400"> days</span>
+            <span className="text-base font-medium text-[#A8A29E]"> days</span>
           </p>
         </div>
       </div>
 
       {/* Continue Learning + 3-Tier Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 cyber-animated-border rounded-3xl bg-[#070f1f] p-6 sm:p-7 flex flex-col justify-between">
+        <div className="lg:col-span-7 cyber-animated-border rounded-xl bg-[#111111] p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300" style={{ fontFamily: 'var(--font-mono)' }}>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
               Continue Learning
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
               {continueLab.title}
             </h2>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{continueLab.description}</p>
+            <p className="mt-2 text-sm text-[#A8A29E] leading-relaxed">{continueLab.description}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1 font-semibold text-cyan-200">
+              <span className="rounded-lg border border-[#34D399]/35 bg-[#34D399]/10 px-2.5 py-1 font-semibold text-[#34D399]">
                 {continueLab.tier}
               </span>
-              <span className="rounded-lg border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 font-semibold text-purple-200">
+              <span className="rounded-lg border border-[#2E2E2E]/35 bg-[#34D399]/10 px-2.5 py-1 font-semibold text-[#34D399]">
                 {continueLab.category}
               </span>
-              <span className="rounded-lg border border-[#1d3356] bg-[#0b1424] px-2.5 py-1 text-slate-300">
+              <span className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-1 text-[#A8A29E]">
                 +{continueLab.xp} XP (+{continueLab.noHintBonusXp} no-hint bonus)
               </span>
             </div>
@@ -148,7 +148,7 @@ export function AcademyDashboardView({
             <button
               type="button"
               onClick={() => onStartLab(continueLab)}
-              className="cyber-glow-btn-primary inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-2.5 text-sm font-bold text-[#040812] cursor-pointer"
+              className="cyber-glow-btn-primary inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-6 py-2.5 text-sm font-bold text-[#111111] cursor-pointer"
             >
               <span>Launch Lab</span>
               <ArrowRight className="h-4 w-4" />
@@ -156,20 +156,20 @@ export function AcademyDashboardView({
             <button
               type="button"
               onClick={() => onNavigateTab('toolkit')}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#233d63] bg-[#0b1424] px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-cyan-400/60 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-[#F5F5F4] hover:border-[#34D399]/60 cursor-pointer"
             >
               Open Security Toolkit
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6 space-y-4">
+        <div className="lg:col-span-5 rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">Learning Tiers</h3>
             <button
               type="button"
               onClick={() => onNavigateTab('paths')}
-              className="text-xs font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer"
+              className="text-xs font-semibold text-[#34D399] hover:text-[#34D399] cursor-pointer"
             >
               View Paths →
             </button>
@@ -178,21 +178,21 @@ export function AcademyDashboardView({
             const p = derived.tierProgress(tier);
             const bar =
               tier === 'Apprentice'
-                ? 'from-cyan-400 to-blue-500'
+                ? 'bg-[#34D399]'
                 : tier === 'Practitioner'
-                  ? 'from-blue-400 to-purple-500'
-                  : 'from-purple-400 to-rose-500';
+                  ? 'bg-[#34D399]'
+                  : 'bg-[#FBBF24]';
             return (
-              <div key={tier} className="space-y-1.5">
+              <div key={tier} className="space-y-2">
                 <div className="flex items-center justify-between text-xs tabular-nums">
-                  <span className="font-semibold text-slate-100">{tier}</span>
-                  <span className="text-slate-400">
+                  <span className="font-semibold text-[#F5F5F4]">{tier}</span>
+                  <span className="text-[#A8A29E]">
                     {p.labsCompleted}/{p.labsTotal} labs · {p.modulesCompleted}/{p.modulesTotal} modules
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#13223b]">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${bar} origin-left transition-transform duration-500`}
+                    className={`h-full rounded-full ${bar} origin-left transition-transform duration-200`}
                     style={{ transform: `scaleX(${Math.max(p.percent / 100, 0.02)})` }}
                   />
                 </div>
@@ -204,9 +204,9 @@ export function AcademyDashboardView({
 
       {/* Topic Mastery + Recommended Labs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6">
+        <div className="lg:col-span-5 rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-            <Shield className="h-4 w-4 text-cyan-300" />
+            <Shield className="h-4 w-4 text-[#34D399]" />
             Topic Mastery
           </h3>
           <div className="space-y-3">
@@ -215,12 +215,12 @@ export function AcademyDashboardView({
               return (
                 <div key={topic}>
                   <div className="flex justify-between text-xs mb-1 tabular-nums">
-                    <span className="text-slate-200">{topic}</span>
-                    <span className="text-cyan-300 font-semibold">{m.percent}%</span>
+                    <span className="text-[#F5F5F4]">{topic}</span>
+                    <span className="text-[#34D399] font-semibold">{m.percent}%</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-[#13223b] overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-[#2E2E2E] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 origin-left"
+                      className="h-full rounded-full bg-[#34D399] hover:bg-[#6EE7B7] origin-left"
                       style={{ transform: `scaleX(${Math.max(m.percent / 100, 0.015)})` }}
                     />
                   </div>
@@ -230,16 +230,16 @@ export function AcademyDashboardView({
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6">
+        <div className="lg:col-span-7 rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-purple-300" />
+              <Sparkles className="h-4 w-4 text-[#34D399]" />
               Recommended Next Labs
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('library')}
-              className="text-xs font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer"
+              className="text-xs font-semibold text-[#34D399] hover:text-[#34D399] cursor-pointer"
             >
               Browse All →
             </button>
@@ -248,19 +248,19 @@ export function AcademyDashboardView({
             {recommendedLabs.map((lab) => (
               <div
                 key={lab.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#1d3356] bg-[#070f1f] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#2E2E2E] bg-[#111111] p-4"
               >
                 <div>
-                  <p className="text-[11px] font-bold text-cyan-300" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <p className="text-[11px] font-bold text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                     {lab.code} · {lab.tier} · {lab.category}
                   </p>
                   <h4 className="mt-0.5 text-sm font-bold text-white">{lab.title}</h4>
-                  <p className="text-xs text-slate-400 mt-0.5">{lab.estimatedMinutes} min · +{lab.xp} XP</p>
+                  <p className="text-xs text-[#A8A29E] mt-0.5">{lab.estimatedMinutes} min · +{lab.xp} XP</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onStartLab(lab)}
-                  className="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-[#040812] hover:bg-cyan-300 transition-colors cursor-pointer"
+                  className="rounded-xl bg-[#34D399] px-4 py-2 text-xs font-bold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   START LAB
                 </button>
@@ -272,9 +272,9 @@ export function AcademyDashboardView({
 
       {/* Weekly Challenges + Recent Activity + Badges */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6">
+        <div className="lg:col-span-5 rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-amber-300" />
+            <Trophy className="h-4 w-4 text-[#FBBF24]" />
             Weekly Challenges
           </h3>
           <div className="space-y-3">
@@ -282,16 +282,16 @@ export function AcademyDashboardView({
               const current = Math.min(weeklyProgress(wk.targetType), wk.targetCount);
               const done = current >= wk.targetCount;
               return (
-                <div key={wk.id} className="rounded-xl border border-[#1d3356] bg-[#070f1f] p-3.5">
+                <div key={wk.id} className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-white flex items-center gap-1.5">
-                      {done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
+                      {done && <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />}
                       {wk.title}
                     </span>
-                    <span className="text-cyan-300 font-semibold tabular-nums">+{wk.xp} XP</span>
+                    <span className="text-[#34D399] font-semibold tabular-nums">+{wk.xp} XP</span>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-400">{wk.description}</p>
-                  <div className="mt-2 flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+                  <p className="mt-1 text-[11px] text-[#A8A29E]">{wk.description}</p>
+                  <div className="mt-2 flex items-center justify-between text-[10px] text-[#A8A29E] tabular-nums">
                     <span>{current}/{wk.targetCount}</span>
                     <span>{done ? 'Completed' : wk.resetLabel}</span>
                   </div>
@@ -302,10 +302,10 @@ export function AcademyDashboardView({
         </div>
 
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6">
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                <Award className="h-4 w-4 text-cyan-300" />
+                <Award className="h-4 w-4 text-[#34D399]" />
                 Achievement Badges ({derived.unlockedBadgesCount}/{derived.badges.length})
               </h3>
             </div>
@@ -315,11 +315,11 @@ export function AcademyDashboardView({
                   key={b.id}
                   className={`rounded-xl border p-3 ${
                     b.unlocked
-                      ? 'border-cyan-400/45 bg-cyan-500/10 text-white'
-                      : 'border-[#1d3356] bg-[#070f1f] text-slate-500 opacity-70'
+                      ? 'border-[#34D399]/45 bg-[#34D399]/10 text-white'
+                      : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E] opacity-70'
                   }`}
                 >
-                  <Award className={`h-4 w-4 mb-1.5 ${b.unlocked ? 'text-cyan-300' : 'text-slate-600'}`} />
+                  <Award className={`h-4 w-4 mb-1.5 ${b.unlocked ? 'text-[#34D399]' : 'text-[#A8A29E]'}`} />
                   <p className="text-xs font-bold leading-snug">{b.title}</p>
                   <p className="text-[10px] mt-1">{b.requirement}</p>
                 </div>
@@ -327,20 +327,20 @@ export function AcademyDashboardView({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-cyan-500/20 bg-[#0b1424] p-6">
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-6">
             <h3 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
               Recently Completed Activity
             </h3>
             {state.recentActivity.length === 0 ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#A8A29E]">
                 Complete any module, interactive lab, mystery mission, or exam to see live activity here.
               </p>
             ) : (
               <ul className="divide-y divide-white/[0.06]">
                 {state.recentActivity.slice(0, 5).map((item) => (
                   <li key={item.id} className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                    <span className="text-slate-200 truncate">{item.label}</span>
-                    <span className="font-bold text-emerald-300 tabular-nums shrink-0">
+                    <span className="text-[#F5F5F4] truncate">{item.label}</span>
+                    <span className="font-bold text-[#34D399] tabular-nums shrink-0">
                       +{item.xp} XP
                     </span>
                   </li>

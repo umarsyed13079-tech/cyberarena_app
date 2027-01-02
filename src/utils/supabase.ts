@@ -1,9 +1,22 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { CourseTopic, UserProfile } from '../types';
 
-const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? '';
-const rawPublishableKey =
-  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ?? '';
+function stripSurroundingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+const rawUrl = stripSurroundingQuotes((import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? '');
+const rawPublishableKey = stripSurroundingQuotes(
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ?? '',
+);
 
 export const AUTH_PERSIST_MODE_KEY = 'cyberarena_auth_persist_mode';
 export type AuthPersistMode = 'local' | 'session';

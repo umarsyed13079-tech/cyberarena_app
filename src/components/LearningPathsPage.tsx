@@ -43,14 +43,14 @@ export function LearningPathsPage({
   onBackToLearn,
 }: LearningPathsPageProps) {
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#080e1b] text-slate-100">
-      <section className="relative overflow-hidden border-b border-[#1e2f4d] bg-gradient-to-b from-[#0b152a] to-[#080e1b]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#111111] text-[#F5F5F4]">
+      <section className="relative overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-b from-[#1A1A1A] to-[#111111]">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-12">
           <button
             type="button"
             onClick={onBackToLearn}
-            className="text-xs font-medium text-[#22d3ee] hover:text-cyan-200 cursor-pointer"
+            className="text-xs font-medium text-[#34D399] hover:text-[#34D399] cursor-pointer"
           >
             ← Back to Learn Hub
           </button>
@@ -60,7 +60,7 @@ export function LearningPathsPage({
           >
             Learning Paths
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-slate-300 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-base text-[#A8A29E] leading-relaxed">
             Follow structured, room-by-room cybersecurity tracks designed for beginners. Every path
             pairs clear theory with safe simulated labs and XP rewards.
           </p>
@@ -79,23 +79,23 @@ export function LearningPathsPage({
             return (
               <article
                 key={path.id}
-                className={`arena-card-interactive flex flex-col rounded-2xl border bg-[#101a2b] p-6 sm:p-7 ${
-                  isComplete ? 'border-[#22c55e]/50' : 'border-[#1e2f4d]'
+                className={`arena-card-interactive flex flex-col rounded-xl border bg-[#1A1A1A] p-6 sm:p-7 ${
+                  isComplete ? 'border-[#34D399]/50' : 'border-[#2E2E2E]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
                         isComplete
-                          ? 'border-[#22c55e]/45 bg-[#22c55e]/15 text-[#22c55e]'
-                          : 'border-[#22d3ee]/40 bg-[#22d3ee]/10 text-[#22d3ee]'
+                          ? 'border-[#34D399]/45 bg-[#34D399]/15 text-[#34D399]'
+                          : 'border-[#34D399]/40 bg-[#34D399]/10 text-[#34D399]'
                       }`}
                     >
                       <Icon className="h-6 w-6" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold text-[#22d3ee] tabular-nums">
+                      <p className="text-xs font-semibold text-[#34D399] tabular-nums">
                         Path {path.index} · {path.difficulty}
                       </p>
                       <h2
@@ -108,23 +108,23 @@ export function LearningPathsPage({
                   </div>
                   <span
                     className={`text-sm font-bold tabular-nums shrink-0 ${
-                      isComplete ? 'text-[#22c55e]' : 'text-[#22d3ee]'
+                      isComplete ? 'text-[#34D399]' : 'text-[#34D399]'
                     }`}
                   >
                     {stats.percent}%
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">{path.description}</p>
+                <p className="mt-4 text-sm leading-relaxed text-[#A8A29E]">{path.description}</p>
 
                 {/* Path Metadata */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400 tabular-nums">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#A8A29E] tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#22d3ee]" />
+                    <Clock className="h-3.5 w-3.5 text-[#34D399]" />
                     <span>{path.estimatedTime}</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5 text-[#22d3ee]" />
+                    <Layers className="h-3.5 w-3.5 text-[#34D399]" />
                     <span>
                       {stats.completedRooms} / {stats.totalRooms} rooms complete
                     </span>
@@ -132,37 +132,37 @@ export function LearningPathsPage({
                 </div>
 
                 {/* Progress Bar */}
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#1a2944]">
+                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                   <div
                     className={`h-full rounded-full transition-transform duration-300 origin-left ${
                       isComplete
-                        ? 'bg-[#22c55e]'
-                        : 'bg-gradient-to-r from-blue-500 to-[#22d3ee]'
+                        ? 'bg-[#34D399]'
+                        : 'bg-gradient-to-r from-[#34D399] to-[#34D399]'
                     }`}
                     style={{ transform: `scaleX(${stats.percent / 100})` }}
                   />
                 </div>
 
                 {/* Key Highlights */}
-                <ul className="mt-5 space-y-1.5 text-xs text-slate-300">
+                <ul className="mt-5 space-y-1.5 text-xs text-[#A8A29E]">
                   {path.highlights.map((item) => (
                     <li key={item} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#22c55e] shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399] shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
                 {/* Room list preview */}
-                <div className="mt-5 border-t border-[#1e2f4d] pt-4">
-                  <p className="text-xs text-slate-400 mb-2">Included rooms:</p>
+                <div className="mt-5 border-t border-[#2E2E2E] pt-4">
+                  <p className="text-xs text-[#A8A29E] mb-2">Included rooms:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {rooms.map((room) => (
                       <button
                         key={room.id}
                         type="button"
                         onClick={() => onOpenRoom(room.slug)}
-                        className="rounded-md border border-[#1e2f4d] bg-[#080e1b] px-2.5 py-1 text-[11px] text-slate-300 hover:border-[#22d3ee]/60 hover:text-cyan-200 transition-colors cursor-pointer"
+                        className="rounded-md border border-[#2E2E2E] bg-[#111111] px-2.5 py-1 text-[11px] text-[#A8A29E] hover:border-[#34D399]/60 hover:text-[#34D399] transition-colors cursor-pointer"
                       >
                         {room.title}
                       </button>
@@ -175,7 +175,7 @@ export function LearningPathsPage({
                   <button
                     type="button"
                     onClick={() => onViewAllRooms(path.id)}
-                    className="text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-medium text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
                   >
                     Browse rooms
                   </button>
@@ -186,8 +186,8 @@ export function LearningPathsPage({
                     }}
                     className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-5 text-xs font-semibold transition-colors cursor-pointer ${
                       isComplete
-                        ? 'border border-[#22c55e]/50 bg-[#22c55e]/15 text-[#22c55e] hover:bg-[#22c55e]/25'
-                        : 'bg-[#22d3ee] text-[#080e1b] hover:bg-cyan-300'
+                        ? 'border border-[#34D399]/50 bg-[#34D399]/15 text-[#34D399] hover:bg-[#34D399]/25'
+                        : 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7]'
                     }`}
                   >
                     <span>

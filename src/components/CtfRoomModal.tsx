@@ -30,9 +30,9 @@ interface CtfRoomModalProps {
 }
 
 const DIFFICULTY_TEXT: Record<CtfArenaDifficulty, string> = {
-  Easy: 'text-emerald-300',
-  Medium: 'text-amber-300',
-  Hard: 'text-rose-300',
+  Easy: 'text-[#34D399]',
+  Medium: 'text-[#FBBF24]',
+  Hard: 'text-[#F87171]',
 };
 
 export function CtfRoomModal({
@@ -122,31 +122,31 @@ export function CtfRoomModal({
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-3xl my-auto rounded-2xl border bg-[#101a2b] shadow-2xl shadow-black/70 transition-colors overflow-hidden ${
-          solved ? 'border-emerald-400/50' : 'border-[#1c2e4d]'
+        className={`w-full max-w-3xl my-auto rounded-xl border bg-[#1A1A1A] shadow-2xl shadow-black/70 transition-colors overflow-hidden ${
+          solved ? '-[#34D399]/50' : 'border-[#2E2E2E]'
         }`}
         onClick={(event) => event.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#1c2e4d] bg-[#0b1322] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#2E2E2E] bg-[#1A1A1A] px-6 py-5">
           <div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums">
               <span
-                className="font-semibold text-[#22d3ee]"
+                className="font-semibold text-[#34D399]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {challenge.code}
               </span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
-              <span className="text-slate-300">{challenge.category}</span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
+              <span className="text-[#A8A29E]" aria-hidden="true">·</span>
+              <span className="text-[#A8A29E]">{challenge.category}</span>
+              <span className="text-[#A8A29E]" aria-hidden="true">·</span>
               <span className={`font-semibold ${DIFFICULTY_TEXT[challenge.difficulty]}`}>
                 {challenge.difficulty}
               </span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
-              <span className="text-[#22d3ee] font-semibold">+{challenge.xp} XP</span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 text-slate-400">
+              <span className="text-[#A8A29E]" aria-hidden="true">·</span>
+              <span className="text-[#34D399] font-semibold">+{challenge.xp} XP</span>
+              <span className="text-[#A8A29E]" aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-[#A8A29E]">
                 <Clock className="h-3 w-3" />
                 <span>{challenge.estimatedMinutes} min</span>
               </span>
@@ -158,7 +158,7 @@ export function CtfRoomModal({
             >
               <span>{challenge.title}</span>
               {solved && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Solved</span>
                 </span>
@@ -169,7 +169,7 @@ export function CtfRoomModal({
             type="button"
             onClick={onClose}
             aria-label="Close challenge room"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1c2e4d] text-slate-300 hover:text-white hover:border-[#22d3ee]/50 transition-colors cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#2E2E2E] text-[#A8A29E] hover:text-white hover:border-[#34D399]/50 transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -178,18 +178,18 @@ export function CtfRoomModal({
         {/* Content body */}
         <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           <div className="space-y-4">
-            <p className="text-sm leading-relaxed text-slate-200">{challenge.description}</p>
+            <p className="text-sm leading-relaxed text-[#F5F5F4]">{challenge.description}</p>
 
             {/* Learning Objectives */}
-            <div className="rounded-xl border border-[#1c2e4d] bg-[#0b1322] p-4">
-              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#22d3ee]">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4">
+              <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#34D399]">
                 <Target className="h-3.5 w-3.5" />
                 <span>Learning Objectives</span>
               </h3>
-              <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-300">
+              <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm text-[#A8A29E]">
                 {challenge.learningObjectives.map((objective) => (
                   <li key={objective} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22d3ee]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34D399]" />
                     <span>{objective}</span>
                   </li>
                 ))}
@@ -198,10 +198,10 @@ export function CtfRoomModal({
           </div>
 
           {/* Simulated Environment Artifact */}
-          <div className="overflow-hidden rounded-xl border border-[#1c2e4d] bg-[#040812]">
-            <div className="flex items-center justify-between gap-2 border-b border-[#1c2e4d] bg-[#080e1b] px-4 py-2.5">
+          <div className="overflow-hidden rounded-xl border border-[#2E2E2E] bg-[#111111]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#2E2E2E] bg-[#111111] px-4 py-2.5">
               <span
-                className="text-xs text-slate-300 truncate"
+                className="text-xs text-[#A8A29E] truncate"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {challenge.artifactLabel}
@@ -209,11 +209,11 @@ export function CtfRoomModal({
               <button
                 type="button"
                 onClick={handleCopyArtifact}
-                className="inline-flex items-center gap-1 rounded-md border border-[#1c2e4d] bg-[#101a2b] px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-[#22d3ee]/50 hover:text-white transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-1 text-[11px] font-medium text-[#F5F5F4] hover:border-[#34D399]/50 hover:text-white transition-colors shrink-0 cursor-pointer"
               >
                 {copiedArtifact ? (
                   <>
-                    <Check className="h-3 w-3 text-emerald-300" />
+                    <Check className="h-3 w-3 text-[#34D399]" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -225,7 +225,7 @@ export function CtfRoomModal({
               </button>
             </div>
             <pre
-              className="overflow-x-auto p-4 text-xs leading-relaxed text-cyan-100"
+              className="overflow-x-auto p-4 text-xs leading-relaxed text-[#F5F5F4]"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               {challenge.artifactContent}
@@ -239,11 +239,11 @@ export function CtfRoomModal({
                 htmlFor="ctf-room-flag-input"
                 className="flex items-center gap-2 text-sm font-medium text-white"
               >
-                <Flag className="h-4 w-4 text-[#22d3ee]" />
+                <Flag className="h-4 w-4 text-[#34D399]" />
                 <span>{challenge.question}</span>
               </label>
               {attempts > 0 && (
-                <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
+                <span className="text-[11px] text-[#A8A29E] tabular-nums shrink-0">
                   {attempts} attempt{attempts === 1 ? '' : 's'}
                 </span>
               )}
@@ -262,12 +262,12 @@ export function CtfRoomModal({
                   if (feedback?.type === 'error') setFeedback(null);
                 }}
                 placeholder={challenge.placeholder}
-                className={`min-h-[44px] flex-1 rounded-lg border bg-[#040812] px-4 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
+                className={`min-h-[44px] flex-1 rounded-lg border bg-[#111111] px-4 text-sm placeholder:text-[#A8A29E] focus:outline-none focus:ring-2 ${
                   solved
-                    ? 'border-emerald-400/50 text-emerald-200'
+                    ? '-[#34D399]/50 text-[#34D399]'
                     : feedback?.type === 'error'
-                      ? 'border-rose-400/70 text-white focus:border-rose-400 focus:ring-rose-400/25'
-                      : 'border-[#1c2e4d] text-white focus:border-[#22d3ee] focus:ring-[#22d3ee]/30'
+                      ? '-[#F87171]/70 text-white focus:-[#F87171] focus:-[#F87171]/25'
+                      : 'border-[#2E2E2E] text-white focus:border-[#34D399] focus:ring-[#34D399]/30'
                 }`}
                 style={{ fontFamily: 'var(--font-mono)' }}
               />
@@ -276,8 +276,8 @@ export function CtfRoomModal({
                 disabled={solved}
                 className={`min-h-[44px] rounded-lg px-6 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   solved
-                    ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 cursor-default'
-                    : 'bg-[#22d3ee] text-[#080e1b] hover:bg-cyan-300 cursor-pointer'
+                    ? '-[#34D399]/20 border -[#34D399]/50 text-[#34D399] cursor-default'
+                    : 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7] cursor-pointer'
                 }`}
               >
                 {solved ? 'Flag Captured' : 'Submit Flag'}
@@ -289,9 +289,9 @@ export function CtfRoomModal({
           {solved && (
             <div
               role="status"
-              className="rounded-xl border border-emerald-400/45 bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-emerald-100"
+              className="rounded-xl border -[#34D399]/45 bg-[#1A1A1A]/30 p-4 text-xs sm:text-sm leading-relaxed text-[#F5F5F4]"
             >
-              <div className="flex items-center gap-2 font-semibold text-emerald-300">
+              <div className="flex items-center gap-2 font-semibold text-[#34D399]">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>
                   {feedback?.type === 'success'
@@ -299,7 +299,7 @@ export function CtfRoomModal({
                     : `Solved! +${challenge.xp} XP earned for this room.`}
                 </span>
               </div>
-              <p className="mt-2 text-emerald-100/90">
+              <p className="mt-2 text-[#F5F5F4]/90">
                 <span className="font-semibold text-white">Defensive takeaway: </span>
                 {challenge.explanation}
               </p>
@@ -309,18 +309,18 @@ export function CtfRoomModal({
           {!solved && feedback?.type === 'error' && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-rose-500/45 bg-rose-950/30 px-4 py-3 text-xs sm:text-sm text-rose-100"
+              className="flex items-start gap-2.5 rounded-xl border -[#F87171]/45 bg-[#1A1A1A]/30 px-4 py-3 text-xs sm:text-sm text-[#F5F5F4]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" />
               <span>{feedback.message}</span>
             </div>
           )}
 
           {/* Progressive Hints */}
-          <div className="rounded-xl border border-[#1c2e4d] bg-[#0b1322] p-4 space-y-3">
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
-                <HelpCircle className="h-4 w-4 text-[#22d3ee]" />
+              <div className="flex items-center gap-2 text-xs font-medium text-[#F5F5F4]">
+                <HelpCircle className="h-4 w-4 text-[#34D399]" />
                 <span>
                   Progressive Hints ({Math.min(hintsRevealed, challenge.hints.length)} /{' '}
                   {challenge.hints.length})
@@ -330,7 +330,7 @@ export function CtfRoomModal({
                 <button
                   type="button"
                   onClick={() => onRevealHint(challenge.id, hintsRevealed + 1)}
-                  className="rounded-lg border border-[#1c2e4d] bg-[#101a2b] px-3 py-1.5 text-xs font-medium text-[#22d3ee] hover:border-[#22d3ee]/50 transition-colors cursor-pointer"
+                  className="rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1.5 text-xs font-medium text-[#34D399] hover:border-[#34D399]/50 transition-colors cursor-pointer"
                 >
                   Reveal Hint {hintsRevealed + 1}
                 </button>
@@ -338,26 +338,26 @@ export function CtfRoomModal({
             </div>
 
             {hintsRevealed > 0 ? (
-              <ul className="space-y-2 text-xs leading-relaxed text-slate-300">
+              <ul className="space-y-2 text-xs leading-relaxed text-[#A8A29E]">
                 {challenge.hints.slice(0, hintsRevealed).map((hintText, idx) => (
                   <li
                     key={hintText}
-                    className="rounded-lg border border-[#1c2e4d] bg-[#080e1b] px-3.5 py-2.5"
+                    className="rounded-lg border border-[#2E2E2E] bg-[#111111] px-3.5 py-2.5"
                   >
-                    <span className="font-semibold text-[#22d3ee]">Hint {idx + 1}: </span>
+                    <span className="font-semibold text-[#34D399]">Hint {idx + 1}: </span>
                     {hintText}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#A8A29E]">
                 Stuck on the artifact? Reveal hints one step at a time without spoiling the entire room.
               </p>
             )}
           </div>
 
-          <p className="flex items-center gap-2 text-[11px] text-slate-500">
-            <Shield className="h-3.5 w-3.5 text-[#22d3ee] shrink-0" />
+          <p className="flex items-center gap-2 text-[11px] text-[#A8A29E]">
+            <Shield className="h-3.5 w-3.5 text-[#34D399] shrink-0" />
             <span>
               Safe simulation: this room runs strictly inside your browser using mock training artifacts.
             </span>
@@ -365,12 +365,12 @@ export function CtfRoomModal({
         </div>
 
         {/* Navigation footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#1c2e4d] bg-[#0b1322] px-6 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-t border-[#2E2E2E] bg-[#1A1A1A] px-6 py-3.5">
           <button
             type="button"
             disabled={!hasPrev}
             onClick={onPrev}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1c2e4d] bg-[#101a2b] px-3.5 text-xs font-medium text-slate-200 hover:border-[#22d3ee]/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>Previous Room</span>
@@ -378,7 +378,7 @@ export function CtfRoomModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="text-xs font-medium text-[#A8A29E] hover:text-white transition-colors cursor-pointer"
           >
             Back to Grid
           </button>
@@ -386,7 +386,7 @@ export function CtfRoomModal({
             type="button"
             disabled={!hasNext}
             onClick={onNext}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1c2e4d] bg-[#101a2b] px-3.5 text-xs font-medium text-slate-200 hover:border-[#22d3ee]/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <span>Next Room</span>
             <ChevronRight className="h-4 w-4" />

@@ -655,10 +655,10 @@ export function DashboardPage({
 
   // XP breakdown bar percentages
   const xpSources = [
-    { label: 'Guided Lessons', value: metrics.lessonsXp, color: 'bg-[#22d3ee]' },
-    { label: 'CTF Challenges', value: metrics.challengesXp, color: 'bg-emerald-400' },
-    { label: 'Labs & Terminal', value: metrics.labsAndTerminalXp, color: 'bg-blue-400' },
-    { label: 'Daily Missions', value: metrics.missionsXp, color: 'bg-sky-300' },
+    { label: 'Guided Lessons', value: metrics.lessonsXp, color: 'bg-[#34D399]' },
+    { label: 'CTF Challenges', value: metrics.challengesXp, color: '-[#34D399]' },
+    { label: 'Labs & Terminal', value: metrics.labsAndTerminalXp, color: 'bg-[#34D399]' },
+    { label: 'Daily Missions', value: metrics.missionsXp, color: 'bg-[#34D399]' },
   ];
   const xpDenominator = Math.max(1, metrics.totalXp);
 
@@ -670,12 +670,12 @@ export function DashboardPage({
   const selectedDay = metrics.weeklySeries[selectedDayIndex] ?? metrics.weeklySeries[6];
 
   return (
-    <div className="bg-[#080e1b] min-h-[calc(100vh-4rem)] text-slate-100">
+    <div className="bg-[#111111] min-h-[calc(100vh-4rem)] text-[#F5F5F4]">
       {/* 1. Welcome Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#1d2f4d] bg-gradient-to-b from-[#0b152a] via-[#091223] to-[#080e1b]">
+      <section className="relative overflow-hidden border-b border-[#1d2f4d] bg-gradient-to-b from-[#1A1A1A] via-[#091223] to-[#111111]">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -top-28 right-8 h-80 w-80 rounded-full bg-[#22d3ee]/10 blur-3xl"
+          className="pointer-events-none absolute -top-28 right-8 h-80 w-80 rounded-full bg-[#34D399]/10 hidden"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-10 pb-10 sm:pt-12 sm:pb-12">
@@ -687,7 +687,7 @@ export function DashboardPage({
                   const accent = AVATAR_ACCENT_STYLES[user.avatarAccent];
                   return (
                     <div
-                      className={`flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border text-lg sm:text-xl font-bold ${accent.bg} ${accent.border} ${accent.text}`}
+                      className={`flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-xl border text-lg sm:text-xl font-bold ${accent.bg} ${accent.border} ${accent.text}`}
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       {getInitials(user.name)}
@@ -696,7 +696,7 @@ export function DashboardPage({
                 })()
               ) : (
                 <div
-                  className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-[#22d3ee]/40 bg-[#22d3ee]/10 text-lg font-bold text-[#22d3ee]"
+                  className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-xl border border-[#34D399]/40 bg-[#34D399]/10 text-lg font-bold text-[#34D399]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   CA
@@ -704,7 +704,7 @@ export function DashboardPage({
               )}
 
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#22d3ee]">
+                <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#34D399]">
                   Student Dashboard
                 </p>
                 <h1
@@ -713,10 +713,10 @@ export function DashboardPage({
                 >
                   {user ? `Welcome back, ${user.name}` : 'Welcome back, Cadet'}
                 </h1>
-                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate-400">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#A8A29E]">
                   {user ? (
                     <>
-                      <span className="text-slate-200 font-medium">@{user.username}</span>
+                      <span className="text-[#F5F5F4] font-medium">@{user.username}</span>
                       <span aria-hidden="true">·</span>
                       <span>{user.role}</span>
                       <span aria-hidden="true">·</span>
@@ -731,17 +731,17 @@ export function DashboardPage({
 
                 {/* Live level / XP / streak summary line */}
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm tabular-nums">
-                  <span className="inline-flex items-center gap-1.5 text-slate-200 font-medium">
-                    <Trophy className="h-4 w-4 text-[#22d3ee]" />
+                  <span className="inline-flex items-center gap-1.5 text-[#F5F5F4] font-medium">
+                    <Trophy className="h-4 w-4 text-[#34D399]" />
                     <span>
                       Level {metrics.levelInfo.level} · {metrics.levelInfo.title}
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#22d3ee] font-semibold">
+                  <span className="inline-flex items-center gap-1.5 text-[#34D399] font-semibold">
                     <Zap className="h-4 w-4" />
                     <span>{metrics.totalXp} XP</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+                  <span className="inline-flex items-center gap-1.5 text-[#34D399] font-medium">
                     <Flame className="h-4 w-4" />
                     <span>
                       {metrics.streak} {metrics.streak === 1 ? 'day' : 'days'} streak
@@ -753,7 +753,7 @@ export function DashboardPage({
 
             {/* Right: Overall Ring + Primary Actions */}
             <div className="flex flex-wrap items-center gap-5 shrink-0">
-              <div className="flex items-center gap-3.5 rounded-2xl border border-[#1e2f4d] bg-[#101a2b]/95 px-4 py-3">
+              <div className="flex items-center gap-3.5 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-4 py-3">
                 <div className="relative h-14 w-14 shrink-0">
                   <svg
                     viewBox="0 0 100 100"
@@ -774,7 +774,7 @@ export function DashboardPage({
                       cy="50"
                       r={ringRadius}
                       fill="none"
-                      stroke={metrics.overallPercent === 100 ? '#34d399' : '#22d3ee'}
+                      stroke={metrics.overallPercent === 100 ? '#34d399' : '#34D399'}
                       strokeWidth="9"
                       strokeLinecap="round"
                       strokeDasharray={ringCircumference}
@@ -787,11 +787,11 @@ export function DashboardPage({
                   </span>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400">Overall Mastery</p>
+                  <p className="text-xs text-[#A8A29E]">Overall Mastery</p>
                   <p className="text-sm font-semibold text-white tabular-nums mt-0.5">
                     {metrics.completedMilestones} / {metrics.totalMilestones} items
                   </p>
-                  <p className="text-xs text-slate-400 tabular-nums mt-0.5">
+                  <p className="text-xs text-[#A8A29E] tabular-nums mt-0.5">
                     Rank #{currentRank} on board
                   </p>
                 </div>
@@ -802,16 +802,16 @@ export function DashboardPage({
                   <button
                     type="button"
                     onClick={onOpenSettings}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#28426e] bg-[#101a2b] px-4 text-sm font-medium text-slate-100 hover:border-[#22d3ee]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                   >
-                    <Settings className="h-4 w-4 text-[#22d3ee]" />
+                    <Settings className="h-4 w-4 text-[#34D399]" />
                     <span>Profile</span>
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={onOpenLogin}
-                    className="inline-flex min-h-[42px] items-center rounded-lg border border-[#28426e] bg-[#101a2b] px-4 text-sm font-medium text-slate-100 hover:border-[#22d3ee]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]"
+                    className="inline-flex min-h-[42px] items-center rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-sm font-medium text-[#F5F5F4] hover:border-[#34D399]/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                   >
                     Sign In
                   </button>
@@ -820,7 +820,7 @@ export function DashboardPage({
                 <button
                   type="button"
                   onClick={onOpenCtf}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#22d3ee] px-5 text-sm font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080e1b]"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#34D399] px-5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
                 >
                   <Flag className="h-4 w-4" />
                   <span>CTF Arena</span>
@@ -830,7 +830,7 @@ export function DashboardPage({
           </div>
 
           {/* Transparent Local / Demo Persistence Notice */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-100">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border -[#FBBF24]/30 -[#FBBF24]/10 px-4 py-2.5 text-xs text-[#F5F5F4]">
             <span>
               <strong>Local Demo Persistence:</strong> Progress, XP, badges, and accounts are saved
               locally inside this browser. No external cloud database is connected.
@@ -839,7 +839,7 @@ export function DashboardPage({
               <button
                 type="button"
                 onClick={onOpenOnboarding}
-                className="font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer whitespace-nowrap"
+                className="font-semibold text-[#34D399] hover:text-[#34D399] underline underline-offset-2 cursor-pointer whitespace-nowrap"
               >
                 Update Learning Preferences
               </button>
@@ -858,9 +858,9 @@ export function DashboardPage({
 
             return (
               <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-cyan-500/30 bg-[#0b1424]/95 p-5">
+                <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-[#34D399]/30 bg-[#1A1A1A] p-5">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#34D399]">
                       Recommended Next Lesson
                     </p>
                     <h2
@@ -869,14 +869,14 @@ export function DashboardPage({
                     >
                       {nextLesson.title}
                     </h2>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-[#A8A29E]">
                       {preferredCourse.title} · {nextLesson.duration} · +{XP_REWARDS.lesson} XP
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onOpenLesson(preferredCourse, nextLesson)}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 text-xs font-bold text-[#040812] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 text-xs font-bold text-[#111111] hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>Continue Learning</span>
@@ -896,10 +896,10 @@ export function DashboardPage({
                       key={item.id}
                       type="button"
                       onClick={() => onOpenRooms?.(item.id)}
-                      className="rounded-xl border border-[#1d3356] bg-[#0b1424] px-3 py-3 text-left hover:border-cyan-400/60 transition-colors cursor-pointer"
+                      className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-3 text-left hover:border-[#34D399]/60 transition-colors cursor-pointer"
                     >
-                      <p className="text-[11px] font-semibold text-slate-400">{item.label}</p>
-                      <p className="mt-0.5 text-sm font-bold text-cyan-300 tabular-nums">
+                      <p className="text-[11px] font-semibold text-[#A8A29E]">{item.label}</p>
+                      <p className="mt-0.5 text-sm font-bold text-[#34D399] tabular-nums">
                         {item.count}
                       </p>
                     </button>
@@ -907,27 +907,27 @@ export function DashboardPage({
                   <button
                     type="button"
                     onClick={() => onOpenAcademy?.()}
-                    className="rounded-xl border border-purple-400/40 bg-purple-500/12 px-3 py-3 text-left hover:border-purple-300 transition-colors cursor-pointer"
+                    className="rounded-xl border border-[#2E2E2E]/40 bg-[#34D399]/12 px-3 py-3 text-left hover:border-purple-300 transition-colors cursor-pointer"
                   >
-                    <p className="text-[11px] font-semibold text-purple-200">Web Security</p>
+                    <p className="text-[11px] font-semibold text-[#34D399]">Web Security</p>
                     <p className="mt-0.5 text-sm font-bold text-white tabular-nums">
                       10+ Labs
                     </p>
                   </button>
-                  <div className="col-span-2 sm:col-span-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-[#070f1f] px-3.5 py-2 text-[11px] text-slate-400 tabular-nums">
+                  <div className="col-span-2 sm:col-span-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-[#111111] px-3.5 py-2 text-[11px] text-[#A8A29E] tabular-nums">
                     <span>
-                      Rooms complete: <strong className="text-slate-100">{roomsCompleted}/{roomsTotal}</strong>
+                      Rooms complete: <strong className="text-[#F5F5F4]">{roomsCompleted}/{roomsTotal}</strong>
                     </span>
                     <span>
-                      Web Academy labs: <strong className="text-cyan-300">{academyLabsCompleted}/{academyTotalLabs}</strong>
+                      Web Academy labs: <strong className="text-[#34D399]">{academyLabsCompleted}/{academyTotalLabs}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={() => onOpenAppSecLab?.()}
-                      className="text-cyan-300 hover:text-cyan-200 transition-colors cursor-pointer underline-offset-2 hover:underline"
+                      className="text-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer underline-offset-2 hover:underline"
                     >
                       AppSec Defense Lab:{' '}
-                      <strong className="text-emerald-300">
+                      <strong className="text-[#34D399]">
                         {(progress.completedAppSecChallenges ?? []).length}/{APPSEC_CHALLENGES.length}
                       </strong>
                     </button>
@@ -940,24 +940,24 @@ export function DashboardPage({
           {/* 2. Statistics Cards Row */}
           <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
             {/* Total XP */}
-            <div className="arena-card-interactive rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-5">
+            <div className="arena-card-interactive rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-xs font-medium text-slate-400">Total XP</dt>
-                <Zap className="h-4 w-4 text-[#22d3ee]" />
+                <dt className="text-xs font-medium text-[#A8A29E]">Total XP</dt>
+                <Zap className="h-4 w-4 text-[#34D399]" />
               </div>
               <dd
-                className="mt-2 text-3xl font-bold text-[#22d3ee]"
+                className="mt-2 text-3xl font-bold text-[#34D399]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {metrics.totalXp.toLocaleString()}
               </dd>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-[#22d3ee] transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#34D399] transition-transform duration-300 origin-left"
                   style={{ transform: `scaleX(${metrics.levelProgressPercent / 100})` }}
                 />
               </div>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-[#A8A29E]">
                 {metrics.levelInfo.nextXp
                   ? `${metrics.levelInfo.nextXp - metrics.totalXp} XP to Level ${metrics.levelInfo.level + 1} (${metrics.levelProgressPercent}%)`
                   : 'Maximum rank unlocked'}
@@ -965,23 +965,23 @@ export function DashboardPage({
             </div>
 
             {/* Completed Lessons */}
-            <div className="arena-card-interactive rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-5">
+            <div className="arena-card-interactive rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-xs font-medium text-slate-400">Completed Lessons</dt>
-                <BookOpen className="h-4 w-4 text-[#22d3ee]" />
+                <dt className="text-xs font-medium text-[#A8A29E]">Completed Lessons</dt>
+                <BookOpen className="h-4 w-4 text-[#34D399]" />
               </div>
               <dd
                 className="mt-2 text-3xl font-bold text-white"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {metrics.completedLessonsCount}
-                <span className="ml-1 text-base font-normal text-slate-400">
+                <span className="ml-1 text-base font-normal text-[#A8A29E]">
                   / {metrics.totalLessons}
                 </span>
               </dd>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                 <div
-                  className="h-full rounded-full bg-[#22d3ee] transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-[#34D399] transition-transform duration-300 origin-left"
                   style={{
                     transform: `scaleX(${
                       metrics.totalLessons > 0
@@ -991,29 +991,29 @@ export function DashboardPage({
                   }}
                 />
               </div>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-[#A8A29E]">
                 {Math.max(0, metrics.totalLessons - metrics.completedLessonsCount)} lessons remaining
               </p>
             </div>
 
             {/* Completed Challenges */}
-            <div className="arena-card-interactive rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-5">
+            <div className="arena-card-interactive rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-xs font-medium text-slate-400">Completed Challenges</dt>
-                <Flag className="h-4 w-4 text-emerald-400" />
+                <dt className="text-xs font-medium text-[#A8A29E]">Completed Challenges</dt>
+                <Flag className="h-4 w-4 text-[#34D399]" />
               </div>
               <dd
                 className="mt-2 text-3xl font-bold text-white"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {metrics.completedChallengesTotal}
-                <span className="ml-1 text-base font-normal text-slate-400">
+                <span className="ml-1 text-base font-normal text-[#A8A29E]">
                   / {metrics.totalChallengesCatalog}
                 </span>
               </dd>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                 <div
-                  className="h-full rounded-full bg-emerald-400 transition-transform duration-300 origin-left"
+                  className="h-full rounded-full -[#34D399] transition-transform duration-300 origin-left"
                   style={{
                     transform: `scaleX(${
                       metrics.totalChallengesCatalog > 0
@@ -1023,17 +1023,17 @@ export function DashboardPage({
                   }}
                 />
               </div>
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-[#A8A29E]">
                 {metrics.solvedArenaCount} CTF Arena · {metrics.solvedPracticeCount} Practice ·{' '}
                 {metrics.completedLabsCount} labs
               </p>
             </div>
 
             {/* Learning Hours */}
-            <div className="arena-card-interactive rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-5">
+            <div className="arena-card-interactive rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-xs font-medium text-slate-400">Learning Hours</dt>
-                <Clock className="h-4 w-4 text-[#22d3ee]" />
+                <dt className="text-xs font-medium text-[#A8A29E]">Learning Hours</dt>
+                <Clock className="h-4 w-4 text-[#34D399]" />
               </div>
               <dd
                 className="mt-2 text-3xl font-bold text-white"
@@ -1041,15 +1041,15 @@ export function DashboardPage({
               >
                 {learningTimeDisplay.primary}
               </dd>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#22d3ee] to-emerald-400 transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-emerald-400 transition-transform duration-300 origin-left"
                   style={{
                     transform: `scaleX(${Math.min(1, metrics.totalLearningMinutes / 600)})`,
                   }}
                 />
               </div>
-              <p className="mt-2 text-xs text-slate-400">{learningTimeDisplay.subtitle}</p>
+              <p className="mt-2 text-xs text-[#A8A29E]">{learningTimeDisplay.subtitle}</p>
             </div>
           </dl>
         </div>
@@ -1060,9 +1060,9 @@ export function DashboardPage({
         {dailyChallengeSlot && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7">{dailyChallengeSlot}</div>
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl border border-[#1d3356] bg-[#0b1424] p-6">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#34D399]">
                   Weekly Learning Goals
                 </p>
                 <h2
@@ -1090,16 +1090,16 @@ export function DashboardPage({
                     },
                   ].map((goal) => (
                     <div key={goal.label} className="space-y-1">
-                      <div className="flex justify-between text-slate-300">
+                      <div className="flex justify-between text-[#A8A29E]">
                         <span>{goal.label}</span>
-                        <span className="font-bold text-cyan-300">
+                        <span className="font-bold text-[#34D399]">
                           {goal.val} / {goal.target}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[#162642] overflow-hidden">
                         <div
                           className={`h-full rounded-full ${
-                            goal.val >= goal.target ? 'bg-emerald-400' : 'bg-cyan-400'
+                            goal.val >= goal.target ? '-[#34D399]' : 'bg-[#34D399]'
                           }`}
                           style={{ width: `${Math.round((goal.val / goal.target) * 100)}%` }}
                         />
@@ -1114,31 +1114,31 @@ export function DashboardPage({
                   <button
                     type="button"
                     onClick={() => onOpenSkills?.()}
-                    className="rounded-xl border border-[#1d3356] bg-[#060b16] px-2 py-2.5 text-[11px] font-semibold text-cyan-200 hover:border-cyan-400/50 cursor-pointer"
+                    className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-2 py-2.5 text-[11px] font-semibold text-[#34D399] hover:border-[#34D399]/50 cursor-pointer"
                   >
                     Skill Tree
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenCommunity?.()}
-                    className="rounded-xl border border-[#1d3356] bg-[#060b16] px-2 py-2.5 text-[11px] font-semibold text-emerald-200 hover:border-emerald-400/50 cursor-pointer"
+                    className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-2 py-2.5 text-[11px] font-semibold text-[#34D399] hover:-[#34D399]/50 cursor-pointer"
                   >
                     Community
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenProfile?.()}
-                    className="rounded-xl border border-[#1d3356] bg-[#060b16] px-2 py-2.5 text-[11px] font-semibold text-purple-200 hover:border-purple-400/50 cursor-pointer"
+                    className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-2 py-2.5 text-[11px] font-semibold text-[#34D399] hover:border-[#2E2E2E]/50 cursor-pointer"
                   >
                     Certificates
                   </button>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#A8A29E]">
                   <span>Referrals converted: <strong className="text-white">{referralCount}</strong></span>
                   <button
                     type="button"
                     onClick={() => onOpenPricing?.()}
-                    className="font-semibold text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                    className="font-semibold text-[#34D399] hover:text-[#34D399] cursor-pointer"
                   >
                     Free vs Pro →
                   </button>
@@ -1150,7 +1150,7 @@ export function DashboardPage({
 
         {/* Visualizations Row: 7-Day Activity Chart + XP Source Breakdown */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-6 flex flex-col">
+          <div className="lg:col-span-7 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 flex flex-col">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <h2
@@ -1159,11 +1159,11 @@ export function DashboardPage({
                 >
                   7-Day Learning Activity
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#A8A29E] mt-0.5">
                   Select a day bar to inspect lessons, challenges, and terminal commands
                 </p>
               </div>
-              <span className="text-xs font-medium text-emerald-300 tabular-nums">
+              <span className="text-xs font-medium text-[#34D399] tabular-nums">
                 {metrics.weeklySeries.filter((d) => d.active).length} / 7 active days
               </span>
             </div>
@@ -1180,25 +1180,25 @@ export function DashboardPage({
                     onClick={() => setSelectedDayIndex(idx)}
                     aria-label={`${day.shortDate}: ${day.lessons} lessons, ${day.challenges} challenges, ${day.terminalCommands} terminal commands`}
                     aria-pressed={isSelected}
-                    className="group flex h-full flex-col items-center justify-end gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] rounded-lg pb-1"
+                    className="group flex h-full flex-col items-center justify-end gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded-lg pb-1"
                   >
                     <div className="relative flex w-full flex-1 items-end justify-center">
                       <div
                         className={`w-full max-w-[38px] rounded-t-lg transition-all duration-300 ${
                           day.active
                             ? isSelected
-                              ? 'bg-[#22d3ee] shadow-[0_0_20px_-4px_rgba(34,211,238,0.65)]'
-                              : 'bg-[#22d3ee]/55 group-hover:bg-[#22d3ee]/85'
+                              ? 'bg-[#34D399]'
+                              : 'bg-[#34D399]/55 group-hover:bg-[#34D399]/85'
                             : isSelected
                               ? 'bg-[#2b426a]'
-                              : 'bg-[#1a2944] group-hover:bg-[#253a5f]'
+                              : 'bg-[#2E2E2E] group-hover:bg-[#253a5f]'
                         }`}
                         style={{ height: `${heightPct}%` }}
                       />
                     </div>
                     <span
                       className={`text-xs tabular-nums ${
-                        isSelected ? 'text-white font-semibold' : 'text-slate-400'
+                        isSelected ? 'text-white font-semibold' : 'text-[#A8A29E]'
                       }`}
                     >
                       {day.weekday}
@@ -1210,14 +1210,14 @@ export function DashboardPage({
 
             {/* Selected day detail strip */}
             {selectedDay && (
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1e2f4d] pt-4 text-xs text-slate-300 tabular-nums">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#2E2E2E] pt-4 text-xs text-[#A8A29E] tabular-nums">
                 <span className="font-semibold text-white">
                   {selectedDay.shortDate} ·{' '}
-                  <span className={selectedDay.active ? 'text-emerald-400' : 'text-slate-400'}>
+                  <span className={selectedDay.active ? 'text-[#34D399]' : 'text-[#A8A29E]'}>
                     {selectedDay.active ? 'Active' : 'No activity'}
                   </span>
                 </span>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#A8A29E]">
                   <span>{selectedDay.lessons} lessons</span>
                   <span aria-hidden="true">·</span>
                   <span>{selectedDay.challenges} challenges</span>
@@ -1229,7 +1229,7 @@ export function DashboardPage({
           </div>
 
           {/* XP Source Breakdown */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#1e2f4d] bg-[#101a2b] p-6 flex flex-col">
+          <div className="lg:col-span-5 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-6 flex flex-col">
             <div className="flex items-baseline justify-between gap-2">
               <h2
                 className="text-lg font-semibold text-white"
@@ -1237,11 +1237,11 @@ export function DashboardPage({
               >
                 XP Breakdown
               </h2>
-              <span className="text-xs font-semibold text-[#22d3ee] tabular-nums">
+              <span className="text-xs font-semibold text-[#34D399] tabular-nums">
                 {metrics.totalXp} XP total
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#A8A29E] mt-0.5">
               Distribution across lessons, CTF rooms, labs, and missions
             </p>
 
@@ -1252,12 +1252,12 @@ export function DashboardPage({
                 return (
                   <div key={source.label}>
                     <div className="flex items-center justify-between text-xs tabular-nums mb-1.5">
-                      <span className="text-slate-200 font-medium">{source.label}</span>
-                      <span className="text-slate-400">
+                      <span className="text-[#F5F5F4] font-medium">{source.label}</span>
+                      <span className="text-[#A8A29E]">
                         {source.value} XP · {share}%
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#1a2944]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                       <div
                         className={`h-full rounded-full ${source.color} transition-transform duration-300 origin-left`}
                         style={{ transform: `scaleX(${share / 100})` }}
@@ -1269,7 +1269,7 @@ export function DashboardPage({
             </div>
 
             {metrics.totalXp === 0 && (
-              <p className="mt-4 border-t border-[#1e2f4d] pt-3 text-xs text-slate-400">
+              <p className="mt-4 border-t border-[#2E2E2E] pt-3 text-xs text-[#A8A29E]">
                 Complete your first lesson or capture a flag to start populating your XP breakdown.
               </p>
             )}
@@ -1286,7 +1286,7 @@ export function DashboardPage({
               >
                 Learning Progress
               </h2>
-              <p className="text-sm text-slate-400 mt-1">
+              <p className="text-sm text-[#A8A29E] mt-1">
                 Pick up right where you left off across all four core tracks.
               </p>
             </div>
@@ -1295,7 +1295,7 @@ export function DashboardPage({
             <div
               role="tablist"
               aria-label="Filter learning paths"
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#1e2f4d] bg-[#0b1322] p-1 self-start"
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1 self-start"
             >
               {(
                 [
@@ -1313,10 +1313,10 @@ export function DashboardPage({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setPathFilter(tab.id)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] ${
+                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                       isActive
-                        ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-[#101a2b]'
+                        ? 'bg-[#34D399] text-[#111111] font-semibold'
+                        : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
                     }`}
                   >
                     {tab.label}
@@ -1342,14 +1342,14 @@ export function DashboardPage({
                   return (
                     <article
                       key={course.id}
-                      className={`arena-card-interactive flex flex-col rounded-2xl border p-6 bg-[#101a2b] ${
-                        isComplete ? 'border-emerald-500/40' : 'border-[#1e2f4d]'
+                      className={`arena-card-interactive flex flex-col rounded-xl border p-6 bg-[#1A1A1A] ${
+                        isComplete ? '-[#34D399]/40' : 'border-[#2E2E2E]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-                            <span className="text-[#22d3ee] font-semibold">
+                          <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+                            <span className="text-[#34D399] font-semibold">
                               Path {course.index}
                             </span>
                             <span aria-hidden="true">·</span>
@@ -1364,7 +1364,7 @@ export function DashboardPage({
                             <button
                               type="button"
                               onClick={() => onOpenCourse(course)}
-                              className="text-left hover:text-cyan-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] rounded"
+                              className="text-left hover:text-[#34D399] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded"
                             >
                               {course.title}
                             </button>
@@ -1372,31 +1372,31 @@ export function DashboardPage({
                         </div>
                         <span
                           className={`text-sm font-bold tabular-nums shrink-0 ${
-                            isComplete ? 'text-emerald-400' : 'text-[#22d3ee]'
+                            isComplete ? 'text-[#34D399]' : 'text-[#34D399]'
                           }`}
                         >
                           {pct}%
                         </span>
                       </div>
 
-                      <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#1a2944]">
+                      <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                         <div
                           className={`h-full rounded-full transition-transform duration-300 origin-left ${
                             isComplete
-                              ? 'bg-emerald-400'
-                              : 'bg-gradient-to-r from-blue-500 to-[#22d3ee]'
+                              ? '-[#34D399]'
+                              : 'bg-gradient-to-r from-[#34D399] to-[#34D399]'
                           }`}
                           style={{ transform: `scaleX(${pct / 100})` }}
                         />
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 tabular-nums">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#A8A29E] tabular-nums">
                         <span>
                           {completedCount} completed · {remainingCount} remaining
                         </span>
                         <span
                           className={`inline-flex items-center gap-1 font-medium ${
-                            labDone ? 'text-emerald-400' : 'text-slate-400'
+                            labDone ? 'text-[#34D399]' : 'text-[#A8A29E]'
                           }`}
                         >
                           {labDone && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -1405,28 +1405,28 @@ export function DashboardPage({
                       </div>
 
                       {nextLesson && (
-                        <p className="mt-3 text-xs text-slate-300 truncate">
+                        <p className="mt-3 text-xs text-[#A8A29E] truncate">
                           Next: <span className="text-white font-medium">{nextLesson.title}</span>
                         </p>
                       )}
 
-                      <div className="mt-auto pt-5 flex items-center justify-between gap-3 border-t border-[#1e2f4d]">
+                      <div className="mt-auto pt-5 flex items-center justify-between gap-3 border-t border-[#2E2E2E]">
                         <button
                           type="button"
                           onClick={() => onOpenCourse(course)}
-                          className="text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] rounded"
+                          className="text-xs font-medium text-[#A8A29E] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] rounded"
                         >
                           Course overview
                         </button>
                         <button
                           type="button"
                           onClick={handleContinue}
-                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] ${
+                          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                             isComplete
-                              ? 'border border-emerald-500/45 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                              ? 'border -[#34D399]/45 -[#34D399]/10 text-[#34D399] hover:-[#34D399]/20'
                               : completedCount > 0
-                                ? 'bg-[#22d3ee] text-[#080e1b] hover:bg-cyan-300'
-                                : 'border border-[#28426e] bg-[#080e1b] text-slate-100 hover:border-[#22d3ee]/60 hover:text-white'
+                                ? 'bg-[#34D399] text-[#111111] hover:bg-[#6EE7B7]'
+                                : 'border border-[#2E2E2E] bg-[#111111] text-[#F5F5F4] hover:border-[#34D399]/60 hover:text-white'
                           }`}
                         >
                           <span>
@@ -1445,15 +1445,15 @@ export function DashboardPage({
               )}
             </div>
           ) : (
-            <div className="rounded-2xl border border-[#1e2f4d] bg-[#101a2b] px-6 py-12 text-center">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-6 py-12 text-center">
               <p className="text-base font-medium text-white">No learning paths match this filter.</p>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-[#A8A29E]">
                 Switch back to All Paths to explore every CyberArena track.
               </p>
               <button
                 type="button"
                 onClick={() => setPathFilter('all')}
-                className="mt-5 rounded-lg bg-[#22d3ee] px-4 py-2 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+                className="mt-5 rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
               >
                 Show All Paths
               </button>
@@ -1472,7 +1472,7 @@ export function DashboardPage({
               >
                 Daily Missions
               </h2>
-              <span className="text-xs text-slate-400 tabular-nums">
+              <span className="text-xs text-[#A8A29E] tabular-nums">
                 {completedMissionsCount} / {metrics.enhancedMissions.length} completed
               </span>
             </div>
@@ -1492,18 +1492,18 @@ export function DashboardPage({
                 return (
                   <div
                     key={mission.id}
-                    className={`rounded-2xl border p-5 transition-colors bg-[#101a2b] ${
+                    className={`rounded-xl border p-5 transition-colors bg-[#1A1A1A] ${
                       mission.claimed
-                        ? 'border-emerald-500/40'
+                        ? '-[#34D399]/40'
                         : mission.completed
-                          ? 'border-[#22d3ee]/50'
-                          : 'border-[#1e2f4d]'
+                          ? 'border-[#34D399]/50'
+                          : 'border-[#2E2E2E]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
-                          <span className="font-semibold text-[#22d3ee]">+{mission.xp} XP</span>
+                        <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
+                          <span className="font-semibold text-[#34D399]">+{mission.xp} XP</span>
                           <span aria-hidden="true">·</span>
                           <span>
                             {mission.current} / {mission.target}
@@ -1511,17 +1511,17 @@ export function DashboardPage({
                           {mission.claimed && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-emerald-400 font-medium">Completed</span>
+                              <span className="text-[#34D399] font-medium">Completed</span>
                             </>
                           )}
                         </div>
                         <p className="mt-1 text-sm font-semibold text-white">{mission.title}</p>
-                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                           <div
                             className={`h-full rounded-full transition-transform duration-300 origin-left ${
                               mission.claimed || mission.completed
-                                ? 'bg-emerald-400'
-                                : 'bg-[#22d3ee]'
+                                ? '-[#34D399]'
+                                : 'bg-[#34D399]'
                             }`}
                             style={{ transform: `scaleX(${pct / 100})` }}
                           />
@@ -1529,7 +1529,7 @@ export function DashboardPage({
                       </div>
 
                       {mission.claimed ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 shrink-0 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399] shrink-0 whitespace-nowrap">
                           <CheckCircle2 className="h-4 w-4" />
                           <span>Claimed</span>
                         </span>
@@ -1537,7 +1537,7 @@ export function DashboardPage({
                         <button
                           type="button"
                           onClick={() => onClaimMission(mission.id, mission.title, mission.xp)}
-                          className="rounded-lg bg-emerald-400 px-3.5 py-2 text-xs font-semibold text-[#080e1b] hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                          className="rounded-lg -[#34D399] px-3.5 py-2 text-xs font-semibold text-[#111111] hover:-[#34D399] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:-[#34D399]"
                         >
                           Claim +{mission.xp}
                         </button>
@@ -1545,7 +1545,7 @@ export function DashboardPage({
                         <button
                           type="button"
                           onClick={quickAction.handler}
-                          className="rounded-lg border border-[#28426e] bg-[#080e1b] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#22d3ee]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]"
+                          className="rounded-lg border border-[#2E2E2E] bg-[#111111] px-3 py-1.5 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
                         >
                           {quickAction.label}
                         </button>
@@ -1566,7 +1566,7 @@ export function DashboardPage({
               >
                 Achievements
               </h2>
-              <span className="text-xs text-slate-400 tabular-nums">
+              <span className="text-xs text-[#A8A29E] tabular-nums">
                 {unlockedBadgesCount} / {metrics.enhancedBadges.length} unlocked
               </span>
             </div>
@@ -1575,24 +1575,24 @@ export function DashboardPage({
               {metrics.enhancedBadges.map((badge) => (
                 <div
                   key={badge.id}
-                  className={`rounded-2xl border p-4 transition-colors ${
+                  className={`rounded-xl border p-4 transition-colors ${
                     badge.unlocked
-                      ? 'border-emerald-500/45 bg-[#101a2b]'
-                      : 'border-[#1e2f4d] bg-[#101a2b]/65'
+                      ? '-[#34D399]/45 bg-[#1A1A1A]'
+                      : 'border-[#2E2E2E] bg-[#1A1A1A]/65'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="text-sm font-semibold text-white">{badge.title}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                      <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                         {badge.description}
                       </p>
                     </div>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                         badge.unlocked
-                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
-                          : 'border-[#1e2f4d] bg-[#080e1b] text-slate-500'
+                          ? '-[#34D399]/40 -[#34D399]/15 text-[#34D399]'
+                          : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
                       }`}
                     >
                       {badge.unlocked ? (
@@ -1606,17 +1606,17 @@ export function DashboardPage({
                   <div className="mt-3 flex items-center justify-between text-[11px] tabular-nums">
                     <span
                       className={
-                        badge.unlocked ? 'text-emerald-400 font-semibold' : 'text-slate-400'
+                        badge.unlocked ? 'text-[#34D399] font-semibold' : 'text-[#A8A29E]'
                       }
                     >
                       {badge.unlocked ? 'Unlocked' : badge.progressLabel}
                     </span>
-                    <span className="text-slate-400">{badge.progressPercent}%</span>
+                    <span className="text-[#A8A29E]">{badge.progressPercent}%</span>
                   </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2944]">
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#2E2E2E]">
                     <div
                       className={`h-full rounded-full transition-transform duration-300 origin-left ${
-                        badge.unlocked ? 'bg-emerald-400' : 'bg-[#22d3ee]/50'
+                        badge.unlocked ? '-[#34D399]' : 'bg-[#34D399]/50'
                       }`}
                       style={{ transform: `scaleX(${badge.progressPercent / 100})` }}
                     />
@@ -1642,7 +1642,7 @@ export function DashboardPage({
               <div
                 role="tablist"
                 aria-label="Filter recent activity"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1e2f4d] bg-[#0b1322] p-1"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1"
               >
                 {(
                   [
@@ -1660,10 +1660,10 @@ export function DashboardPage({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActivityFilter(tab.id)}
-                      className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] ${
+                      className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                         isActive
-                          ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                          : 'text-slate-300 hover:text-white hover:bg-[#101a2b]'
+                          ? 'bg-[#34D399] text-[#111111] font-semibold'
+                          : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
                       }`}
                     >
                       {tab.label}
@@ -1673,9 +1673,9 @@ export function DashboardPage({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#1e2f4d] bg-[#101a2b] overflow-hidden">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] overflow-hidden">
               {filteredActivity.length > 0 ? (
-                <ul className="divide-y divide-[#1e2f4d]">
+                <ul className="divide-y divide-[#2E2E2E]">
                   {filteredActivity.slice(0, 8).map((item) => {
                     const Icon = getActivityIcon(item.category);
                     const isChallenge =
@@ -1690,21 +1690,21 @@ export function DashboardPage({
                         <span
                           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                             isChallenge
-                              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-400'
-                              : 'border-[#22d3ee]/30 bg-[#22d3ee]/10 text-[#22d3ee]'
+                              ? '-[#34D399]/35 -[#34D399]/10 text-[#34D399]'
+                              : 'border-[#34D399]/30 bg-[#34D399]/10 text-[#34D399]'
                           }`}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm text-slate-100 leading-snug">{item.label}</p>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-slate-400 tabular-nums">
+                          <p className="text-sm text-[#F5F5F4] leading-snug">{item.label}</p>
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-[#A8A29E] tabular-nums">
                             <span>{item.source ?? getActivityCategoryLabel(item.category)}</span>
                             <span aria-hidden="true">·</span>
                             <span>{formatActivityTime(item.timestamp)}</span>
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-emerald-400 tabular-nums shrink-0 whitespace-nowrap mt-0.5">
+                        <span className="text-xs font-semibold text-[#34D399] tabular-nums shrink-0 whitespace-nowrap mt-0.5">
                           +{item.xpDelta} XP
                         </span>
                       </li>
@@ -1713,7 +1713,7 @@ export function DashboardPage({
                 </ul>
               ) : (
                 <div className="px-6 py-12 text-center">
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#1e2f4d] bg-[#080e1b] text-[#22d3ee]">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#2E2E2E] bg-[#111111] text-[#34D399]">
                     <BookOpen className="h-5 w-5" />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-white">
@@ -1721,7 +1721,7 @@ export function DashboardPage({
                       ? 'No learning activity yet'
                       : 'No matching activity in this filter'}
                   </p>
-                  <p className="mt-1.5 text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
+                  <p className="mt-1.5 text-xs text-[#A8A29E] max-w-xs mx-auto leading-relaxed">
                     {metrics.activityFeed.length === 0
                       ? 'Complete a guided lesson, solve a lab, or capture a CTF flag to record your progress here.'
                       : 'Try selecting All to view your full recent history.'}
@@ -1732,14 +1732,14 @@ export function DashboardPage({
                         <button
                           type="button"
                           onClick={onOpenCourses}
-                          className="rounded-lg bg-[#22d3ee] px-4 py-2 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+                          className="rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                         >
                           Browse Courses
                         </button>
                         <button
                           type="button"
                           onClick={onOpenCtf}
-                          className="rounded-lg border border-[#28426e] bg-[#080e1b] px-4 py-2 text-xs font-medium text-slate-200 hover:border-[#22d3ee]/60 transition-colors cursor-pointer"
+                          className="rounded-lg border border-[#2E2E2E] bg-[#111111] px-4 py-2 text-xs font-medium text-[#F5F5F4] hover:border-[#34D399]/60 transition-colors cursor-pointer"
                         >
                           Open CTF Arena
                         </button>
@@ -1748,7 +1748,7 @@ export function DashboardPage({
                       <button
                         type="button"
                         onClick={() => setActivityFilter('all')}
-                        className="rounded-lg bg-[#22d3ee] px-4 py-2 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+                        className="rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                       >
                         Show All Activity
                       </button>
@@ -1774,7 +1774,7 @@ export function DashboardPage({
               <div
                 role="tablist"
                 aria-label="Sort leaderboard"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1e2f4d] bg-[#0b1322] p-1"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1"
               >
                 {(
                   [
@@ -1790,10 +1790,10 @@ export function DashboardPage({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setLeaderboardSort(tab.id)}
-                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee] ${
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                         isActive
-                          ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                          : 'text-slate-300 hover:text-white hover:bg-[#101a2b]'
+                          ? 'bg-[#34D399] text-[#111111] font-semibold'
+                          : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
                       }`}
                     >
                       {tab.label}
@@ -1803,16 +1803,16 @@ export function DashboardPage({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#1e2f4d] bg-[#101a2b] overflow-hidden">
-              <div className="flex items-center justify-between border-b border-[#1e2f4d] px-5 py-3 text-xs text-slate-400">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] overflow-hidden">
+              <div className="flex items-center justify-between border-b border-[#2E2E2E] px-5 py-3 text-xs text-[#A8A29E]">
                 <span>Demo student rankings · your rank updates live</span>
-                <span className="font-semibold text-[#22d3ee] tabular-nums">
+                <span className="font-semibold text-[#34D399] tabular-nums">
                   Your rank: #{currentRank}
                 </span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-[#1e2f4d] text-xs text-slate-400">
+                  <thead className="border-b border-[#2E2E2E] text-xs text-[#A8A29E]">
                     <tr>
                       <th className="py-2.5 pl-5 pr-2 font-medium w-12">#</th>
                       <th className="py-2.5 px-2 font-medium">Student</th>
@@ -1825,13 +1825,13 @@ export function DashboardPage({
                       <th className="py-2.5 pl-2 pr-5 font-medium text-right">XP</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1e2f4d] tabular-nums">
+                  <tbody className="divide-y divide-[#2E2E2E] tabular-nums">
                     {leaderboard.map((entry) => (
                       <tr
                         key={entry.id}
                         className={
                           entry.isCurrentUser
-                            ? 'bg-[#22d3ee]/10'
+                            ? 'bg-[#34D399]/10'
                             : 'hover:bg-[#142238] transition-colors'
                         }
                       >
@@ -1839,10 +1839,10 @@ export function DashboardPage({
                           <span
                             className={
                               entry.rank === 1
-                                ? 'text-amber-300'
+                                ? 'text-[#FBBF24]'
                                 : entry.rank <= 3
-                                  ? 'text-[#22d3ee]'
-                                  : 'text-slate-400'
+                                  ? 'text-[#34D399]'
+                                  : 'text-[#A8A29E]'
                             }
                           >
                             {entry.rank}
@@ -1852,26 +1852,26 @@ export function DashboardPage({
                           <div className="flex items-center gap-2 min-w-0">
                             <span
                               className={`font-semibold truncate ${
-                                entry.isCurrentUser ? 'text-[#22d3ee]' : 'text-white'
+                                entry.isCurrentUser ? 'text-[#34D399]' : 'text-white'
                               }`}
                             >
                               {entry.name}
                               {entry.isCurrentUser ? ' (You)' : ''}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-400 truncate">
+                          <p className="text-xs text-[#A8A29E] truncate">
                             @{entry.handle} · {entry.specialty}
                           </p>
                         </td>
-                        <td className="py-3 px-2 text-right text-slate-300 hidden sm:table-cell">
+                        <td className="py-3 px-2 text-right text-[#A8A29E] hidden sm:table-cell">
                           {entry.solvedCount}
                         </td>
-                        <td className="py-3 px-2 text-right text-slate-300 hidden sm:table-cell">
+                        <td className="py-3 px-2 text-right text-[#A8A29E] hidden sm:table-cell">
                           {entry.streakDays}d
                         </td>
                         <td
                           className={`py-3 pl-2 pr-5 text-right font-semibold whitespace-nowrap ${
-                            entry.isCurrentUser ? 'text-[#22d3ee]' : 'text-white'
+                            entry.isCurrentUser ? 'text-[#34D399]' : 'text-white'
                           }`}
                         >
                           {entry.xp.toLocaleString()} XP

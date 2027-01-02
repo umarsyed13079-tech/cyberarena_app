@@ -249,15 +249,15 @@ export function AcademyToolkitView({
   return (
     <div className="space-y-6">
       {/* Safety Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-500/25 bg-[#0b1424] px-5 py-3.5">
-        <div className="flex items-center gap-2.5 text-xs text-slate-300">
-          <Lock className="h-4 w-4 text-emerald-400 shrink-0" />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#34D399]/25 bg-[#1A1A1A] px-5 py-3.5">
+        <div className="flex items-center gap-2.5 text-xs text-[#A8A29E]">
+          <Lock className="h-4 w-4 text-[#34D399] shrink-0" />
           <span>
             <strong className="text-white">Simulated Security Suite:</strong> Strictly restricted to
-            internal <code className="text-cyan-300">*.cyberarena.lab</code> sandbox apps. No external traffic is ever sent.
+            internal <code className="text-[#34D399]">*.cyberarena.lab</code> sandbox apps. No external traffic is ever sent.
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#34D399]">
           <ShieldCheck className="h-3.5 w-3.5" />
           Sandbox Locked
         </span>
@@ -280,8 +280,8 @@ export function AcademyToolkitView({
             onClick={() => setTab(id)}
             className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
               tab === id
-                ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200 shadow-[0_0_20px_-8px_rgba(34,211,238,0.65)]'
-                : 'border-[#1d3356] bg-[#0b1424] text-slate-400 hover:text-white'
+                ? 'border-[#34D399] bg-[#34D399]/15 text-[#34D399]'
+                : 'border-[#2E2E2E] bg-[#1A1A1A] text-[#A8A29E] hover:text-white'
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -293,7 +293,7 @@ export function AcademyToolkitView({
       {/* PROXY */}
       {tab === 'proxy' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-5 rounded-2xl border border-cyan-500/20 bg-[#0b1424] overflow-hidden">
+          <div className="lg:col-span-5 rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
               <span className="text-xs font-bold text-white uppercase tracking-wider">HTTP History</span>
               <button
@@ -301,8 +301,8 @@ export function AcademyToolkitView({
                 onClick={() => setInterceptOn((prev) => !prev)}
                 className={`rounded-md px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer ${
                   interceptOn
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                    : 'bg-slate-800 text-slate-400'
+                    ? '-[#34D399]/20 text-[#34D399] border -[#34D399]/40'
+                    : 'bg-[#1A1A1A] text-[#A8A29E]'
                 }`}
               >
                 Intercept: {interceptOn ? 'ON' : 'OFF'}
@@ -315,23 +315,23 @@ export function AcademyToolkitView({
                   type="button"
                   onClick={() => setSelectedTxId(tx.id)}
                   className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs transition-colors cursor-pointer ${
-                    selectedTx?.id === tx.id ? 'bg-cyan-500/12' : 'hover:bg-white/[0.03]'
+                    selectedTx?.id === tx.id ? 'bg-[#34D399]/12' : 'hover:bg-white/[0.03]'
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-100 truncate" style={{ fontFamily: 'var(--font-mono)' }}>
-                      <span className="text-cyan-300 mr-1.5">{tx.method}</span>
+                    <p className="font-semibold text-[#F5F5F4] truncate" style={{ fontFamily: 'var(--font-mono)' }}>
+                      <span className="text-[#34D399] mr-1.5">{tx.method}</span>
                       {tx.path}
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-[11px] text-[#A8A29E] truncate">
                       {tx.host} · {tx.timestamp}
                     </p>
                   </div>
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-bold tabular-nums shrink-0 ${
                       tx.statusCode < 300
-                        ? 'bg-emerald-500/15 text-emerald-300'
-                        : 'bg-amber-500/15 text-amber-300'
+                        ? '-[#34D399]/15 text-[#34D399]'
+                        : '-[#FBBF24]/15 text-[#FBBF24]'
                     }`}
                   >
                     {tx.statusCode}
@@ -341,7 +341,7 @@ export function AcademyToolkitView({
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-cyan-500/20 bg-[#070f1f] p-5 space-y-4">
+          <div className="lg:col-span-7 rounded-xl border border-[#34D399]/20 bg-[#111111] p-5 space-y-4">
             {selectedTx ? (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -358,22 +358,22 @@ export function AcademyToolkitView({
                       setRepOrigin(selectedTx.requestHeaders.Origin ?? '');
                       setTab('repeater');
                     }}
-                    className="rounded-lg bg-purple-500/20 border border-purple-400/40 px-3 py-1 text-xs font-bold text-purple-200 hover:bg-purple-500/30 cursor-pointer"
+                    className="rounded-lg bg-[#34D399]/20 border border-[#2E2E2E]/40 px-3 py-1 text-xs font-bold text-[#34D399] hover:bg-[#34D399]/30 cursor-pointer"
                   >
                     Send to Repeater →
                   </button>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-cyan-300 mb-1.5">Request</p>
-                  <pre className="overflow-x-auto rounded-xl bg-[#040812] p-3.5 text-xs text-slate-200 border border-[#1d3356]" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <p className="text-[11px] font-semibold text-[#34D399] mb-1.5">Request</p>
+                  <pre className="overflow-x-auto rounded-xl bg-[#111111] p-3.5 text-xs text-[#F5F5F4] border border-[#2E2E2E]" style={{ fontFamily: 'var(--font-mono)' }}>
 {`${selectedTx.method} ${selectedTx.path} HTTP/1.1\n${Object.entries(selectedTx.requestHeaders)
   .map(([k, v]) => `${k}: ${v}`)
   .join('\n')}${selectedTx.requestBody ? `\n\n${selectedTx.requestBody}` : ''}`}
                   </pre>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-emerald-300 mb-1.5">Response</p>
-                  <pre className="overflow-x-auto rounded-xl bg-[#040812] p-3.5 text-xs text-cyan-100 border border-[#1d3356]" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <p className="text-[11px] font-semibold text-[#34D399] mb-1.5">Response</p>
+                  <pre className="overflow-x-auto rounded-xl bg-[#111111] p-3.5 text-xs text-[#F5F5F4] border border-[#2E2E2E]" style={{ fontFamily: 'var(--font-mono)' }}>
 {`HTTP/1.1 ${selectedTx.statusCode} ${selectedTx.statusText}\n${Object.entries(selectedTx.responseHeaders)
   .map(([k, v]) => `${k}: ${v}`)
   .join('\n')}\n\n${selectedTx.responseBody}`}
@@ -381,7 +381,7 @@ export function AcademyToolkitView({
                 </div>
               </>
             ) : (
-              <p className="text-sm text-slate-400">Interact with any simulated app to capture traffic.</p>
+              <p className="text-sm text-[#A8A29E]">Interact with any simulated app to capture traffic.</p>
             )}
           </div>
         </div>
@@ -390,13 +390,13 @@ export function AcademyToolkitView({
       {/* REPEATER */}
       {tab === 'repeater' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="rounded-2xl border border-cyan-500/20 bg-[#0b1424] p-5 space-y-3">
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-5 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Request Editor</h3>
             <div className="grid grid-cols-3 gap-2">
               <select
                 value={repMethod}
                 onChange={(e) => setRepMethod(e.target.value as 'GET' | 'POST' | 'PATCH')}
-                className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-cyan-300 font-bold"
+                className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-[#34D399] font-bold"
               >
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -405,7 +405,7 @@ export function AcademyToolkitView({
               <select
                 value={repHost}
                 onChange={(e) => setRepHost(e.target.value)}
-                className="col-span-2 rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
               >
                 {INTERNAL_HOSTS.map((h) => (
                   <option key={h} value={h}>
@@ -419,7 +419,7 @@ export function AcademyToolkitView({
               value={repPath}
               onChange={(e) => setRepPath(e.target.value)}
               placeholder="/api/store/config?debug=true"
-              className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
             <input
@@ -427,7 +427,7 @@ export function AcademyToolkitView({
               value={repOrigin}
               onChange={(e) => setRepOrigin(e.target.value)}
               placeholder="Origin header (e.g. https://evil-demo.example)"
-              className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
             <textarea
@@ -435,29 +435,29 @@ export function AcademyToolkitView({
               onChange={(e) => setRepBody(e.target.value)}
               rows={4}
               placeholder='Optional request body (e.g. {"username":"secops_maya"})'
-              className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] p-3 text-xs text-white"
+              className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
             <button
               type="button"
               onClick={handleSendRepeater}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-xs font-bold text-[#040812] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-xs font-bold text-[#111111] cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               Send Simulated Request
             </button>
           </div>
 
-          <div className="rounded-2xl border border-cyan-500/20 bg-[#070f1f] p-5">
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#111111] p-5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-3">Response</h3>
             {repResponse ? (
-              <pre className="overflow-x-auto rounded-xl bg-[#040812] p-4 text-xs text-cyan-100 border border-[#1d3356] min-h-[240px]" style={{ fontFamily: 'var(--font-mono)' }}>
+              <pre className="overflow-x-auto rounded-xl bg-[#111111] p-4 text-xs text-[#F5F5F4] border border-[#2E2E2E] min-h-[240px]" style={{ fontFamily: 'var(--font-mono)' }}>
 {`HTTP/1.1 ${repResponse.statusCode} ${repResponse.statusText}\n${Object.entries(repResponse.headers)
   .map(([k, v]) => `${k}: ${v}`)
   .join('\n')}\n\n${repResponse.body}`}
               </pre>
             ) : (
-              <p className="text-sm text-slate-400">Click Send to inspect simulated status codes, headers, and bodies.</p>
+              <p className="text-sm text-[#A8A29E]">Click Send to inspect simulated status codes, headers, and bodies.</p>
             )}
           </div>
         </div>
@@ -465,12 +465,12 @@ export function AcademyToolkitView({
 
       {/* INTRUDER */}
       {tab === 'intruder' && (
-        <div className="rounded-2xl border border-cyan-500/20 bg-[#0b1424] p-5 space-y-4">
+        <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <select
               value={intruderHost}
               onChange={(e) => setIntruderHost(e.target.value)}
-              className="rounded-xl border border-[#1d3356] bg-[#060b16] px-3 py-2 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] px-3 py-2 text-xs text-white"
             >
               {INTERNAL_HOSTS.map((h) => (
                 <option key={h} value={h}>
@@ -482,23 +482,23 @@ export function AcademyToolkitView({
               type="text"
               value={intruderPath}
               onChange={(e) => setIntruderPath(e.target.value)}
-              className="sm:col-span-2 rounded-xl border border-[#1d3356] bg-[#060b16] px-3.5 py-2 text-xs text-white"
+              className="sm:col-span-2 rounded-xl border border-[#2E2E2E] bg-[#111111] px-3.5 py-2 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
           </div>
           <button
             type="button"
             onClick={handleRunIntruder}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-400 px-5 py-2.5 text-xs font-bold text-[#040812] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#34D399] hover:bg-[#6EE7B7] px-5 py-2.5 text-xs font-bold text-[#111111] cursor-pointer"
           >
             <Play className="h-3.5 w-3.5" />
             Run Safe Educational Payload Set ({SAFE_PAYLOAD_LIST.length} variations)
           </button>
 
           {intruderResults.length > 0 && (
-            <div className="overflow-x-auto rounded-xl border border-[#1d3356]">
+            <div className="overflow-x-auto rounded-xl border border-[#2E2E2E]">
               <table className="w-full text-left text-xs tabular-nums">
-                <thead className="bg-[#060b16] text-slate-400 uppercase text-[10px]">
+                <thead className="bg-[#111111] text-[#A8A29E] uppercase text-[10px]">
                   <tr>
                     <th className="px-4 py-2.5">Payload</th>
                     <th className="px-4 py-2.5">Status</th>
@@ -508,17 +508,17 @@ export function AcademyToolkitView({
                 </thead>
                 <tbody className="divide-y divide-white/[0.05]">
                   {intruderResults.map((r) => (
-                    <tr key={r.payload} className={r.match ? 'bg-emerald-500/[0.08]' : ''}>
-                      <td className="px-4 py-2.5 text-cyan-200" style={{ fontFamily: 'var(--font-mono)' }}>
+                    <tr key={r.payload} className={r.match ? '-[#34D399]/[0.08]' : ''}>
+                      <td className="px-4 py-2.5 text-[#34D399]" style={{ fontFamily: 'var(--font-mono)' }}>
                         {r.payload}
                       </td>
-                      <td className="px-4 py-2.5 text-slate-200">{r.status}</td>
-                      <td className="px-4 py-2.5 text-slate-300">{r.length} B</td>
+                      <td className="px-4 py-2.5 text-[#F5F5F4]">{r.status}</td>
+                      <td className="px-4 py-2.5 text-[#A8A29E]">{r.length} B</td>
                       <td className="px-4 py-2.5">
                         {r.match ? (
-                          <span className="font-bold text-emerald-300">Interesting</span>
+                          <span className="font-bold text-[#34D399]">Interesting</span>
                         ) : (
-                          <span className="text-slate-500">Baseline</span>
+                          <span className="text-[#A8A29E]">Baseline</span>
                         )}
                       </td>
                     </tr>
@@ -532,12 +532,12 @@ export function AcademyToolkitView({
 
       {/* DECODER */}
       {tab === 'decoder' && (
-        <div className="rounded-2xl border border-cyan-500/20 bg-[#0b1424] p-5 space-y-4">
+        <div className="rounded-xl border border-[#34D399]/20 bg-[#1A1A1A] p-5 space-y-4">
           <textarea
             value={decInput}
             onChange={(e) => setDecInput(e.target.value)}
             rows={3}
-            className="w-full rounded-xl border border-[#1d3356] bg-[#060b16] p-3 text-xs text-white"
+            className="w-full rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
             style={{ fontFamily: 'var(--font-mono)' }}
           />
           <div className="flex flex-wrap gap-2">
@@ -555,13 +555,13 @@ export function AcademyToolkitView({
                 key={id}
                 type="button"
                 onClick={() => runDecoder(id)}
-                className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 cursor-pointer"
+                className="rounded-lg border border-[#34D399]/35 bg-[#34D399]/10 px-3 py-1.5 text-xs font-semibold text-[#34D399] hover:bg-[#34D399]/20 cursor-pointer"
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-[#1d3356] bg-[#040812] p-3.5 text-xs text-emerald-200 break-all min-h-[72px]" style={{ fontFamily: 'var(--font-mono)' }}>
+          <div className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3.5 text-xs text-[#34D399] break-all min-h-[72px]" style={{ fontFamily: 'var(--font-mono)' }}>
             {decOutput || 'Select an encoding or decoding transform above.'}
           </div>
         </div>
@@ -575,19 +575,19 @@ export function AcademyToolkitView({
               value={cmpLeft}
               onChange={(e) => setCmpLeft(e.target.value)}
               rows={4}
-              className="rounded-xl border border-[#1d3356] bg-[#060b16] p-3 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
             <textarea
               value={cmpRight}
               onChange={(e) => setCmpRight(e.target.value)}
               rows={4}
-              className="rounded-xl border border-[#1d3356] bg-[#060b16] p-3 text-xs text-white"
+              className="rounded-xl border border-[#2E2E2E] bg-[#111111] p-3 text-xs text-white"
               style={{ fontFamily: 'var(--font-mono)' }}
             />
           </div>
-          <div className="rounded-2xl border border-cyan-500/20 bg-[#040812] p-4 space-y-1.5 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
-            <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-2">Line-by-Line Diff</p>
+          <div className="rounded-xl border border-[#34D399]/20 bg-[#111111] p-4 space-y-1.5 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>
+            <p className="text-[10px] uppercase tracking-wider text-[#A8A29E] mb-2">Line-by-Line Diff</p>
             {Array.from({ length: maxLines }).map((_, i) => {
               const l = leftLines[i] ?? '';
               const r = rightLines[i] ?? '';
@@ -596,7 +596,7 @@ export function AcademyToolkitView({
                 <div
                   key={i}
                   className={`grid grid-cols-2 gap-3 rounded px-2 py-1 ${
-                    same ? 'text-slate-400' : 'bg-amber-500/15 text-amber-200 border border-amber-400/25'
+                    same ? 'text-[#A8A29E]' : '-[#FBBF24]/15 -[#FBBF24] border -[#FBBF24]/25'
                   }`}
                 >
                   <span className="truncate">{l || '∅'}</span>

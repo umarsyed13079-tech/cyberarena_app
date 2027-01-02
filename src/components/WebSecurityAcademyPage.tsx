@@ -68,12 +68,12 @@ export function WebSecurityAcademyPage({ academy }: WebSecurityAcademyPageProps)
   };
 
   return (
-    <div className="min-h-screen bg-[#060b16] text-slate-100 pb-24">
+    <div className="min-h-screen bg-[#111111] text-[#F5F5F4] pb-24">
       {/* Academy Header Banner */}
-      <section className="relative overflow-hidden border-b border-cyan-500/20 bg-gradient-to-b from-[#0b162a] to-[#060b16]">
+      <section className="relative overflow-hidden border-b border-[#34D399]/20 bg-gradient-to-b from-[#0b162a] to-[#111111]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-purple-600/15 blur-3xl" />
-          <div className="absolute left-1/4 bottom-0 h-64 w-64 rounded-full bg-cyan-500/12 blur-3xl" />
+          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-[#34D399]/15 hidden" />
+          <div className="absolute left-1/4 bottom-0 h-64 w-64 rounded-full bg-[#34D399]/12 hidden" />
           <div className="arena-grid-bg absolute inset-0 opacity-45" />
         </div>
 
@@ -81,7 +81,7 @@ export function WebSecurityAcademyPage({ academy }: WebSecurityAcademyPageProps)
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#34D399]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 <ShieldCheck className="h-4 w-4" />
@@ -96,12 +96,12 @@ export function WebSecurityAcademyPage({ academy }: WebSecurityAcademyPageProps)
             </div>
 
             <div className="flex items-center gap-3 text-xs tabular-nums">
-              <div className="rounded-xl border border-cyan-400/30 bg-[#0b1424]/90 px-4 py-2">
-                <span className="text-slate-400">Tier: </span>
-                <strong className="text-cyan-300">{academy.derived.currentSkillLevel}</strong>
+              <div className="rounded-xl border border-[#34D399]/30 bg-[#1A1A1A]/90 px-4 py-2">
+                <span className="text-[#A8A29E]">Tier: </span>
+                <strong className="text-[#34D399]">{academy.derived.currentSkillLevel}</strong>
               </div>
-              <div className="rounded-xl border border-purple-400/30 bg-[#0b1424]/90 px-4 py-2">
-                <span className="text-slate-400">XP: </span>
+              <div className="rounded-xl border border-[#2E2E2E]/30 bg-[#1A1A1A]/90 px-4 py-2">
+                <span className="text-[#A8A29E]">XP: </span>
                 <strong className="text-white">{academy.derived.totalAcademyXp.toLocaleString()}</strong>
               </div>
             </div>
@@ -124,8 +124,8 @@ export function WebSecurityAcademyPage({ academy }: WebSecurityAcademyPageProps)
                   }}
                   className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
-                      ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200 shadow-[0_0_20px_-8px_rgba(34,211,238,0.65)]'
-                      : 'border-white/[0.06] bg-[#0b1424]/80 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                      ? 'border-[#34D399] bg-[#34D399]/15 text-[#34D399]'
+                      : 'border-white/[0.06] bg-[#1A1A1A]/80 text-[#A8A29E] hover:border-[#34D399]/40 hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />

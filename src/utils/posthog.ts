@@ -96,6 +96,12 @@ function resolveValidHost(candidate: string): string {
   try {
     const parsed = new URL(candidate);
     if (parsed.protocol !== 'https:') return DEFAULT_POSTHOG_HOST;
+    if (parsed.origin === 'https://us.posthog.com' || parsed.origin === 'https://app.posthog.com') {
+      return 'https://us.i.posthog.com';
+    }
+    if (parsed.origin === 'https://eu.posthog.com') {
+      return 'https://eu.i.posthog.com';
+    }
     return parsed.origin;
   } catch {
     return DEFAULT_POSTHOG_HOST;

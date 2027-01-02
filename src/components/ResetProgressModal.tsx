@@ -87,11 +87,11 @@ export function ResetProgressModal({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-rose-500/40 bg-[#080e1b] p-6 shadow-2xl shadow-black/80"
+        className="w-full max-w-md rounded-xl border -[#F87171]/40 bg-[#111111] p-6 shadow-2xl shadow-black/80"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border -[#F87171]/40 -[#F87171]/15 text-[#F87171]">
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2
@@ -106,23 +106,23 @@ export function ResetProgressModal({
             type="button"
             onClick={onCancel}
             aria-label="Cancel and close reset confirmation"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1c2e4d] text-slate-400 hover:text-white hover:border-cyan-400/50 transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2E2E2E] text-[#A8A29E] hover:text-white hover:border-[#34D399]/50 transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p id={descriptionId} className="mt-4 text-sm leading-relaxed text-slate-300">
+        <p id={descriptionId} className="mt-4 text-sm leading-relaxed text-[#A8A29E]">
           {description}
         </p>
 
         {statsLabel && (
-          <div className="mt-3 rounded-lg border border-rose-500/25 bg-rose-950/20 px-3.5 py-2.5 text-xs font-medium text-rose-100 tabular-nums">
+          <div className="mt-3 rounded-lg border -[#F87171]/25 bg-[#1A1A1A]/20 px-3.5 py-2.5 text-xs font-medium text-[#F5F5F4] tabular-nums">
             {statsLabel}
           </div>
         )}
 
-        <p className="mt-3 text-xs text-slate-400">
+        <p className="mt-3 text-xs text-[#A8A29E]">
           Tip: You can export a JSON backup from Account Settings → Data before resetting.
         </p>
 
@@ -131,14 +131,14 @@ export function ResetProgressModal({
             ref={cancelBtnRef}
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#1c2e4d] bg-[#101a2b] px-4 text-sm font-medium text-slate-200 hover:text-white hover:border-cyan-400/40 transition-colors cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-sm font-medium text-[#F5F5F4] hover:text-white hover:border-[#34D399]/40 transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-rose-500 px-4 text-sm font-semibold text-white hover:bg-rose-400 transition-colors cursor-pointer"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl -[#F87171] px-4 text-sm font-semibold text-white hover:-[#F87171] transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>{confirmLabel}</span>

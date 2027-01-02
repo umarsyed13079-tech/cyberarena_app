@@ -72,9 +72,9 @@ function getCategoryIcon(category: CtfArenaCategory) {
 }
 
 const DIFFICULTY_STYLES: Record<CtfArenaDifficulty, string> = {
-  Easy: 'text-emerald-300',
-  Medium: 'text-amber-300',
-  Hard: 'text-rose-300',
+  Easy: 'text-[#34D399]',
+  Medium: 'text-[#FBBF24]',
+  Hard: 'text-[#F87171]',
 };
 
 function formatSolvedDate(iso?: string): string {
@@ -290,18 +290,18 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
   };
 
   return (
-    <div className="bg-[#080e1b] min-h-[calc(100vh-4rem)]">
+    <div className="bg-[#111111] min-h-[calc(100vh-4rem)]">
       {/* Header Banner */}
-      <section className="relative overflow-hidden border-b border-[#1c2e4d] bg-gradient-to-b from-[#0b152a] to-[#080e1b]">
+      <section className="relative overflow-hidden border-b border-[#2E2E2E] bg-gradient-to-b from-[#1A1A1A] to-[#111111]">
         <div className="arena-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -top-24 right-8 h-72 w-72 rounded-full bg-[#22d3ee]/10 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-8 h-72 w-72 rounded-full bg-[#34D399]/10 hidden"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-12 pb-10 sm:pt-14 sm:pb-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium tracking-wide text-[#22d3ee]">
+              <p className="text-sm font-medium tracking-wide text-[#34D399]">
                 Simulated Cyber Range · CYBERARENA Flags
               </p>
               <h1
@@ -310,7 +310,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               >
                 CTF Challenge Arena
               </h1>
-              <p className="mt-3.5 text-base sm:text-lg leading-relaxed text-slate-300">
+              <p className="mt-3.5 text-base sm:text-lg leading-relaxed text-[#A8A29E]">
                 Sharpen defensive instincts across Linux, Networking, Web Security, Cryptography,
                 and Digital Forensics inside 12 browser-safe training rooms.
               </p>
@@ -320,7 +320,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               <button
                 type="button"
                 onClick={() => setResetConfirmOpen((prev) => !prev)}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#1c2e4d] bg-[#101a2b] px-4 text-xs font-medium text-slate-300 hover:border-rose-400/50 hover:text-rose-200 transition-colors cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] px-4 text-xs font-medium text-[#A8A29E] hover:-[#F87171]/50 hover:text-[#F87171] transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset Progress</span>
@@ -340,9 +340,9 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
 
           {/* KPI Progress Strip */}
           <dl className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-            <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b]/95 p-5">
-              <dt className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Flag className="h-3.5 w-3.5 text-[#22d3ee]" />
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+              <dt className="text-xs text-[#A8A29E] flex items-center gap-1.5">
+                <Flag className="h-3.5 w-3.5 text-[#34D399]" />
                 <span>Flags Captured</span>
               </dt>
               <dd
@@ -350,30 +350,30 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {solvedChallenges.length}
-                <span className="text-sm font-normal text-slate-500">
+                <span className="text-sm font-normal text-[#A8A29E]">
                   /{CTF_ARENA_CHALLENGES.length}
                 </span>
               </dd>
-              <p className="mt-0.5 text-xs text-emerald-300">{overallPercent}% complete</p>
+              <p className="mt-0.5 text-xs text-[#34D399]">{overallPercent}% complete</p>
             </div>
 
-            <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b]/95 p-5">
-              <dt className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Flame className="h-3.5 w-3.5 text-[#22d3ee]" />
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+              <dt className="text-xs text-[#A8A29E] flex items-center gap-1.5">
+                <Flame className="h-3.5 w-3.5 text-[#34D399]" />
                 <span>CTF XP Earned</span>
               </dt>
               <dd
-                className="mt-1.5 text-2xl font-bold text-[#22d3ee]"
+                className="mt-1.5 text-2xl font-bold text-[#34D399]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {earnedXp}
               </dd>
-              <p className="mt-0.5 text-xs text-slate-400">of {TOTAL_CTF_ARENA_XP} XP available</p>
+              <p className="mt-0.5 text-xs text-[#A8A29E]">of {TOTAL_CTF_ARENA_XP} XP available</p>
             </div>
 
-            <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b]/95 p-5">
-              <dt className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Trophy className="h-3.5 w-3.5 text-[#22d3ee]" />
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+              <dt className="text-xs text-[#A8A29E] flex items-center gap-1.5">
+                <Trophy className="h-3.5 w-3.5 text-[#34D399]" />
                 <span>Demo Rank</span>
               </dt>
               <dd
@@ -382,14 +382,14 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               >
                 #{currentUserRank}
               </dd>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-[#A8A29E]">
                 of {leaderboardEntries.length} profiles
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b]/95 p-5">
-              <dt className="text-xs text-slate-400 flex items-center gap-1.5">
-                <Award className="h-3.5 w-3.5 text-[#22d3ee]" />
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
+              <dt className="text-xs text-[#A8A29E] flex items-center gap-1.5">
+                <Award className="h-3.5 w-3.5 text-[#34D399]" />
                 <span>Arena Badges</span>
               </dt>
               <dd
@@ -397,9 +397,9 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 {unlockedBadgesCount}
-                <span className="text-sm font-normal text-slate-500">/{badges.length}</span>
+                <span className="text-sm font-normal text-[#A8A29E]">/{badges.length}</span>
               </dd>
-              <p className="mt-0.5 text-xs text-slate-400">achievements unlocked</p>
+              <p className="mt-0.5 text-xs text-[#A8A29E]">achievements unlocked</p>
             </div>
           </dl>
 
@@ -407,7 +407,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
           <div
             role="tablist"
             aria-label="CTF Arena sections"
-            className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#1c2e4d] bg-[#040812] p-1"
+            className="mt-8 inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#2E2E2E] bg-[#111111] p-1"
           >
             {(
               [
@@ -426,8 +426,8 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                   onClick={() => setActiveTab(id)}
                   className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-[#101a2b]'
+                      ? 'bg-[#34D399] text-[#111111] font-semibold'
+                      : 'text-[#A8A29E] hover:text-white hover:bg-[#1A1A1A]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -444,16 +444,16 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
         {activeTab === 'challenges' && (
           <div className="space-y-8">
             {/* Overall + Category Progress Rail */}
-            <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b] p-5 sm:p-6">
+            <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="text-sm font-semibold text-white">Arena Completion</span>
-                <span className="text-xs font-semibold text-emerald-300 tabular-nums">
+                <span className="text-xs font-semibold text-[#34D399] tabular-nums">
                   {solvedChallenges.length} of {CTF_ARENA_CHALLENGES.length} solved ({overallPercent}%)
                 </span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#080e1b]">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#111111]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#22d3ee] to-emerald-400 transition-transform duration-300 origin-left"
+                  className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-emerald-400 transition-transform duration-300 origin-left"
                   style={{ transform: `scaleX(${overallPercent / 100})` }}
                 />
               </div>
@@ -470,22 +470,22 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                       }
                       className={`rounded-xl border p-3 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#22d3ee] bg-[#0b1930]'
-                          : 'border-[#1c2e4d] bg-[#080e1b] hover:border-[#22d3ee]/45'
+                          ? 'border-[#34D399] bg-[#0b1930]'
+                          : 'border-[#2E2E2E] bg-[#111111] hover:border-[#34D399]/45'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <Icon className="h-4 w-4 text-[#22d3ee] shrink-0" />
-                        <span className="text-[11px] text-slate-400 tabular-nums">
+                        <Icon className="h-4 w-4 text-[#34D399] shrink-0" />
+                        <span className="text-[11px] text-[#A8A29E] tabular-nums">
                           {stat.solved}/{stat.total}
                         </span>
                       </div>
                       <p className="mt-2 text-xs font-medium text-white truncate">
                         {stat.category}
                       </p>
-                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#101a2b]">
+                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[#1A1A1A]">
                         <div
-                          className="h-full rounded-full bg-[#22d3ee] transition-transform duration-300 origin-left"
+                          className="h-full rounded-full bg-[#34D399] transition-transform duration-300 origin-left"
                           style={{ transform: `scaleX(${stat.percent / 100})` }}
                         />
                       </div>
@@ -498,7 +498,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
             {/* Filter & Search Bar */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#1c2e4d] bg-[#101a2b] p-1">
+                <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1">
                   {(['all', ...CTF_ARENA_DIFFICULTIES] as const).map((diff) => {
                     const active = selectedDifficulty === diff;
                     return (
@@ -508,8 +508,8 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                         onClick={() => setSelectedDifficulty(diff)}
                         className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#22d3ee] text-[#080e1b] font-semibold'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#34D399] text-[#111111] font-semibold'
+                            : 'text-[#A8A29E] hover:text-white'
                         }`}
                       >
                         {diff === 'all' ? 'All Levels' : diff}
@@ -518,7 +518,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                   })}
                 </div>
 
-                <div className="inline-flex items-center gap-1 rounded-lg border border-[#1c2e4d] bg-[#101a2b] p-1">
+                <div className="inline-flex items-center gap-1 rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] p-1">
                   {(
                     [
                       { id: 'all', label: 'All' },
@@ -534,8 +534,8 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                         onClick={() => setStatusFilter(item.id)}
                         className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                           active
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#34D399] #111111]'
+                            : 'text-[#A8A29E] hover:text-white'
                         }`}
                       >
                         {item.label}
@@ -546,13 +546,13 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               </div>
 
               <div className="relative w-full lg:w-72">
-                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search rooms or codes..."
-                  className="min-h-[40px] w-full rounded-lg border border-[#1c2e4d] bg-[#101a2b] pl-9 pr-3.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/30"
+                  className="min-h-[40px] w-full rounded-lg border border-[#2E2E2E] bg-[#1A1A1A] pl-9 pr-3.5 text-xs sm:text-sm text-white placeholder:text-[#A8A29E] focus:border-[#34D399] focus:outline-none focus:ring-2 focus:ring-[#34D399]/30"
                 />
               </div>
             </div>
@@ -562,7 +562,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               selectedDifficulty !== 'all' ||
               statusFilter !== 'all' ||
               searchQuery.trim() !== '') && (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A8A29E]">
                 <span className="tabular-nums">
                   Showing {filteredChallenges.length} of {CTF_ARENA_CHALLENGES.length} rooms
                   {selectedCategory !== 'all' ? ` · ${selectedCategory}` : ''}
@@ -570,7 +570,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="font-medium text-[#22d3ee] hover:text-cyan-300 cursor-pointer"
+                  className="font-medium text-[#34D399] hover:text-[#34D399] cursor-pointer"
                 >
                   Clear filters
                 </button>
@@ -601,24 +601,24 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                           { oncePerSessionKey: challenge.id },
                         );
                       }}
-                      className={`arena-card-interactive group flex flex-col rounded-2xl border p-6 cursor-pointer transition-colors ${
+                      className={`arena-card-interactive group flex flex-col rounded-xl border p-6 cursor-pointer transition-colors ${
                         isSolved
-                          ? 'border-emerald-400/50 bg-[#0d1f26]'
-                          : 'border-[#1c2e4d] bg-[#101a2b]'
+                          ? '-[#34D399]/50 bg-[#0d1f26]'
+                          : 'border-[#2E2E2E] bg-[#1A1A1A]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1c2e4d] bg-[#080e1b] text-[#22d3ee] group-hover:border-[#22d3ee]/50 transition-colors">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2E2E2E] bg-[#111111] text-[#34D399] group-hover:border-[#34D399]/50 transition-colors">
                           <Icon className="h-5 w-5" />
                         </div>
                         {isSolved ? (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#34D399]">
                             <CheckCircle2 className="h-4 w-4" />
                             <span>Solved</span>
                           </span>
                         ) : (
                           <span
-                            className="text-xs text-slate-400"
+                            className="text-xs text-[#A8A29E]"
                             style={{ fontFamily: 'var(--font-mono)' }}
                           >
                             {challenge.code}
@@ -630,25 +630,25 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                         <span className={`font-semibold ${DIFFICULTY_STYLES[challenge.difficulty]}`}>
                           {challenge.difficulty}
                         </span>
-                        <span className="text-slate-600" aria-hidden="true">·</span>
-                        <span className="text-slate-400">{challenge.category}</span>
-                        <span className="text-slate-600" aria-hidden="true">·</span>
-                        <span className="font-semibold text-[#22d3ee]">+{challenge.xp} XP</span>
+                        <span className="text-[#A8A29E]" aria-hidden="true">·</span>
+                        <span className="text-[#A8A29E]">{challenge.category}</span>
+                        <span className="text-[#A8A29E]" aria-hidden="true">·</span>
+                        <span className="font-semibold text-[#34D399]">+{challenge.xp} XP</span>
                       </div>
 
                       <h2
-                        className="mt-2.5 text-lg font-semibold text-white group-hover:text-cyan-200 transition-colors"
+                        className="mt-2.5 text-lg font-semibold text-white group-hover:text-[#34D399] transition-colors"
                         style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {challenge.title}
                       </h2>
 
-                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-400 flex-1 line-clamp-3">
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#A8A29E] flex-1 line-clamp-3">
                         {challenge.description}
                       </p>
 
-                      <div className="mt-5 pt-4 border-t border-[#1c2e4d]/80 flex items-center justify-between gap-2 text-xs">
-                        <span className="inline-flex items-center gap-1 text-slate-400 tabular-nums">
+                      <div className="mt-5 pt-4 border-t border-[#2E2E2E]/80 flex items-center justify-between gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1 text-[#A8A29E] tabular-nums">
                           <Clock className="h-3.5 w-3.5" />
                           <span>{challenge.estimatedMinutes} min</span>
                           {attempts > 0 && !isSolved && (
@@ -676,8 +676,8 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                           }}
                           className={`inline-flex items-center gap-1 font-semibold transition-colors cursor-pointer ${
                             isSolved
-                              ? 'text-emerald-300 hover:text-emerald-200'
-                              : 'text-[#22d3ee] group-hover:text-cyan-300'
+                              ? 'text-[#34D399] hover:text-[#34D399]'
+                              : 'text-[#34D399] group-hover:text-[#34D399]'
                           }`}
                         >
                           <span>{isSolved ? 'Review Room' : 'Launch Room'}</span>
@@ -689,23 +689,23 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 })}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b] p-12 text-center">
+              <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-12 text-center">
                 <p className="text-base font-semibold text-white">No challenges match those filters</p>
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-[#A8A29E]">
                   Try clearing your search or switching category/difficulty filters.
                 </p>
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-5 rounded-lg bg-[#22d3ee] px-5 py-2.5 text-sm font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+                  className="mt-5 rounded-lg bg-[#34D399] px-5 py-2.5 text-sm font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   Show All 12 Rooms
                 </button>
               </div>
             )}
 
-            <p className="flex items-center gap-2 text-xs text-slate-500 pt-2">
-              <Shield className="h-4 w-4 text-[#22d3ee] shrink-0" />
+            <p className="flex items-center gap-2 text-xs text-[#A8A29E] pt-2">
+              <Shield className="h-4 w-4 text-[#34D399] shrink-0" />
               <span>
                 All CTF rooms operate in safe, simulated browser environments with mock artifacts. Do not test offensive techniques against unauthorized systems.
               </span>
@@ -724,11 +724,11 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 >
                   Arena Standings (Demo Profiles)
                 </h2>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-[#A8A29E]">
                   Your real local CTF XP is ranked live alongside sample student profiles.
                 </p>
               </div>
-              <span className="text-xs font-medium text-[#22d3ee] tabular-nums">
+              <span className="text-xs font-medium text-[#34D399] tabular-nums">
                 Your live rank: #{currentUserRank} · {earnedXp} XP
               </span>
             </div>
@@ -738,21 +738,21 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
               {leaderboardEntries.slice(0, 3).map((entry) => (
                 <div
                   key={entry.id}
-                  className={`rounded-2xl border p-6 ${
+                  className={`rounded-xl border p-6 ${
                     entry.isCurrentUser
-                      ? 'border-[#22d3ee]/60 bg-[#0d1f36]'
+                      ? 'border-[#34D399]/60 bg-[#0d1f36]'
                       : entry.rank === 1
-                        ? 'border-amber-400/45 bg-[#101a2b]'
-                        : 'border-[#1c2e4d] bg-[#101a2b]'
+                        ? '-[#FBBF24]/45 bg-[#1A1A1A]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={`text-sm font-bold tabular-nums ${
                         entry.rank === 1
-                          ? 'text-amber-300'
+                          ? 'text-[#FBBF24]'
                           : entry.rank === 2
-                            ? 'text-slate-200'
+                            ? 'text-[#F5F5F4]'
                             : 'text-orange-300'
                       }`}
                       style={{ fontFamily: 'var(--font-display)' }}
@@ -762,20 +762,20 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                     <Trophy
                       className={`h-4 w-4 ${
                         entry.rank === 1
-                          ? 'text-amber-300'
+                          ? 'text-[#FBBF24]'
                           : entry.rank === 2
-                            ? 'text-slate-300'
+                            ? 'text-[#A8A29E]'
                             : 'text-orange-300'
                       }`}
                     />
                   </div>
                   <p className="mt-3 text-lg font-semibold text-white truncate">{entry.name}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#A8A29E]">
                     @{entry.handle} · {entry.role}
                   </p>
-                  <div className="mt-4 pt-3 border-t border-[#1c2e4d] flex items-center justify-between text-xs tabular-nums">
-                    <span className="font-semibold text-[#22d3ee]">{entry.xp} XP</span>
-                    <span className="text-slate-300">
+                  <div className="mt-4 pt-3 border-t border-[#2E2E2E] flex items-center justify-between text-xs tabular-nums">
+                    <span className="font-semibold text-[#34D399]">{entry.xp} XP</span>
+                    <span className="text-[#A8A29E]">
                       {entry.solvedCount}/{CTF_ARENA_CHALLENGES.length} flags
                     </span>
                   </div>
@@ -784,9 +784,9 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
             </div>
 
             {/* Standings Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#1c2e4d] bg-[#101a2b]">
+            <div className="overflow-x-auto rounded-xl border border-[#2E2E2E] bg-[#1A1A1A]">
               <table className="w-full min-w-[600px] text-left text-sm">
-                <thead className="border-b border-[#1c2e4d] bg-[#0b1322] text-xs uppercase tracking-wide text-slate-400">
+                <thead className="border-b border-[#2E2E2E] bg-[#1A1A1A] text-xs uppercase tracking-wide text-[#A8A29E]">
                   <tr>
                     <th className="px-5 py-3.5 font-medium">Rank</th>
                     <th className="px-5 py-3.5 font-medium">Student</th>
@@ -795,33 +795,33 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                     <th className="px-5 py-3.5 font-medium text-right">XP</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1c2e4d]/80 tabular-nums">
+                <tbody className="divide-y divide-[#2E2E2E]/80 tabular-nums">
                   {leaderboardEntries.map((entry) => (
                     <tr
                       key={entry.id}
                       className={
                         entry.isCurrentUser
-                          ? 'bg-[#22d3ee]/10 text-white'
-                          : 'hover:bg-[#142238]/60 text-slate-200 transition-colors'
+                          ? 'bg-[#34D399]/10 text-white'
+                          : 'hover:bg-[#142238]/60 text-[#F5F5F4] transition-colors'
                       }
                     >
-                      <td className="px-5 py-3.5 font-semibold text-slate-300">#{entry.rank}</td>
+                      <td className="px-5 py-3.5 font-semibold text-[#A8A29E]">#{entry.rank}</td>
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2">
                           <span className="font-medium text-white">{entry.name}</span>
                           {entry.isCurrentUser && (
-                            <span className="text-[11px] font-semibold text-[#22d3ee]">(You)</span>
+                            <span className="text-[11px] font-semibold text-[#34D399]">(You)</span>
                           )}
                         </div>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-[#A8A29E]">
                           @{entry.handle} · {entry.role}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-slate-300">{entry.specialty}</td>
-                      <td className="px-5 py-3.5 text-right text-slate-300">
+                      <td className="px-5 py-3.5 text-xs text-[#A8A29E]">{entry.specialty}</td>
+                      <td className="px-5 py-3.5 text-right text-[#A8A29E]">
                         {entry.solvedCount}/{CTF_ARENA_CHALLENGES.length}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold text-[#22d3ee]">
+                      <td className="px-5 py-3.5 text-right font-semibold text-[#34D399]">
                         {entry.xp} XP
                       </td>
                     </tr>
@@ -843,7 +843,7 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 >
                   Achievement Badges
                 </h2>
-                <span className="text-xs text-slate-400 tabular-nums">
+                <span className="text-xs text-[#A8A29E] tabular-nums">
                   {unlockedBadgesCount} / {badges.length} unlocked
                 </span>
               </div>
@@ -852,18 +852,18 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 {badges.map((badge) => (
                   <div
                     key={badge.id}
-                    className={`rounded-2xl border p-5 transition-colors ${
+                    className={`rounded-xl border p-5 transition-colors ${
                       badge.unlocked
-                        ? 'border-emerald-400/50 bg-[#0d2026]'
-                        : 'border-[#1c2e4d] bg-[#101a2b]/75 opacity-80'
+                        ? '-[#34D399]/50 bg-[#0d2026]'
+                        : 'border-[#2E2E2E] bg-[#1A1A1A]/75 opacity-80'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
                           badge.unlocked
-                            ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-300'
-                            : 'border-[#1c2e4d] bg-[#080e1b] text-slate-500'
+                            ? '-[#34D399]/45 -[#34D399]/15 text-[#34D399]'
+                            : 'border-[#2E2E2E] bg-[#111111] text-[#A8A29E]'
                         }`}
                       >
                         {badge.unlocked ? (
@@ -874,17 +874,17 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                       </span>
                       <span
                         className={`text-[11px] font-medium ${
-                          badge.unlocked ? 'text-emerald-300' : 'text-slate-500'
+                          badge.unlocked ? 'text-[#34D399]' : 'text-[#A8A29E]'
                         }`}
                       >
                         {badge.unlocked ? 'Unlocked' : 'Locked'}
                       </span>
                     </div>
                     <h3 className="mt-3 text-base font-semibold text-white">{badge.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A8A29E]">
                       {badge.description}
                     </p>
-                    <p className="mt-3 text-[11px] text-[#22d3ee] font-medium">
+                    <p className="mt-3 text-[11px] text-[#34D399] font-medium">
                       {badge.requirementLabel}
                     </p>
                   </div>
@@ -901,23 +901,23 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 >
                   Progress by Category
                 </h2>
-                <div className="space-y-3 rounded-2xl border border-[#1c2e4d] bg-[#101a2b] p-5">
+                <div className="space-y-3 rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] p-5">
                   {categoryStats.map((stat) => {
                     const Icon = getCategoryIcon(stat.category);
                     return (
                       <div key={stat.category} className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs tabular-nums">
                           <span className="inline-flex items-center gap-2 font-medium text-white">
-                            <Icon className="h-4 w-4 text-[#22d3ee]" />
+                            <Icon className="h-4 w-4 text-[#34D399]" />
                             <span>{stat.category}</span>
                           </span>
-                          <span className="text-slate-300">
+                          <span className="text-[#A8A29E]">
                             {stat.solved}/{stat.total} ({stat.percent}%)
                           </span>
                         </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#080e1b]">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#111111]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-500 to-[#22d3ee] transition-transform duration-300 origin-left"
+                            className="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#34D399] transition-transform duration-300 origin-left"
                             style={{ transform: `scaleX(${stat.percent / 100})` }}
                           />
                         </div>
@@ -935,9 +935,9 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                 >
                   Captured Flags
                 </h2>
-                <div className="rounded-2xl border border-[#1c2e4d] bg-[#101a2b] overflow-hidden">
+                <div className="rounded-xl border border-[#2E2E2E] bg-[#1A1A1A] overflow-hidden">
                   {solvedChallenges.length > 0 ? (
-                    <ul className="divide-y divide-[#1c2e4d]">
+                    <ul className="divide-y divide-[#2E2E2E]">
                       {solvedChallenges.map((challenge) => (
                         <li
                           key={challenge.id}
@@ -947,14 +947,14 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                             <p className="text-sm font-medium text-white truncate">
                               {challenge.title}
                             </p>
-                            <p className="mt-0.5 text-xs text-slate-400 tabular-nums">
+                            <p className="mt-0.5 text-xs text-[#A8A29E] tabular-nums">
                               {challenge.code} · {challenge.category}
                               {arenaState.solvedTimestamps[challenge.id]
                                 ? ` · ${formatSolvedDate(arenaState.solvedTimestamps[challenge.id])}`
                                 : ''}
                             </p>
                           </div>
-                          <span className="text-xs font-semibold text-emerald-300 tabular-nums shrink-0">
+                          <span className="text-xs font-semibold text-[#34D399] tabular-nums shrink-0">
                             +{challenge.xp} XP
                           </span>
                         </li>
@@ -963,13 +963,13 @@ export function CtfArenaPage({ user }: CtfArenaPageProps) {
                   ) : (
                     <div className="p-8 text-center">
                       <p className="text-sm font-medium text-white">No flags captured yet</p>
-                      <p className="mt-1.5 text-xs text-slate-400">
+                      <p className="mt-1.5 text-xs text-[#A8A29E]">
                         Launch any room in the Challenges tab to earn your first badge and XP.
                       </p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('challenges')}
-                        className="mt-4 rounded-lg bg-[#22d3ee] px-4 py-2 text-xs font-semibold text-[#080e1b] hover:bg-cyan-300 transition-colors cursor-pointer"
+                        className="mt-4 rounded-lg bg-[#34D399] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#6EE7B7] transition-colors cursor-pointer"
                       >
                         Browse Challenges
                       </button>

@@ -9,6 +9,9 @@ import { DailyChallengeCard } from './components/growth/DailyChallengeCard';
 const HomeShowcaseSections = lazy(() =>
   import('./components/HomeShowcaseSections').then((m) => ({ default: m.HomeShowcaseSections })),
 );
+const DemoChallengeSection = lazy(() =>
+  import('./components/DemoChallengeSection').then((m) => ({ default: m.DemoChallengeSection })),
+);
 const WelcomeExperience = lazy(() =>
   import('./components/WelcomeExperience').then((m) => ({ default: m.WelcomeExperience })),
 );
@@ -835,7 +838,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#060b16] text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-[#111111] text-[#F5F5F4] flex flex-col">
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
@@ -855,10 +858,10 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1 min-h-[calc(100vh-4rem)] focus:outline-none">
         <Suspense
           fallback={
-            <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[#060b16] text-slate-300">
+            <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[#111111] text-[#A8A29E]">
               <div className="flex flex-col items-center gap-3">
-                <span className="h-8 w-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-400 animate-spin" />
-                <span className="text-xs font-medium tracking-wider uppercase text-cyan-300/80">
+                <span className="h-8 w-8 rounded-full border-2 border-[#34D399]/30 border-t-[#34D399] animate-spin" />
+                <span className="text-xs font-medium tracking-wider uppercase text-[#34D399]/80">
                   Loading CyberArena...
                 </span>
               </div>
@@ -1239,6 +1242,10 @@ export default function App() {
               onExploreWorld={handleStartLearning}
             />
 
+            <Suspense fallback={<div className="min-h-[420px] bg-[#111111]" aria-hidden="true" />}>
+              <DemoChallengeSection onOpenCtf={() => navigate({ view: 'ctf' })} />
+            </Suspense>
+
             <CoursesSection
               courses={COURSES}
               progress={progress}
@@ -1261,7 +1268,7 @@ export default function App() {
 
             <AboutSection onStartLearning={() => navigate({ view: 'learn-paths' })} />
 
-            <Suspense fallback={<div className="min-h-[680px] bg-[#060b16]" aria-hidden="true" />}>
+            <Suspense fallback={<div className="min-h-[680px] bg-[#111111]" aria-hidden="true" />}>
               <HomeShowcaseSections
                 onOpenCtf={() => navigate({ view: 'ctf' })}
                 onOpenDashboard={() => navigate({ view: 'dashboard' })}
